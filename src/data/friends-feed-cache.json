@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-29T06:40:32.441Z",
-  "expiresAt": "2026-11-29T12:40:32.441Z",
+  "updatedAt": "2026-11-29T20:12:26.866Z",
+  "expiresAt": "2026-11-30T02:12:26.866Z",
   "items": [
     {
       "title": "我能想到的未来",
@@ -97,6 +97,18 @@
       "sourceType": "friends",
       "description": "学习技术，热爱生活。",
       "category": "友情链接"
+    },
+    {
+      "title": "295、小雪",
+      "link": "https://1900.live/295-xiao-xue/",
+      "date": "2026-11-22T02:19:00.000Z",
+      "summary": "null 寒风渐紧，云色低垂，天地在清冷与静默之间，轻轻落下冬日的第一笔。 太阳行至黄经240°，小雪——寒意渐深，雪意初萌，万物在收藏中沉静，在等待中蓄力。 虹藏不见，天气上升，地气下降，闭塞而成冬。雨水渐少，彩虹隐去，天空褪去秋日的明朗；天地间寒意渐盛，万物的生息也缓缓收敛。山野渐寂，枝头清瘦，北方或有雪花翩然而至，南方仍是细雨微寒。雪未必落下，冬却已在",
+      "source": "1900",
+      "sourceUrl": "https://1900.live/",
+      "feedUrl": "https://1900.live/rss.xml",
+      "sourceType": "extraFeeds",
+      "description": "只用于好友动态的订阅源。",
+      "category": "额外动态"
     },
     {
       "title": "凌晨一点，我在厨房开椰子",
@@ -967,18 +979,6 @@
       "sourceType": "friends",
       "description": "杜老师说。",
       "category": "友情链接"
-    },
-    {
-      "title": "Python 脚本自动化实战:让重复工作一键完成",
-      "link": "https://dusays.com/archives/887/",
-      "date": "2026-09-10T16:00:00.000Z",
-      "summary": "每天有大量重复工作占用我们的时间:批量重命名文件、爬取数据、发送邮件、操作 Excel、自动部署……学会用 Python 把这些重复任务自动化,每天节省 2-3 小时不是梦。本文通过 12 个真实案例,带你入门 Python 自动化。 一、Python 自动化的优势 易学易用:语法简洁,几天就能上手 生态丰富:50 万+ 第三方包,几乎所有场景都有现成工具 ",
-      "source": "杜老师说",
-      "sourceUrl": "https://dusays.com",
-      "feedUrl": "https://dusays.com/atom.xml",
-      "sourceType": "friends",
-      "description": "杜老师说。",
-      "category": "友情链接"
     }
   ],
   "errors": [
@@ -997,13 +997,6 @@
       "message": "Status code 404"
     },
     {
-      "source": "凡梦星尘空间站",
-      "sourceType": "friends",
-      "site": "https://lisenhui.cn",
-      "feed": "https://lisenhui.cn/rss.xml",
-      "message": "Request timed out after 4000ms"
-    },
-    {
       "source": "风记星辰",
       "sourceType": "friends",
       "site": "https://www.thyuu.com",
@@ -1015,21 +1008,7 @@
       "sourceType": "friends",
       "site": "https://www.liveout.cn/",
       "feed": "https://www.liveout.cn/feed",
-      "message": "Request timed out after 4000ms"
-    },
-    {
-      "source": "Jdeal",
-      "sourceType": "friends",
-      "site": "https://www.jdeal.cn",
-      "feed": "https://www.jdeal.cn/feed",
-      "message": "Request timed out after 4000ms"
-    },
-    {
-      "source": "老卢",
-      "sourceType": "friends",
-      "site": "https://blog.el9.cn/",
-      "feed": "https://blog.el9.cn/feed",
-      "message": "Request timed out after 4000ms"
+      "message": "Status code 503"
     },
     {
       "source": "记忆一隅",
@@ -1050,7 +1029,7 @@
       "sourceType": "extraFeeds",
       "site": "https://www.shephe.com/",
       "feed": "https://www.shephe.com/feed",
-      "message": "Request timed out after 4000ms"
+      "message": "read ECONNRESET"
     },
     {
       "source": "Frytea",
@@ -1058,13 +1037,6 @@
       "site": "https://www.frytea.com/",
       "feed": "https://www.frytea.com/atom.xml",
       "message": "Status code 404"
-    },
-    {
-      "source": "Inks",
-      "sourceType": "extraFeeds",
-      "site": "https://inkss.cn/",
-      "feed": "https://inkss.cn/atom.xml",
-      "message": "Request timed out after 4000ms"
     },
     {
       "source": "LMS",
