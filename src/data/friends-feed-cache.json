@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-02T01:47:26.591Z",
-  "expiresAt": "2026-12-02T07:47:26.591Z",
+  "updatedAt": "2026-12-03T06:42:53.782Z",
+  "expiresAt": "2026-12-03T12:42:53.782Z",
   "items": [
     {
       "title": "我能想到的未来",
@@ -357,7 +357,7 @@
       "title": "CommentNotify 一款 Typecho 评论  QQ / 微信通知插件",
       "link": "https://www.imsun.org/archives/1803.html",
       "date": "2026-10-29T01:14:00.000Z",
-      "summary": "前言 由于AI大火,QQ机器人也越发简单好用了,所以摒弃了之前的nonebot框架的QQ机器人改为官方QQ机器人通知 微信则是接入openclaw的机器人 如果已经有绑定openclaw或者其他 则不能同时绑定 插件作用 通过 QQ 官方机器人和微信 iLink 向站长发送新评论通知。支持分别开启 QQ、微信，选择通知待审核或已发布的新评论，并查看每个渠道最",
+      "summary": "前言 由于 AI 大火，QQ 机器人也越发简单好用了，所以我摒弃了之前基于 NoneBot 框架的 QQ 机器人，改用官方 QQ 机器人发送通知。 微信则接入 OpenClaw 机器人；如果已经绑定 OpenClaw 或其他机器人，则不能再同时绑定。 插件作用 通过 QQ 官方机器人和微信 iLink 向站长发送新评论通知。支持分别开启 QQ、微信，选择通知",
       "source": "老孙博客",
       "sourceEn": "Old Sun's Blog",
       "sourceUrl": "https://www.imsun.org/",
@@ -642,7 +642,7 @@
       "title": "评论抽奖测试",
       "link": "https://www.imsun.org/archives/1799.html",
       "date": "2026-10-08T11:35:00.000Z",
-      "summary": "由于这个月开了4个GPT的team和2个plus感觉额度用不完 想跟朋友们一起分享 于是让codex写了一个评论抽奖的插件 顺便测试一下GPT 6.1 sol到底是不是弱智 在评论中先抽取一名幸运的朋友分享我自建的sub2API的账号邀请码 初始额度500刀 看使用情况再决定是否增加额度 [comment-lottery]",
+      "summary": "由于这个月开了 4 个 GPT Team 和 2 个 Plus 账号，感觉额度用不完。 想跟朋友们一起分享 于是让codex写了一个评论抽奖的插件 顺便测试一下GPT 6.1 sol到底是不是弱智 先从评论中抽取一名幸运的朋友，分享我自建的 Sub2API 账号邀请码。 初始额度500刀 看使用情况再决定是否增加额度 [comment-lottery]",
       "source": "老孙博客",
       "sourceEn": "Old Sun's Blog",
       "sourceUrl": "https://www.imsun.org/",
@@ -997,13 +997,6 @@
       "message": "Status code 404"
     },
     {
-      "source": "Black Flies",
-      "sourceType": "friends",
-      "site": "https://www.yyyzyyyz.cn/",
-      "feed": "https://www.yyyzyyyz.cn/atom.xml",
-      "message": "Request timed out after 4000ms"
-    },
-    {
       "source": "风记星辰",
       "sourceType": "friends",
       "site": "https://www.thyuu.com",
@@ -1050,7 +1043,7 @@
       "sourceType": "extraFeeds",
       "site": "https://www.shephe.com/",
       "feed": "https://www.shephe.com/feed",
-      "message": "Status code 410"
+      "message": "Request timed out after 4000ms"
     },
     {
       "source": "Frytea",
@@ -1071,7 +1064,7 @@
       "sourceType": "extraFeeds",
       "site": "https://lms.pub/",
       "feed": "https://lms.pub/feed",
-      "message": "Unexpected close tag\nLine: 10\nColumn: 7\nChar: >"
+      "message": "No valid RSS feed found for https://lms.pub/"
     }
   ]
 }
