@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-04T07:38:39.544Z",
-  "expiresAt": "2026-12-04T13:38:39.544Z",
+  "updatedAt": "2026-12-04T20:32:59.923Z",
+  "expiresAt": "2026-12-05T02:32:59.923Z",
   "items": [
     {
       "title": "Memos 升级把 API v1 砍了，说说广场这样迁过来",
@@ -994,6 +994,13 @@
       "message": "Status code 404"
     },
     {
+      "source": "Black Flies",
+      "sourceType": "friends",
+      "site": "https://www.yyyzyyyz.cn/",
+      "feed": "https://www.yyyzyyyz.cn/atom.xml",
+      "message": "Request timed out after 4000ms"
+    },
+    {
       "source": "风记星辰",
       "sourceType": "friends",
       "site": "https://www.thyuu.com",
@@ -1022,6 +1029,13 @@
       "message": "getaddrinfo ENOTFOUND blog.leonus.cn"
     },
     {
+      "source": "二猫 blog",
+      "sourceType": "friends",
+      "site": "https://jingxin18.cn",
+      "feed": "https://jingxin18.cn/feed",
+      "message": "Request timed out after 4000ms"
+    },
+    {
       "source": "Shephe",
       "sourceType": "extraFeeds",
       "site": "https://www.shephe.com/",
@@ -1040,7 +1054,14 @@
       "sourceType": "extraFeeds",
       "site": "https://lms.pub/",
       "feed": "https://lms.pub/feed",
-      "message": "Unexpected close tag\nLine: 10\nColumn: 7\nChar: >"
+      "message": "No valid RSS feed found for https://lms.pub/"
+    },
+    {
+      "source": "Lhasa",
+      "sourceType": "extraFeeds",
+      "site": "https://lhasa.icu/",
+      "feed": "https://lhasa.icu/rss.xml",
+      "message": "No valid RSS feed found for https://lhasa.icu/"
     }
   ]
 }
