@@ -1,7 +1,31 @@
 {
-  "updatedAt": "2026-12-09T20:19:27.131Z",
-  "expiresAt": "2026-12-10T02:19:27.131Z",
+  "updatedAt": "2026-12-10T13:54:16.091Z",
+  "expiresAt": "2026-12-10T19:54:16.091Z",
   "items": [
+    {
+      "title": "Muse 封号、小豆没码：我换了个每月一亿 Token 的 AI 搭子",
+      "link": "https://dusays.com/posts/902/",
+      "date": "2026-12-09T16:00:00.000Z",
+      "summary": "最近用 AI 助手连着碰了两回壁：Muse 动不动封大陆账号，小豆的邀请码又一位难求。折腾一圈，我换到了 Today——每月一亿 Token，邀请注册还能再送一次重置额度。这篇把它的用法和入口捋一遍。 两边都碰了壁：一个封号，一个没码 先说为什么折腾。 Muse 这东西好用是真好用，但对大陆账号不太友好，用着用着就给你来一下封禁。我前后注册过两个号，都没撑过",
+      "source": "杜老师说",
+      "sourceUrl": "https://dusays.com",
+      "feedUrl": "https://dusays.com/atom.xml",
+      "sourceType": "friends",
+      "description": "杜老师说。",
+      "category": "友情链接"
+    },
+    {
+      "title": "296、大雪",
+      "link": "https://1900.live/296-da-xue/",
+      "date": "2026-12-07T02:07:00.000Z",
+      "summary": "null 露重成雪，风紧成寒，天地在素白与沉静之间，缓缓写下冬日最深的一笔。 太阳行至黄经255°，大雪——仲冬之始，亦是万物深藏的正篇。 鹖鴠不鸣，虎始交，荔挺出。寒号鸟收起最后的啼声，长夜自此无声；古人以为阴极而阳生，猛虎于此时求偶，冰雪之下已有暖意暗涌；荔草（马蔺）感知微阳，抽出新芽。三候连起来看，是极有意思的：一层是静，一层是动，一层是生——大雪封住",
+      "source": "1900",
+      "sourceUrl": "https://1900.live/",
+      "feedUrl": "https://1900.live/rss.xml",
+      "sourceType": "extraFeeds",
+      "description": "只用于好友动态的订阅源。",
+      "category": "额外动态"
+    },
     {
       "title": "猫片",
       "link": "https://jingxin18.cn/3644.html",
@@ -952,30 +976,6 @@
       "sourceType": "friends",
       "description": "竹杖芒鞋轻胜马，谁怕？一蓑烟雨任平生。",
       "category": "友情链接"
-    },
-    {
-      "title": "说说：#2026-09-17 13:42",
-      "link": "https://blog.el9.cn/memos/d398c331.html",
-      "date": "2026-09-17T13:51:00.000Z",
-      "summary": "又要到中秋国庆了，我现在对任何需要补班调休的节假日都很讨厌，身为基础劳动力的我祝提出者仙福永享早登极乐",
-      "source": "老卢",
-      "sourceUrl": "https://blog.el9.cn/",
-      "feedUrl": "https://blog.el9.cn/feed",
-      "sourceType": "friends",
-      "description": "个人博客记录日常。",
-      "category": "友情链接"
-    },
-    {
-      "title": "开源的终点是收费：MinIO 砍掉 WebUI，Mattermost 限制聊天数量",
-      "link": "https://dusays.com/posts/888/",
-      "date": "2026-09-16T16:00:00.000Z",
-      "summary": "这两周杜老师做技术选型时接连被两件事扎到：MinIO 在 5 月悄悄砍掉了社区版的 Web Console，11 万行代码删除；Mattermost v11 给免费版加了”消息历史最多 1 万条”的限制——旧消息还躺在数据库里，但 UI 看不见了。摆在一起看，“屠龙的少年长出了龙鳞” 这事好像不再是个比喻。写篇文章，把这两年”开源变收费”的剧本翻出来聊聊。 ",
-      "source": "杜老师说",
-      "sourceUrl": "https://dusays.com",
-      "feedUrl": "https://dusays.com/atom.xml",
-      "sourceType": "friends",
-      "description": "杜老师说。",
-      "category": "友情链接"
     }
   ],
   "errors": [
@@ -994,6 +994,13 @@
       "message": "Status code 404"
     },
     {
+      "source": "Black Flies",
+      "sourceType": "friends",
+      "site": "https://www.yyyzyyyz.cn/",
+      "feed": "https://www.yyyzyyyz.cn/atom.xml",
+      "message": "Request timed out after 4000ms"
+    },
+    {
       "source": "风记星辰",
       "sourceType": "friends",
       "site": "https://www.thyuu.com",
@@ -1005,7 +1012,7 @@
       "sourceType": "friends",
       "site": "https://www.liveout.cn/",
       "feed": "https://www.liveout.cn/feed",
-      "message": "Request timed out after 4000ms"
+      "message": "Status code 503"
     },
     {
       "source": "Jdeal",
