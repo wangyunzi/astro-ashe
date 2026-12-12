@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-11T09:01:20.881Z",
-  "expiresAt": "2026-12-11T15:01:20.881Z",
+  "updatedAt": "2026-12-12T05:33:33.078Z",
+  "expiresAt": "2026-12-12T11:33:33.078Z",
   "items": [
     {
       "title": "Muse 封号、小豆没码：我换了个每月一亿 Token 的 AI 搭子",
@@ -994,10 +994,10 @@
       "message": "Status code 404"
     },
     {
-      "source": "Black Flies",
+      "source": "凡梦星尘空间站",
       "sourceType": "friends",
-      "site": "https://www.yyyzyyyz.cn/",
-      "feed": "https://www.yyyzyyyz.cn/atom.xml",
+      "site": "https://lisenhui.cn",
+      "feed": "https://lisenhui.cn/rss.xml",
       "message": "Request timed out after 4000ms"
     },
     {
@@ -1050,11 +1050,18 @@
       "message": "Request timed out after 4000ms"
     },
     {
+      "source": "1900",
+      "sourceType": "extraFeeds",
+      "site": "https://1900.live/",
+      "feed": "https://1900.live/rss.xml",
+      "message": "Request timed out after 4000ms"
+    },
+    {
       "source": "Shephe",
       "sourceType": "extraFeeds",
       "site": "https://www.shephe.com/",
       "feed": "https://www.shephe.com/feed",
-      "message": "Status code 410"
+      "message": "Request timed out after 4000ms"
     },
     {
       "source": "Frytea",
@@ -1082,7 +1089,7 @@
       "sourceType": "extraFeeds",
       "site": "https://lhasa.icu/",
       "feed": "https://lhasa.icu/rss.xml",
-      "message": "No valid RSS feed found for https://lhasa.icu/"
+      "message": "Request timed out after 4000ms"
     }
   ]
 }
