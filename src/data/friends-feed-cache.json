@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-12T21:51:34.676Z",
-  "expiresAt": "2026-12-13T03:51:34.676Z",
+  "updatedAt": "2026-12-13T12:41:11.162Z",
+  "expiresAt": "2026-12-13T18:41:11.162Z",
   "items": [
     {
       "title": "Miniflux Debug Notes",
@@ -24,6 +24,30 @@
       "feedUrl": "https://dusays.com/atom.xml",
       "sourceType": "friends",
       "description": "杜老师说。",
+      "category": "友情链接"
+    },
+    {
+      "title": "Typecho的刷题插件EL9题库",
+      "link": "https://blog.el9.cn/notes/el9tk.html",
+      "date": "2026-12-09T05:43:00.000Z",
+      "summary": "[!NOTE]目前最新版为v0.5.14 更新于2026.12.09前几天朋友吐槽说现在刷题软件好多广告弹窗，正好月初了免费积分来了我就用ai搓个Typecho的刷题插件，EL9题库是一款Typ...",
+      "source": "老卢",
+      "sourceUrl": "https://blog.el9.cn/",
+      "feedUrl": "https://blog.el9.cn/feed",
+      "sourceType": "friends",
+      "description": "个人博客记录日常。",
+      "category": "友情链接"
+    },
+    {
+      "title": "说说：#2026-12-08 20:05",
+      "link": "https://blog.el9.cn/memos/talk-6b1943f60597.html",
+      "date": "2026-12-08T12:05:00.000Z",
+      "summary": "来自新公司的第二份加油包:blobcat-hyperthink:",
+      "source": "老卢",
+      "sourceUrl": "https://blog.el9.cn/",
+      "feedUrl": "https://blog.el9.cn/feed",
+      "sourceType": "friends",
+      "description": "个人博客记录日常。",
       "category": "友情链接"
     },
     {
@@ -952,30 +976,6 @@
       "sourceType": "friends",
       "description": "学习技术，热爱生活。",
       "category": "友情链接"
-    },
-    {
-      "title": "NixOS Is Not for Me Right Now",
-      "link": "https://tianheg.co/posts/nixos-not-for-me-right-now-en/",
-      "date": "2026-09-20T08:10:00.000Z",
-      "summary": "Over the past few days I tried NixOS, and yesterday I realized it's not for me. What first drew me in was one thing about NixOS: complete control over a system, inside and out — as",
-      "source": "一大加贝",
-      "sourceUrl": "https://tianheg.co/",
-      "feedUrl": "https://tianheg.co/index.xml",
-      "sourceType": "friends",
-      "description": "学习技术，热爱生活。",
-      "category": "友情链接"
-    },
-    {
-      "title": "短暂尝试 NixOS，它不适合我",
-      "link": "https://tianheg.co/posts/nixos-not-for-me-right-now/",
-      "date": "2026-09-20T07:35:00.000Z",
-      "summary": "一开始想尝试，是因为 NixOS 有一点很吸引我：能完全掌控系统的内内外外，只要配置在，就能在一台全新设备上还原出一模一样的环境。这真的很棒，因为使用 Linux 系统要掌握很多内容，总有不熟悉的地方，而把系统搞崩溃后如何回退，往往是个很头疼的问题。NixOS 的设计恰好完美地解决了这个问题。",
-      "source": "一大加贝",
-      "sourceUrl": "https://tianheg.co/",
-      "feedUrl": "https://tianheg.co/index.xml",
-      "sourceType": "friends",
-      "description": "学习技术，热爱生活。",
-      "category": "友情链接"
     }
   ],
   "errors": [
@@ -1015,13 +1015,6 @@
       "message": "getaddrinfo ENOTFOUND www.jdeal.cn"
     },
     {
-      "source": "老卢",
-      "sourceType": "friends",
-      "site": "https://blog.el9.cn/",
-      "feed": "https://blog.el9.cn/feed",
-      "message": "Request timed out after 4000ms"
-    },
-    {
       "source": "记忆一隅",
       "sourceType": "friends",
       "site": "https://vlieo.com/",
@@ -1050,11 +1043,18 @@
       "message": "Status code 404"
     },
     {
+      "source": "Inks",
+      "sourceType": "extraFeeds",
+      "site": "https://inkss.cn/",
+      "feed": "https://inkss.cn/atom.xml",
+      "message": "Request timed out after 4000ms"
+    },
+    {
       "source": "LMS",
       "sourceType": "extraFeeds",
       "site": "https://lms.pub/",
       "feed": "https://lms.pub/feed",
-      "message": "No valid RSS feed found for https://lms.pub/"
+      "message": "Unexpected close tag\nLine: 10\nColumn: 7\nChar: >"
     }
   ]
 }
