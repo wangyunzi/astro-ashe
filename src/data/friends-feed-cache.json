@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-14T07:32:10.863Z",
-  "expiresAt": "2026-12-14T13:32:10.863Z",
+  "updatedAt": "2026-12-15T09:50:46.051Z",
+  "expiresAt": "2026-12-15T15:50:46.051Z",
   "items": [
     {
       "title": "Miniflux Debug Notes",
@@ -13,6 +13,18 @@
       "sourceType": "extraFeeds",
       "description": "只用于好友动态的订阅源。",
       "category": "额外动态"
+    },
+    {
+      "title": "逛 26 年的 Maker Faire 深圳",
+      "link": "https://tianheg.co/posts/visiting-maker-faire-sz-26/",
+      "date": "2026-12-12T12:00:00.000Z",
+      "summary": "逛 26 年的 Maker Faire 深圳 12 Dec, 2026 距离上次看这个活动已经过去两年了。当时是开源社的大鹏邀请，说是开源社有个展位需要帮忙看一下，就去看了。但是，当时虽然觉得这些开源硬件新鲜，对我的工作和生活却并没有多大改变。 这次来逛，我也不抱指望一次活动就能改变我的心态。只是来看一下，看看两年过去，这些公司或者组织发展得如何。 十点半到",
+      "source": "一大加贝",
+      "sourceUrl": "https://tianheg.co/",
+      "feedUrl": "https://tianheg.co/index.xml",
+      "sourceType": "friends",
+      "description": "学习技术，热爱生活。",
+      "category": "友情链接"
     },
     {
       "title": "Muse 封号、小豆没码：我换了个每月一亿 Token 的 AI 搭子",
@@ -964,18 +976,6 @@
       "sourceType": "friends",
       "description": "学习技术，热爱生活。",
       "category": "友情链接"
-    },
-    {
-      "title": "【运动记】长跑八千米",
-      "link": "https://tianheg.co/posts/sport-run-8km/",
-      "date": "2026-09-20T13:10:44.000Z",
-      "summary": "时隔很久，今天又跑了一次步。是按照 Zepp 的半马计划跑的，跑了 8 公里，感觉还好吧。只是跑到最后，右腹部有点不适。那是因为很久没有跑了。",
-      "source": "一大加贝",
-      "sourceUrl": "https://tianheg.co/",
-      "feedUrl": "https://tianheg.co/index.xml",
-      "sourceType": "friends",
-      "description": "学习技术，热爱生活。",
-      "category": "友情链接"
     }
   ],
   "errors": [
@@ -1047,7 +1047,7 @@
       "sourceType": "extraFeeds",
       "site": "https://www.shephe.com/",
       "feed": "https://www.shephe.com/feed",
-      "message": "Request timed out after 4000ms"
+      "message": "Status code 410"
     },
     {
       "source": "Frytea",
@@ -1057,11 +1057,25 @@
       "message": "Status code 404"
     },
     {
+      "source": "Inks",
+      "sourceType": "extraFeeds",
+      "site": "https://inkss.cn/",
+      "feed": "https://inkss.cn/atom.xml",
+      "message": "Request timed out after 4000ms"
+    },
+    {
       "source": "LMS",
       "sourceType": "extraFeeds",
       "site": "https://lms.pub/",
       "feed": "https://lms.pub/feed",
       "message": "No valid RSS feed found for https://lms.pub/"
+    },
+    {
+      "source": "Lhasa",
+      "sourceType": "extraFeeds",
+      "site": "https://lhasa.icu/",
+      "feed": "https://lhasa.icu/rss.xml",
+      "message": "Request timed out after 4000ms"
     }
   ]
 }
