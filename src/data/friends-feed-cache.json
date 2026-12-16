@@ -1,7 +1,19 @@
 {
-  "updatedAt": "2026-12-15T09:50:46.051Z",
-  "expiresAt": "2026-12-15T15:50:46.051Z",
+  "updatedAt": "2026-12-16T05:45:13.547Z",
+  "expiresAt": "2026-12-16T11:45:13.547Z",
   "items": [
+    {
+      "title": "说说：#2026-12-16 11:35",
+      "link": "https://blog.el9.cn/memos/talk-6b2206f6c306.html",
+      "date": "2026-12-16T03:35:17.000Z",
+      "summary": "以后我就是包姐的忠实粉丝WorkBuddy狗都不用:blobcat-googly-party:",
+      "source": "老卢",
+      "sourceUrl": "https://blog.el9.cn/",
+      "feedUrl": "https://blog.el9.cn/feed",
+      "sourceType": "friends",
+      "description": "个人博客记录日常。",
+      "category": "友情链接"
+    },
     {
       "title": "Miniflux Debug Notes",
       "link": "https://blog.lhasa.icu/posts/technology/2026-12-13-miniflux-tombstone/",
@@ -42,7 +54,7 @@
       "title": "Typecho的刷题插件EL9题库",
       "link": "https://blog.el9.cn/notes/el9tk.html",
       "date": "2026-12-09T05:43:00.000Z",
-      "summary": "[!NOTE]目前最新版为v0.5.14 更新于2026.12.09前几天朋友吐槽说现在刷题软件好多广告弹窗，正好月初了免费积分来了我就用ai搓个Typecho的刷题插件，EL9题库是一款Typ...",
+      "summary": "[!NOTE]目前最新版为v0.5.15 更新于2026.12.09前几天朋友吐槽说现在刷题软件好多广告弹窗，正好月初了免费积分来了我就用ai搓个Typecho的刷题插件，EL9题库是一款Typ...",
       "source": "老卢",
       "sourceUrl": "https://blog.el9.cn/",
       "feedUrl": "https://blog.el9.cn/feed",
@@ -964,18 +976,6 @@
       "sourceType": "friends",
       "description": "学习技术，热爱生活。",
       "category": "友情链接"
-    },
-    {
-      "title": "A Long Run of Eight Kilometers",
-      "link": "https://tianheg.co/posts/sport-run-8km-en/",
-      "date": "2026-09-20T13:15:50.000Z",
-      "summary": "After a long gap, I went for a run again today. I ran it according to the half-marathon plan in Zepp, 8 kilometers, and it felt okay, I guess. Only toward the end my right abdomen ",
-      "source": "一大加贝",
-      "sourceUrl": "https://tianheg.co/",
-      "feedUrl": "https://tianheg.co/index.xml",
-      "sourceType": "friends",
-      "description": "学习技术，热爱生活。",
-      "category": "友情链接"
     }
   ],
   "errors": [
@@ -994,13 +994,6 @@
       "message": "Status code 404"
     },
     {
-      "source": "凡梦星尘空间站",
-      "sourceType": "friends",
-      "site": "https://lisenhui.cn",
-      "feed": "https://lisenhui.cn/rss.xml",
-      "message": "Request timed out after 4000ms"
-    },
-    {
       "source": "风记星辰",
       "sourceType": "friends",
       "site": "https://www.thyuu.com",
@@ -1012,7 +1005,7 @@
       "sourceType": "friends",
       "site": "https://www.liveout.cn/",
       "feed": "https://www.liveout.cn/feed",
-      "message": "Request timed out after 4000ms"
+      "message": "Status code 503"
     },
     {
       "source": "Jdeal",
@@ -1020,13 +1013,6 @@
       "site": "https://www.jdeal.cn",
       "feed": "https://www.jdeal.cn/feed",
       "message": "getaddrinfo ENOTFOUND www.jdeal.cn"
-    },
-    {
-      "source": "老卢",
-      "sourceType": "friends",
-      "site": "https://blog.el9.cn/",
-      "feed": "https://blog.el9.cn/feed",
-      "message": "Request timed out after 4000ms"
     },
     {
       "source": "记忆一隅",
@@ -1041,6 +1027,13 @@
       "site": "https://blog.leonus.cn",
       "feed": "https://blog.leonus.cn/atom.xml",
       "message": "getaddrinfo ENOTFOUND blog.leonus.cn"
+    },
+    {
+      "source": "二猫 blog",
+      "sourceType": "friends",
+      "site": "https://jingxin18.cn",
+      "feed": "https://jingxin18.cn/feed",
+      "message": "Status code 514"
     },
     {
       "source": "Shephe",
@@ -1069,13 +1062,6 @@
       "site": "https://lms.pub/",
       "feed": "https://lms.pub/feed",
       "message": "No valid RSS feed found for https://lms.pub/"
-    },
-    {
-      "source": "Lhasa",
-      "sourceType": "extraFeeds",
-      "site": "https://lhasa.icu/",
-      "feed": "https://lhasa.icu/rss.xml",
-      "message": "Request timed out after 4000ms"
     }
   ]
 }
