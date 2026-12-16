@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-16T05:45:13.547Z",
-  "expiresAt": "2026-12-16T11:45:13.547Z",
+  "updatedAt": "2026-12-16T16:54:49.247Z",
+  "expiresAt": "2026-12-16T22:54:49.247Z",
   "items": [
     {
       "title": "说说：#2026-12-16 11:35",
@@ -12,6 +12,30 @@
       "feedUrl": "https://blog.el9.cn/feed",
       "sourceType": "friends",
       "description": "个人博客记录日常。",
+      "category": "友情链接"
+    },
+    {
+      "title": "胸前挂个小相机，它把我的日子画成了漫画",
+      "link": "https://dusays.com/posts/903/",
+      "date": "2026-12-15T16:00:00.000Z",
+      "summary": "上一篇写凌晨开椰子，评论区一半人在问：这些细节你哪来的？那些手绘配图是谁画的？答案都挂在胸前——一台 32 克的 Looki L1。这篇把它是什么、怎么戴进日常、一天下来给我什么，一次说清。 那台小方块是什么 先说结论：它不是相机，也不是运动手环，官方叫法是「AI 生活助手」。 没有屏幕，没有取景框，机身 50.5×16.8×48mm，重 32 克，比一节五",
+      "source": "杜老师说",
+      "sourceUrl": "https://dusays.com",
+      "feedUrl": "https://dusays.com/atom.xml",
+      "sourceType": "friends",
+      "description": "杜老师说。",
+      "category": "友情链接"
+    },
+    {
+      "title": "写作的意义",
+      "link": "https://tianheg.co/posts/why-i-write-a-blog/",
+      "date": "2026-12-15T16:00:00.000Z",
+      "summary": "写作的意义 16 Dec, 2026 写作写给谁？未来的自己。 写作的意义：记录当下，在未来回顾。 写作的媒介：博客（纯文本 Org-mode 公开发表）。 为什么要公开写作：因为有这样一种信念——期待与有趣的陌生人交流。 写作的方法：尽可能地还原自己的真实想法，表达自己的真实观点。 源文（.org） #随笔",
+      "source": "一大加贝",
+      "sourceUrl": "https://tianheg.co/",
+      "feedUrl": "https://tianheg.co/index.xml",
+      "sourceType": "friends",
+      "description": "学习技术，热爱生活。",
       "category": "友情链接"
     },
     {
@@ -29,7 +53,7 @@
     {
       "title": "逛 26 年的 Maker Faire 深圳",
       "link": "https://tianheg.co/posts/visiting-maker-faire-sz-26/",
-      "date": "2026-12-12T12:00:00.000Z",
+      "date": "2026-12-11T16:00:00.000Z",
       "summary": "逛 26 年的 Maker Faire 深圳 12 Dec, 2026 距离上次看这个活动已经过去两年了。当时是开源社的大鹏邀请，说是开源社有个展位需要帮忙看一下，就去看了。但是，当时虽然觉得这些开源硬件新鲜，对我的工作和生活却并没有多大改变。 这次来逛，我也不抱指望一次活动就能改变我的心态。只是来看一下，看看两年过去，这些公司或者组织发展得如何。 十点半到",
       "source": "一大加贝",
       "sourceUrl": "https://tianheg.co/",
@@ -952,30 +976,6 @@
       "sourceType": "friends",
       "description": "个人博客记录日常。",
       "category": "友情链接"
-    },
-    {
-      "title": "No More Blind Dates; Dating Is Fine, Marriage Is Not",
-      "link": "https://tianheg.co/posts/no-more-blind-dates-en/",
-      "date": "2026-09-20T14:57:43.000Z",
-      "summary": "No More Blind Dates; Dating Is Fine, Marriage Is Not 20 Sep, 2026 If she hadn't sent me a text today, I wouldn't have written this piece, because I want to forget that stretch of m",
-      "source": "一大加贝",
-      "sourceUrl": "https://tianheg.co/",
-      "feedUrl": "https://tianheg.co/index.xml",
-      "sourceType": "friends",
-      "description": "学习技术，热爱生活。",
-      "category": "友情链接"
-    },
-    {
-      "title": "我再也不想相亲了；恋爱还是要谈，结婚就算了",
-      "link": "https://tianheg.co/posts/no-more-blind-dates/",
-      "date": "2026-09-20T14:43:24.000Z",
-      "summary": "如果不是她今天给我发短信，我也不会写这篇文章，因为我想忘掉那段经历，尽管它的确教会了我一些东西。她说要电话聊一下，我不觉得有什么好聊的，她打电话的时候我在睡觉。醒来看到她的未接来电，为了避免她再次打来，我把她的号码拉黑了。",
-      "source": "一大加贝",
-      "sourceUrl": "https://tianheg.co/",
-      "feedUrl": "https://tianheg.co/index.xml",
-      "sourceType": "friends",
-      "description": "学习技术，热爱生活。",
-      "category": "友情链接"
     }
   ],
   "errors": [
@@ -992,6 +992,13 @@
       "site": "https://uyoahz.cn/",
       "feed": "https://uyoahz.cn/atom.xml",
       "message": "Status code 404"
+    },
+    {
+      "source": "凡梦星尘空间站",
+      "sourceType": "friends",
+      "site": "https://lisenhui.cn",
+      "feed": "https://lisenhui.cn/rss.xml",
+      "message": "Request timed out after 4000ms"
     },
     {
       "source": "风记星辰",
@@ -1015,6 +1022,13 @@
       "message": "getaddrinfo ENOTFOUND www.jdeal.cn"
     },
     {
+      "source": "老卢",
+      "sourceType": "friends",
+      "site": "https://blog.el9.cn/",
+      "feed": "https://blog.el9.cn/feed",
+      "message": "Request timed out after 4000ms"
+    },
+    {
       "source": "记忆一隅",
       "sourceType": "friends",
       "site": "https://vlieo.com/",
@@ -1033,14 +1047,21 @@
       "sourceType": "friends",
       "site": "https://jingxin18.cn",
       "feed": "https://jingxin18.cn/feed",
-      "message": "Status code 514"
+      "message": "Request timed out after 4000ms"
+    },
+    {
+      "source": "1900",
+      "sourceType": "extraFeeds",
+      "site": "https://1900.live/",
+      "feed": "https://1900.live/rss.xml",
+      "message": "Request timed out after 4000ms"
     },
     {
       "source": "Shephe",
       "sourceType": "extraFeeds",
       "site": "https://www.shephe.com/",
       "feed": "https://www.shephe.com/feed",
-      "message": "Status code 410"
+      "message": "Request timed out after 4000ms"
     },
     {
       "source": "Frytea",
@@ -1050,18 +1071,11 @@
       "message": "Status code 404"
     },
     {
-      "source": "Inks",
-      "sourceType": "extraFeeds",
-      "site": "https://inkss.cn/",
-      "feed": "https://inkss.cn/atom.xml",
-      "message": "Request timed out after 4000ms"
-    },
-    {
       "source": "LMS",
       "sourceType": "extraFeeds",
       "site": "https://lms.pub/",
       "feed": "https://lms.pub/feed",
-      "message": "No valid RSS feed found for https://lms.pub/"
+      "message": "Unexpected close tag\nLine: 10\nColumn: 7\nChar: >"
     }
   ]
 }
