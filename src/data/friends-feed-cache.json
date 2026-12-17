@@ -1,7 +1,19 @@
 {
-  "updatedAt": "2026-12-17T15:12:52.539Z",
-  "expiresAt": "2026-12-17T21:12:52.539Z",
+  "updatedAt": "2026-12-17T21:54:52.955Z",
+  "expiresAt": "2026-12-18T03:54:52.955Z",
   "items": [
+    {
+      "title": "自建 NSFW 图片审核接口：速度、格式与准度的取舍",
+      "link": "https://dusays.com/posts/905/",
+      "date": "2026-12-16T16:00:00.000Z",
+      "summary": "最近把 nsfw-api 从 InceptionV3 升级到 MobileNetV2Mid，同时补齐图片格式、优化处理链路。速度提升很直观，但这次改造更重要的收获，是重新明确了图片审核方案的验收顺序：先准度，再格式，最后才是速度。 NSFW 是什么 NSFW 是 Not Safe For Work 或 Not Suitable For Work 的缩写，意思",
+      "source": "杜老师说",
+      "sourceUrl": "https://dusays.com",
+      "feedUrl": "https://dusays.com/atom.xml",
+      "sourceType": "friends",
+      "description": "杜老师说。",
+      "category": "友情链接"
+    },
     {
       "title": "说说：#2026-12-16 11:35",
       "link": "https://blog.el9.cn/memos/talk-6b2206f6c306.html",
@@ -12,6 +24,18 @@
       "feedUrl": "https://blog.el9.cn/feed",
       "sourceType": "friends",
       "description": "个人博客记录日常。",
+      "category": "友情链接"
+    },
+    {
+      "title": "胸前挂个小相机，它把我的日子画成了漫画",
+      "link": "https://dusays.com/posts/903/",
+      "date": "2026-12-15T16:00:00.000Z",
+      "summary": "上一篇写凌晨开椰子，评论区一半人在问：这些细节你哪来的？那些手绘配图是谁画的？答案都挂在胸前：一台 32 克的 Looki L1。这篇把三件事一次说清：它是什么，怎么戴进日常，一天下来能给我什么。 那台小方块是什么 先说结论：它不是相机，也不是运动手环，官方叫法是「AI 生活助手」。 没有屏幕，没有取景框，机身 50.5×16.8×48mm，重 32 克，比",
+      "source": "杜老师说",
+      "sourceUrl": "https://dusays.com",
+      "feedUrl": "https://dusays.com/atom.xml",
+      "sourceType": "friends",
+      "description": "杜老师说。",
       "category": "友情链接"
     },
     {
@@ -54,7 +78,7 @@
       "title": "Muse 封号、小豆没码：我换了个每月一亿 Token 的 AI 搭子",
       "link": "https://dusays.com/posts/902/",
       "date": "2026-12-09T16:00:00.000Z",
-      "summary": "最近用 AI 助手连着碰了两回壁：Muse 动不动封大陆账号，小豆的邀请码又一位难求。折腾一圈，我换到了 Today——每月一亿 Token，邀请注册还能再送一次重置额度。这篇把它的用法和入口捋一遍。 两边都碰了壁：一个封号，一个没码 先说为什么折腾。 Muse 这东西好用是真好用，但对大陆账号不太友好，用着用着就给你来一下封禁。我前后注册过两个号，都没撑过",
+      "summary": "最近用 AI 助手连着碰了两回壁：Muse 动不动封大陆账号，小豆的邀请码又一位难求。折腾一圈，我换到了 Today，每月一亿 Token，邀请注册还能再送一次重置额度。这篇把它的用法和入口捋一遍。 两边都碰了壁：一个封号，一个没码 先说为什么折腾。 Muse 这东西好用是真好用，但对大陆账号不太友好，用着用着就给你来一下封禁。我前后注册过两个号，都没撑过一",
       "source": "杜老师说",
       "sourceUrl": "https://dusays.com",
       "feedUrl": "https://dusays.com/atom.xml",
@@ -111,18 +135,6 @@
       "category": "友情链接"
     },
     {
-      "title": "可能不可能",
-      "link": "https://tianheg.co/posts/possible-impossible/",
-      "date": "2026-12-03T16:00:00.000Z",
-      "summary": "可能不可能 04 Dec, 2026 你不可能一夜暴富 你可能一年攒够一次旅行的钱 不可能每件事都做好 你可能挑几件事把它做好 你不可能是世界上最幸福的人 你可能比昨天更快乐 你不可能速成你想做的事情 你可能每天点滴累积，时间越长越能掌握你想做的事情 可是，你没有做到——每天让自己进步 为什么呢 因为你被太多的事情打扰 每天下班到家，你不会有太多的精力去做让",
-      "source": "一大加贝",
-      "sourceUrl": "https://tianheg.co/",
-      "feedUrl": "https://tianheg.co/index.xml",
-      "sourceType": "friends",
-      "description": "学习技术，热爱生活。",
-      "category": "友情链接"
-    },
-    {
       "title": "Memos 升级把 API v1 砍了，说说广场这样迁过来",
       "link": "https://dusays.com/posts/901/",
       "date": "2026-12-03T16:00:00.000Z",
@@ -132,6 +144,18 @@
       "feedUrl": "https://dusays.com/atom.xml",
       "sourceType": "friends",
       "description": "杜老师说。",
+      "category": "友情链接"
+    },
+    {
+      "title": "可能不可能",
+      "link": "https://tianheg.co/posts/possible-impossible/",
+      "date": "2026-12-03T16:00:00.000Z",
+      "summary": "可能不可能 04 Dec, 2026 你不可能一夜暴富 你可能一年攒够一次旅行的钱 不可能每件事都做好 你可能挑几件事把它做好 你不可能是世界上最幸福的人 你可能比昨天更快乐 你不可能速成你想做的事情 你可能每天点滴累积，时间越长越能掌握你想做的事情 可是，你没有做到——每天让自己进步 为什么呢 因为你被太多的事情打扰 每天下班到家，你不会有太多的精力去做让",
+      "source": "一大加贝",
+      "sourceUrl": "https://tianheg.co/",
+      "feedUrl": "https://tianheg.co/index.xml",
+      "sourceType": "friends",
+      "description": "学习技术，热爱生活。",
       "category": "友情链接"
     },
     {
@@ -174,7 +198,7 @@
       "title": "我把日程、订位和降价提醒，都交给了一颗豆子",
       "link": "https://dusays.com/posts/900/",
       "date": "2026-11-27T16:00:00.000Z",
-      "summary": "豆包最近长出了一个新形态，叫「小豆」。区别是以前你问它才答，现在它会自己找上门：该出门了提醒你、看中的东西降价了喊你、每天给你一份简报。这篇把它的玩法捋一遍。 先说清楚：小豆不是新 App 第一次听到「小豆」我以为字节又发了什么新应用，结果是豆包自己长出来的新形态。入口就在豆包里，同一个账号进去，它就从「你问我答的聊天框」变成了「会主动找你办事的助手」。 这",
+      "summary": "豆包最近长出了一个新形态，叫「小豆」。区别是以前你问它才答，现在它会自己找上门：该出门了提醒你，看中的东西降价了喊你，每天给你一份简报。这篇把它的玩法捋一遍。 先说清楚：小豆不是新 App 第一次听到「小豆」我以为字节又发了什么新应用，结果是豆包自己长出来的新形态。入口就在豆包里，同一个账号进去，它就从「你问我答的聊天框」变成了「会主动找你办事的助手」。 这",
       "source": "杜老师说",
       "sourceUrl": "https://dusays.com",
       "feedUrl": "https://dusays.com/atom.xml",
@@ -952,30 +976,6 @@
       "sourceType": "friends",
       "description": "杜老师说。",
       "category": "友情链接"
-    },
-    {
-      "title": "说说：#2026-09-21 15:21",
-      "link": "https://blog.el9.cn/memos/d4ff5808.html",
-      "date": "2026-09-21T07:25:00.000Z",
-      "summary": "不知道从什么时候起运营商的短信基本上一天一条，比骚扰短信还勤😂{cat_gallery}{/cat_gallery}",
-      "source": "老卢",
-      "sourceUrl": "https://blog.el9.cn/",
-      "feedUrl": "https://blog.el9.cn/feed",
-      "sourceType": "friends",
-      "description": "个人博客记录日常。",
-      "category": "友情链接"
-    },
-    {
-      "title": "No More Blind Dates; Dating Is Fine, Marriage Is Not",
-      "link": "https://tianheg.co/posts/no-more-blind-dates-en/",
-      "date": "2026-09-20T14:57:43.000Z",
-      "summary": "No More Blind Dates; Dating Is Fine, Marriage Is Not 20 Sep, 2026 If she hadn't sent me a text today, I wouldn't have written this piece, because I want to forget that stretch of m",
-      "source": "一大加贝",
-      "sourceUrl": "https://tianheg.co/",
-      "feedUrl": "https://tianheg.co/index.xml",
-      "sourceType": "friends",
-      "description": "学习技术，热爱生活。",
-      "category": "友情链接"
     }
   ],
   "errors": [
@@ -987,25 +987,11 @@
       "message": "Status code 404"
     },
     {
-      "source": "杜老师说",
-      "sourceType": "friends",
-      "site": "https://dusays.com",
-      "feed": "https://dusays.com/atom.xml",
-      "message": "Request timed out after 4000ms"
-    },
-    {
       "source": "UyoAhz",
       "sourceType": "friends",
       "site": "https://uyoahz.cn/",
       "feed": "https://uyoahz.cn/atom.xml",
       "message": "Status code 404"
-    },
-    {
-      "source": "凡梦星尘空间站",
-      "sourceType": "friends",
-      "site": "https://lisenhui.cn",
-      "feed": "https://lisenhui.cn/rss.xml",
-      "message": "Request timed out after 4000ms"
     },
     {
       "source": "风记星辰",
@@ -1061,7 +1047,7 @@
       "sourceType": "extraFeeds",
       "site": "https://www.shephe.com/",
       "feed": "https://www.shephe.com/feed",
-      "message": "Request timed out after 4000ms"
+      "message": "Status code 410"
     },
     {
       "source": "Frytea",
@@ -1075,7 +1061,7 @@
       "sourceType": "extraFeeds",
       "site": "https://lms.pub/",
       "feed": "https://lms.pub/feed",
-      "message": "No valid RSS feed found for https://lms.pub/"
+      "message": "Unexpected close tag\nLine: 10\nColumn: 7\nChar: >"
     }
   ]
 }
