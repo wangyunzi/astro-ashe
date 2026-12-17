@@ -30,7 +30,7 @@ const innerClass = asheConfig.layout.headerWidth === "contained" ? "boxed-wrappe
         {asheConfig.navigation.miniLogo.src ? (
           <div class="mini-logo">
             <a href="/" title={asheConfig.site.title}>
-              <img src={asheConfig.navigation.miniLogo.src} alt={asheConfig.site.title} />
+              <img src={asheConfig.navigation.miniLogo.src} alt={asheConfig.site.title} decoding="async" />
             </a>
           </div>
         ) : null
@@ -57,6 +57,8 @@ const innerClass = asheConfig.layout.headerWidth === "contained" ? "boxed-wrappe
               role="button"
               tabindex="0"
               aria-label="搜索"
+              aria-controls="searchform"
+              aria-expanded="false"
               data-i18n-aria-label="ui.search"
             >
               <i class="fa-solid fa-magnifying-glass"></i>
@@ -84,7 +86,7 @@ const innerClass = asheConfig.layout.headerWidth === "contained" ? "boxed-wrappe
             <label class="screen-reader-text" for="s" data-i18n="ui.search">
               搜索
             </label>
-            <input id="s" type="search" name="q" data-placeholder="搜索..." data-i18n-placeholder="ui.searchPlaceholder" />
+            <input id="s" type="search" name="q" required data-placeholder="搜索..." data-i18n-placeholder="ui.searchPlaceholder" />
             <button id="searchsubmit" type="submit" data-i18n="ui.search">
               搜索
             </button>

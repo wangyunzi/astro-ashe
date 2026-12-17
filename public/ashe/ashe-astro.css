@@ -740,27 +740,22 @@ body.ashe-post-lightbox-open {
   align-items: flex-start;
   min-height: 112px;
   padding: 20px;
-  background: #ffffff;
-  border: 1px solid var(--ashe-accent-border);
+  background: var(--editorial-surface);
+  border: 1px solid var(--editorial-line);
   border-radius: 8px;
-  color: #222222;
+  color: var(--editorial-ink);
   text-decoration: none !important;
-  box-shadow: 0 8px 22px rgba(17, 17, 17, 0.04);
-  transition-duration: 160ms;
-  transition-property: background-color, border-color, box-shadow, transform;
-  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
 
 .ashe-astro .ashe-link-cards .links-page-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--ashe-accent-line-strong);
-  background: var(--ashe-accent-soft-light);
-  color: #222222;
-  box-shadow: 0 14px 30px var(--ashe-accent-soft);
+  border-color: var(--editorial-muted);
+  background: var(--editorial-wash);
 }
 
-.ashe-astro .ashe-link-cards .links-page-card:active {
-  transform: scale(0.96);
+.ashe-astro .ashe-link-cards .links-page-card:focus-visible {
+  outline: 2px solid var(--editorial-accent);
+  outline-offset: 2px;
 }
 
 .ashe-astro .ashe-link-cards .links-page-card-icon {
@@ -805,54 +800,19 @@ body.ashe-post-lightbox-open {
 }
 
 .ashe-astro .ashe-link-cards .links-page-card-content strong {
-  color: #222222;
+  color: var(--editorial-ink);
   font-size: 15px;
   line-height: 1.35;
-  transition: color 160ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .ashe-astro .ashe-link-cards .links-page-card-content span {
-  color: #777777;
+  color: var(--editorial-muted);
   font-size: 13px;
   line-height: 1.7;
-  transition: color 160ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-.ashe-astro .ashe-link-cards .links-page-card:hover .links-page-card-content strong,
-.ashe-astro .ashe-link-cards .links-page-card:hover .links-page-card-content span {
-  color: #222222;
-}
-
-body.ashe-dark-mode .ashe-link-cards .links-page-card-content span {
-  color: #c4c4c4;
-}
-
-body.ashe-dark-mode .ashe-link-cards .links-page-card {
-  background: #ffffff;
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow: none;
-  color: #222222;
-}
-
-body.ashe-dark-mode .ashe-link-cards .links-page-card:hover {
-  background: var(--ashe-accent-soft-medium);
-  border-color: var(--ashe-accent-border-heavy);
-  color: #f0f0f0;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
-}
-
-body.ashe-dark-mode .ashe-link-cards .links-page-card-content strong,
-body.ashe-dark-mode .ashe-link-cards .links-page-card-content span {
-  color: #222222;
-}
-
-body.ashe-dark-mode .ashe-link-cards .links-page-card:hover .links-page-card-content strong,
-body.ashe-dark-mode .ashe-link-cards .links-page-card:hover .links-page-card-content span {
-  color: #f0f0f0;
-}
-
-body.ashe-dark-mode .ashe-link-cards .links-page-group h2 {
-  color: #f0f0f0;
+.ashe-astro .ashe-link-cards .links-page-card:hover .links-page-card-content strong {
+  color: var(--editorial-accent);
 }
 
 body.ashe-dark-mode .related-posts h4 a {

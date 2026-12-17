@@ -8,20 +8,21 @@ interface Props {
   titleEn?: string;
   description?: string;
   descriptionEn?: string;
+  centered?: boolean;
 }
 
-const { title, titleEn, description, descriptionEn } = Astro.props;
+const { title, titleEn, description, descriptionEn, centered = false } = Astro.props;
 const mainClass = `main-content clear-fix${
   asheConfig.layout.contentWidth === "boxed" ? " boxed-wrapper" : ""
 }`;
-const hasLeftSidebar = layoutHasLeftSidebar(asheConfig.layout.homeLayout);
-const hasRightSidebar = layoutHasRightSidebar(asheConfig.layout.homeLayout);
+const hasLeftSidebar = !centered && layoutHasLeftSidebar(asheConfig.layout.homeLayout);
+const hasRightSidebar = !centered && layoutHasRightSidebar(asheConfig.layout.homeLayout);
 ---
 
 <div class={mainClass} data-sidebar-sticky={String(asheConfig.layout.sidebarSticky)}>
   {hasLeftSidebar ? <Sidebar side="left" /> : null}
 
-  <div class="main-container">
+  <div class:list={["main-container", { "page-shell-centered": centered }]}>
     <article class="page">
       <header class="post-header">
         <h1 class="page-title" data-i18n-en={titleEn}>{title}</h1>
@@ -35,3 +36,12 @@ const hasRightSidebar = layoutHasRightSidebar(asheConfig.layout.homeLayout);
 
   {hasRightSidebar ? <Sidebar side="right" /> : null}
 </div>
+
+<style>
+  .main-container.page-shell-centered {
+    float: none;
+    width: 100%;
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+</style>

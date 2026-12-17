@@ -19,7 +19,8 @@ const twikooCdns = [
 
 {
   (
-    <section class="comments-area" id="comments">
+    <section class="comments-area" aria-labelledby="editorial-comment-title">
+      <h2 class="editorial-comment-title" id="editorial-comment-title" data-i18n-en="Comments">留言</h2>
       {!twikoo.envId ? (
         <p
           class="twikoo-config-notice"
@@ -143,23 +144,32 @@ const twikooCdns = [
             return null;
           }
 
-          loadTwikooClient().then(function (twikoo) {
-            var initTwikoo = resolveTwikooInit(twikoo);
+          function startTwikoo() {
+            loadTwikooClient().then(function (twikoo) {
+              var initTwikoo = resolveTwikooInit(twikoo);
 
-            if (!initTwikoo) {
-              throw new Error(twikooText("clientMissingInit"));
-            }
+              if (!initTwikoo) {
+                throw new Error(twikooText("clientMissingInit"));
+              }
 
-            return initTwikoo({
-              envId: twikooEnvId,
-              el: "#twikoo",
-              path: twikooPath,
-              lang: getTwikooLanguage(twikooLang)
+              return initTwikoo({
+                envId: twikooEnvId,
+                el: "#twikoo",
+                path: twikooPath,
+                lang: getTwikooLanguage(twikooLang)
+              });
+            }).catch(function (error) {
+              showTwikooError(error && error.message ? error.message : twikooText("unknownError"));
+              console.error("[Twikoo]", error);
             });
-          }).catch(function (error) {
-            showTwikooError(error && error.message ? error.message : twikooText("unknownError"));
-            console.error("[Twikoo]", error);
-          });
+          }
+
+          var commentPanel = twikooRoot && twikooRoot.closest("#comments");
+          if (commentPanel && commentPanel.hidden) {
+            commentPanel.addEventListener("comments:open", startTwikoo, { once: true });
+          } else {
+            startTwikoo();
+          }
         </script>
       ) : null}
     </section>

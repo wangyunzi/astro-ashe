@@ -13,9 +13,40 @@ const { comments } = asheConfig;
 ---
 
 {
-  comments.enabled && comments.provider === "twikoo" ? <TwikooComments post={post} /> : null
+  comments.enabled ? (
+    <div class="post-comments-panel" id="comments" hidden>
+      {comments.provider === "twikoo" ? <TwikooComments post={post} /> : null}
+      {comments.provider === "remark42" ? <Remark42Comments post={post} /> : null}
+    </div>
+  ) : null
 }
 
-{
-  comments.enabled && comments.provider === "remark42" ? <Remark42Comments post={post} /> : null
-}
+<script is:inline>
+  (() => {
+    const panel = document.getElementById("comments");
+    const button = document.querySelector(".post-comments-toggle[aria-controls='comments']");
+    if (!panel || !button) return;
+
+    function setOpen(open) {
+      const opening = open && panel.hidden;
+      panel.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+      if (opening) panel.dispatchEvent(new Event("comments:open"));
+    }
+
+    function openLinkedComments() {
+      if (location.hash !== "#comments") return;
+      setOpen(true);
+      panel.scrollIntoView({ block: "start" });
+    }
+
+    button.addEventListener("click", () => setOpen(panel.hidden));
+    openLinkedComments();
+    window.addEventListener("hashchange", openLinkedComments);
+  })();
+</script>
+
+<style>
+  .post-comments-panel { scroll-margin-top: 5rem; }
+  .post-comments-panel[hidden] { display: none; }
+</style>

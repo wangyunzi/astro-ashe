@@ -1,5 +1,19 @@
 import { defineCollection, z } from "astro:content";
-import { glob } from "astro/loaders";
+import { glob, type Loader } from "astro/loaders";
+import imageManifest from "./lib/image-previews.json";
+
+const imageCacheVersion = `image-preview-v1:${JSON.stringify(imageManifest)}`;
+function markdownGlob(options: Parameters<typeof glob>[0]): Loader {
+  const loader = glob(options);
+  return {
+    ...loader,
+    load(context) {
+      const revision = context.generateDigest(imageCacheVersion);
+      // Astro's glob loader otherwise reuses HTML when only the preview manifest changes.
+      return loader.load({ ...context, generateDigest: (value) => context.generateDigest({ revision, value }) });
+    }
+  };
+}
 
 const titleSchema = z.union([z.string(), z.array(z.string())]).transform((value) => {
   if (Array.isArray(value)) {
@@ -25,7 +39,7 @@ const stringListSchema = z
   });
 
 const posts = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/posts" }),
+  loader: markdownGlob({ pattern: "**/*.md", base: "./src/content/posts" }),
   schema: z.object({
     title: titleSchema,
     description: z.string().optional(),
@@ -72,7 +86,7 @@ const feeds = defineCollection({
 });
 
 const pages = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/pages" }),
+  loader: markdownGlob({ pattern: "**/*.md", base: "./src/content/pages" }),
   schema: z.object({
     title: z.string(),
     titleEn: z.string().optional(),

@@ -12,7 +12,7 @@ const titleIsHidden = !site.showHeaderText || site.headerTextColor === "blank";
         {
           site.logo ? (
             <a href="/" title={site.title} class="logo-img">
-              <img src={site.logo} alt={site.title} />
+              <img src={site.logo} alt={site.title} decoding="async" />
             </a>
           ) : (
             <h1 style={titleIsHidden ? "display: none;" : undefined}>

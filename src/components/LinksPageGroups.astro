@@ -22,7 +22,7 @@ const getAvatarInitial = (title: string) => title.trim().slice(0, 1).toUpperCase
               <a class="links-page-card" href={item.href} target="_blank" rel="noreferrer">
                 <span class="links-page-card-icon" aria-hidden="true">
                   {item.avatar ? (
-                    <img src={item.avatar} alt="" loading="lazy" />
+                    <img src={item.avatar} alt="" loading="lazy" decoding="async" />
                   ) : (
                     <span class="links-page-card-initial">{getAvatarInitial(item.title)}</span>
                   )}

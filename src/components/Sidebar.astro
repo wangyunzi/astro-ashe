@@ -1,17 +1,24 @@
 ---
+import { asheConfig } from "../ashe.config";
 import SidebarWidgets from "./SidebarWidgets.astro";
 
 interface Props {
   side: "left" | "right";
+  homeRight?: boolean;
 }
 
-const { side } = Astro.props;
+const { side, homeRight = false } = Astro.props;
+const isHomeRight = side === "right" && homeRight;
+const hasWidgets = isHomeRight || asheConfig.sidebar.about.enabled ||
+  asheConfig.sidebar.recentPosts.enabled || asheConfig.social.enabled;
 const wrapClass = side === "left" ? "sidebar-left-wrap" : "sidebar-right-wrap";
 const asideClass = side === "left" ? "sidebar-left" : "sidebar-right";
 ---
 
-<div class={wrapClass}>
-  <aside class={asideClass}>
-    <SidebarWidgets side={side} />
-  </aside>
-</div>
+{hasWidgets && (
+  <div class={wrapClass}>
+    <aside class={asideClass}>
+      <SidebarWidgets variant={isHomeRight ? "home-right" : "sidebar"} />
+    </aside>
+  </div>
+)}

@@ -1,22 +1,22 @@
 ---
 import { albumCover, albumHref, extractMarkdownImages, formatDate, type AlbumEntry } from "../lib/ashe";
+import { imagePreview } from "../lib/rehype-image-loading.mjs";
 
 interface Props {
   albums: AlbumEntry[];
 }
 
 const { albums } = Astro.props;
-const albumCards = albums.map((album) => ({
-  album,
-  cover: albumCover(album),
-  photoCount: extractMarkdownImages(album.body).length
-}));
+const albumCards = albums.map((album) => {
+  const cover = albumCover(album);
+  return { album, cover, preview: imagePreview(cover), photoCount: extractMarkdownImages(album.body).length };
+});
 ---
 
 {
   albumCards.length ? (
     <div class="gallery-album-grid">
-      {albumCards.map(({ album, cover, photoCount }) => (
+      {albumCards.map(({ album, cover, preview, photoCount }) => (
         <article class="gallery-album-card">
           <a
             class="gallery-album-cover lazy-image-shell"
@@ -26,7 +26,9 @@ const albumCards = albums.map((album) => ({
           >
             {cover ? (
               <img
-                src={cover}
+                src={preview?.smallSrc ?? cover}
+                srcset={preview?.srcset}
+                sizes={preview ? "(max-width: 560px) 48vw, (max-width: 900px) 32vw, 300px" : undefined}
                 alt={album.data.title}
                 class="js-lazy-image"
                 loading="lazy"

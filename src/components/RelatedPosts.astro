@@ -1,5 +1,5 @@
 ---
-import { formatDate, postCover, postHref, type PostEntry } from "../lib/ashe";
+import { formatDate, postHref, type PostEntry } from "../lib/ashe";
 
 interface Props {
   posts: PostEntry[];
@@ -14,13 +14,6 @@ const { posts } = Astro.props;
       <h3 data-i18n="post.related">你可能也喜欢</h3>
       {posts.map((post) => (
         <section>
-          {
-            postCover(post) ? (
-              <a href={postHref(post)}>
-                <img src={postCover(post)} alt={post.data.title} />
-              </a>
-            ) : null
-          }
           <h4>
             <a href={postHref(post)}>{post.data.title}</a>
           </h4>

@@ -1,6 +1,7 @@
 import { asheConfig, type HomeLayout } from "../ashe.config";
 import { configuredUserAgent as configuredRuntimeUserAgent } from "../ashe.runtime-config.mjs";
 import type { CollectionEntry } from "astro:content";
+import { imagePreview } from "./rehype-image-loading.mjs";
 
 export type PostEntry = CollectionEntry<"posts">;
 export type AlbumEntry = CollectionEntry<"album">;
@@ -156,6 +157,8 @@ export function postCover(post: PostEntry) {
   return post.data.image || extractMarkdownImages(post.body || "")[0]?.src || "";
 }
 
+export { imagePreview as postCoverPreview };
+
 function decodeCommonEntities(value: string) {
   return value
     .replace(/&emsp;|&nbsp;/g, " ")
@@ -245,6 +248,7 @@ export function configuredUserAgent(template: string) {
 export function buildDynamicCss() {
   const { colors, layout, site, typography, navigation, featuredLinks, responsive, darkMode } =
     asheConfig;
+  const headerPreview = imagePreview(site.headerImage);
   const accentHover = hexToRgba(colors.accent, 0.8);
   const featuredLinkCount = Math.max(1, featuredLinks.items.filter((item) => item.image).length);
   const featuredLinksGutter = 20;
@@ -588,7 +592,7 @@ export function buildDynamicCss() {
     .entry-header {
       height: ${site.headerHeight}px;
       background-color: ${colors.headerBackground};
-      background-image: url(${site.headerImage});
+      background-image: url(${JSON.stringify(headerPreview?.src ?? site.headerImage)});
       background-size: ${site.headerBackgroundSize};
       background-position: ${site.headerBackgroundPosition};
     }
@@ -619,6 +623,7 @@ export function buildDynamicCss() {
 
     @media screen and (max-width: 690px) {
       .entry-header {
+        ${headerPreview ? `background-image: url(${JSON.stringify(headerPreview.smallSrc)});` : ""}
         height: ${Math.round(site.headerHeight * 0.42)}px;
       }
     }
@@ -917,6 +922,13 @@ export function buildDynamicCss() {
     .main-container {
       width: ${mainContainerWidth};
       width: ${webkitMainContainerWidth};
+    }
+
+    .main-content:not(:has(> :is(.sidebar-left-wrap, .sidebar-right-wrap))) > .main-container {
+      float: none;
+      width: 100%;
+      max-width: 48rem;
+      margin-inline: auto;
     }
 
     #main-nav > div,

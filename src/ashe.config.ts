@@ -131,7 +131,7 @@ export const asheConfig = {
       //   i18nKey: "nav.categories",
       //   childrenSource: "categories"
       // },
-      // { label: "归档", href: "/archives/", i18nKey: "nav.archives" },
+      // { label: "旧文", href: "/archives/", i18nKey: "nav.archives" },
       { label: "相册", href: "/gallery/", i18nKey: "nav.gallery" },
       { label: "关于", href: "/about/", i18nKey: "nav.about" },
       // { label: "瞬间", href: "/memos/", i18nKey: "nav.memos" },         
@@ -203,8 +203,8 @@ export const asheConfig = {
 
     widgets: {
       // 是否显示页脚里的 About、链接、最新文章、标签小组件。
-      showAbout: true,
-      showLinks: true,
+      showAbout: false,
+      showLinks: false,
       showRecentPosts: false,
       showTags: false
     },
@@ -255,10 +255,6 @@ export const asheConfig = {
         { label: "技术", href: "https://iamraya.cc/", i18nKey: "nav.about" }
       ] satisfies MenuItem[]
     },
-
-    // `$year` 和 `$copy` 会在渲染时替换为年份和版权符号，支持 HTML 链接。
-    copyright:
-      '$copy $year Ashe Astro。保留所有权利。Ashe 主题由 <a href="https://wp-royal-themes.com/">WP Royal</a> 提供，Astro 移植版。',
 
     runtime: {
       // 是否显示建站时长。
@@ -348,7 +344,7 @@ export const asheConfig = {
 
   pages: {
     archives: {
-      title: "归档",
+      title: "旧文",
       titleEn: "Archives",
       description: "按年份浏览所有文章",
       descriptionEn: "Browse all posts by year.",

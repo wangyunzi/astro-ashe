@@ -6,6 +6,7 @@ import {
   excerpt,
   formatDate,
   postCover,
+  postCoverPreview,
   postHref,
   postSummary,
   type PostEntry
@@ -31,6 +32,7 @@ const description =
     ? excerpt(postSummary(post), asheConfig.blog.excerptWords)
     : postSummary(post);
 const cover = postCover(post);
+const preview = postCoverPreview(cover);
 ---
 
 <article class={articleClass}>
@@ -38,7 +40,7 @@ const cover = postCover(post);
     cover ? (
       <div class="post-media">
         <a href={postHref(post)} aria-label={post.data.title}></a>
-        <img src={cover} alt={post.data.title} />
+        <img src={preview?.src ?? cover} srcset={preview?.srcset} sizes={preview ? "(max-width: 768px) 100vw, 768px" : undefined} width={preview?.width} height={preview?.height} alt={post.data.title} loading="lazy" decoding="async" />
       </div>
     ) : null
   }
@@ -102,7 +104,7 @@ const cover = postCover(post);
         {asheConfig.blog.showAuthor ? (
           <span class="post-author">
             <a href={authorHref(post.data.author)}>
-              <img src={asheConfig.author.fallbackAvatar} alt="" width="30" height="30" />
+              <img src={asheConfig.author.fallbackAvatar} alt="" width="30" height="30" loading="lazy" decoding="async" />
             </a>
             <a href={authorHref(post.data.author)}>{post.data.author}</a>
           </span>

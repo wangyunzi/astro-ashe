@@ -99,7 +99,7 @@ function formatRelativeTimeEn(date: Date) {
             <article class="friends-feed-item friends-moment-card">
               <div class="friends-moment-avatar-wrap">
                 {item.avatar ? (
-                  <img class="friends-feed-avatar" src={item.avatar} alt="" loading="lazy" />
+                  <img class="friends-feed-avatar" src={item.avatar} alt="" loading="lazy" decoding="async" />
                 ) : (
                   <span class="friends-feed-avatar friends-feed-avatar-placeholder" aria-hidden="true">
                     {item.source.slice(0, 1)}

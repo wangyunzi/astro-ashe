@@ -1,0 +1,1016 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="我又又又又又换主题啦，这个主题是西瓜撞地球这位仁兄推荐的，当时第一眼就喜欢上了，但是这个主题年久失修，作者最后一次提交依然停留在四年前，当时对于hexo主题的结构又不太熟悉，还不知道怎么改动，中途还小小的换过一次，但是其他方面不满意就放弃了，前几天忙的团团转，这几天想休..."><title>新主题 - RAE</title><link rel="icon" href="https://blog.wangyunzi.com/avatar.png"><link rel="apple-touch-icon" href="https://blog.wangyunzi.com/avatar.png"><link rel="alternate" type="application/rss+xml" title="RAE RSS" href="https://wangyunzi.com/rss.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;family=Playfair+Display:wght@400;700&amp;family=Kalam:wght@400;700&amp;family=Rokkitt:wght@400;600&amp;display=swap"><link rel="stylesheet" href="/ashe/assets/css/fontawesome.min.css"><link rel="stylesheet" href="/ashe/assets/css/fontello.css"><link rel="stylesheet" href="/ashe/assets/css/slick.css"><link rel="stylesheet" href="/ashe/assets/css/perfect-scrollbar.css"><link rel="stylesheet" href="/ashe/style.css"><link rel="stylesheet" href="/ashe/assets/css/responsive.css"><style id="ashe_dynamic_css">
+    :root {
+      --ashe-accent: #ca9b52;
+      --ashe-accent-hover: rgba(202,155,82,0.8);
+      --ashe-accent-soft: rgba(202,155,82,0.12);
+      --ashe-accent-soft-light: rgba(202,155,82,0.1);
+      --ashe-accent-soft-medium: rgba(202,155,82,0.16);
+      --ashe-accent-soft-strong: rgba(202,155,82,0.18);
+      --ashe-accent-border: rgba(202,155,82,0.22);
+      --ashe-accent-border-strong: rgba(202,155,82,0.4);
+      --ashe-accent-border-heavy: rgba(202,155,82,0.45);
+      --ashe-accent-shadow: rgba(202,155,82,0.12);
+      --ashe-accent-timeline: rgba(202,155,82,0.13);
+      --ashe-accent-line: rgba(202,155,82,0.34);
+      --ashe-accent-line-strong: rgba(202,155,82,0.4);
+      --ashe-accent-dark-line: rgba(202,155,82,0.28);
+      --ashe-body-font: "Open Sans";
+      --ashe-heading-font: "Playfair Display";
+      --ashe-comment-textarea-image: url("/ashe/assets/images/comment-withered-lotus.svg");
+      --ashe-gallery-placeholder-image: url("/ashe/assets/images/gallery-placeholder.svg");
+    }
+
+    body {
+      background-color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .header-logo a,
+    .site-description {
+      color: #111111;
+    }
+
+    .entry-header {
+      height: 500px;
+      background-color: #ffffff;
+      background-image: url("/assets/optimized/abeb7166ecfa9d697678-1280.webp");
+      background-size: cover;
+      background-position: center center;
+    }
+
+    @media screen and (max-width: 1280px) {
+      .entry-header {
+        height: 430px;
+      }
+    }
+
+    @media screen and (max-width: 1080px) {
+      .entry-header {
+        height: 350px;
+      }
+    }
+
+    @media screen and (max-width: 880px) {
+      .entry-header {
+        height: 290px;
+      }
+    }
+
+    @media screen and (max-width: 750px) {
+      .entry-header {
+        height: 250px;
+      }
+    }
+
+    @media screen and (max-width: 690px) {
+      .entry-header {
+        background-image: url("/assets/optimized/abeb7166ecfa9d697678-640.webp");
+        height: 210px;
+      }
+    }
+
+    @media screen and (max-width: 550px) {
+      .entry-header {
+        height: auto;
+        padding: 50px 0;
+      }
+    }
+
+    #main-nav {
+      background-color: #ffffff;
+      box-shadow: 0px 1px 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    #featured-links h6 {
+      background-color: rgba(255,255,255,0.85);
+      color: #000000;
+    }
+
+    #main-nav a,
+    #main-nav i,
+    #main-nav #s {
+      color: #000000;
+    }
+
+    #main-nav .language-switcher-button {
+      color: #000000;
+    }
+
+    #main-nav .language-switcher-menu {
+      background-color: #ffffff;
+      border-color: rgba(0,0,0,0.08);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.12),
+        0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    #main-nav .language-switcher-menu a {
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    #main-nav .language-switcher-menu a:hover,
+    #main-nav .language-switcher-menu a[aria-current="true"] {
+      background-color: #f8f8f8;
+      color: #ca9b52;
+    }
+
+    .main-nav-sidebar span,
+    .sidebar-alt-close-btn span {
+      background-color: #000000;
+    }
+
+    #main-nav a:hover,
+    #main-nav i:hover,
+    #main-nav li.current-menu-item > a,
+    #main-nav li.current-menu-ancestor > a,
+    #main-nav .sub-menu li.current-menu-item > a,
+    #main-nav .sub-menu li.current-menu-ancestor > a,
+    .main-nav-sidebar:hover span {
+      color: #ca9b52;
+    }
+
+    .main-nav-sidebar:hover span {
+      background-color: #ca9b52;
+    }
+
+    #main-menu .sub-menu,
+    #main-menu .sub-menu a {
+      background-color: #ffffff;
+      border-color: rgba(0,0,0,0.05);
+    }
+
+    #main-nav #s {
+      background-color: #ffffff;
+    }
+
+    .sidebar-alt,
+    #featured-links,
+    .main-content,
+    .featured-slider-area,
+    .page-content select,
+    .page-content input,
+    .page-content textarea {
+      background-color: #ffffff;
+    }
+
+    .page-content,
+    .page-content select,
+    .page-content input,
+    .page-content textarea,
+    .page-content .post-author a,
+    .page-content .ashe-widget a,
+    .page-content .comment-author {
+      color: #464646;
+    }
+
+    .page-content h1,
+    .page-content h2,
+    .page-content h3,
+    .page-content h4,
+    .page-content h5,
+    .page-content h6,
+    .page-content .post-title a,
+    .page-content .author-description h4 a,
+    .page-content .related-posts h4 a,
+    .page-content .blog-pagination .previous-page a,
+    .page-content .blog-pagination .next-page a,
+    blockquote,
+    .page-content .post-share a {
+      color: #030303;
+    }
+
+    .page-content .post-title a:hover {
+      color: rgba(3,3,3,0.75);
+    }
+
+    .page-content .post-date,
+    .page-content .post-comments,
+    .page-content .post-author,
+    .page-content [data-layout*="list"] .post-author a,
+    .page-content .related-post-date,
+    .page-content .comment-meta a,
+    .page-content .author-share a,
+    .page-content .post-tags a,
+    .page-content .tagcloud a,
+    .widget_categories li,
+    .widget_archive li {
+      color: #a1a1a1;
+    }
+
+    a,
+    .post-categories,
+    .page-content .ashe-widget.widget_text a {
+      color: #ca9b52;
+    }
+
+    a:not(.header-logo-a):hover {
+      color: rgba(202,155,82,0.8);
+    }
+
+    blockquote {
+      border-color: #ca9b52;
+    }
+
+    ::selection {
+      color: #ffffff;
+      background: #ca9b52;
+    }
+
+    ::-moz-selection {
+      color: #ffffff;
+      background: #ca9b52;
+    }
+
+    .page-content .post-footer,
+    [data-layout*="list"] .blog-grid > li,
+    .page-content .author-description,
+    .page-content .related-posts,
+    .page-content .entry-comments,
+    .page-content .ashe-widget li,
+    .page-content #wp-calendar,
+    .page-content #wp-calendar caption,
+    .page-content #wp-calendar tbody td,
+    .page-content .widget_nav_menu li a,
+    .page-content .tagcloud a,
+    .page-content select,
+    .page-content input,
+    .page-content textarea,
+    .widget-title h2:before,
+    .widget-title h2:after,
+    .post-tags a,
+    .gallery-caption,
+    .wp-caption-text,
+    table tr,
+    table th,
+    table td,
+    pre,
+    .category-description {
+      border-color: #e8e8e8;
+    }
+
+    hr {
+      background-color: #e8e8e8;
+    }
+
+    .widget_search i,
+    .widget_search #searchsubmit,
+    .wp-block-search button,
+    .single-navigation i,
+    .page-content .submit,
+    .page-content .blog-pagination.numeric a,
+    .page-content .blog-pagination.load-more a,
+    .page-content .post-password-form input[type="submit"],
+    .page-content .wpcf7 [type="submit"] {
+      color: #ffffff;
+      background-color: #333333;
+    }
+
+    .single-navigation i:hover,
+    .page-content .submit:hover,
+    .page-content .blog-pagination.numeric a:hover,
+    .page-content .blog-pagination.numeric span,
+    .page-content .blog-pagination.load-more a:hover,
+    .page-content .post-password-form input[type="submit"]:hover,
+    .page-content .wpcf7 [type="submit"]:hover {
+      color: #ffffff;
+      background-color: #ca9b52;
+    }
+
+    .image-overlay,
+    #infscr-loading,
+    .page-content h4.image-overlay {
+      color: #ffffff;
+      background-color: rgba(73,73,73,0.3);
+    }
+
+    .image-overlay a,
+    .post-slider .prev-arrow,
+    .post-slider .next-arrow,
+    .page-content .image-overlay a,
+    #featured-slider .slick-arrow,
+    #featured-slider .slider-dots {
+      color: #ffffff;
+    }
+
+    #featured-slider .slick-active {
+      background: #ffffff;
+    }
+
+    #page-footer,
+    #page-footer select,
+    #page-footer input,
+    #page-footer textarea {
+      background-color: #f6f6f6;
+      color: #333333;
+    }
+
+    #page-footer,
+    #page-footer a,
+    #page-footer select,
+    #page-footer input,
+    #page-footer textarea {
+      color: #333333;
+    }
+
+    #page-footer h1,
+    #page-footer h2,
+    #page-footer h3,
+    #page-footer h4,
+    #page-footer h5,
+    #page-footer h6 {
+      color: #111111;
+    }
+
+    #page-footer a:hover {
+      color: #ca9b52;
+    }
+
+    #page-footer a,
+    #page-footer .ashe-widget li,
+    #page-footer #wp-calendar,
+    #page-footer #wp-calendar caption,
+    #page-footer #wp-calendar tbody td,
+    #page-footer .widget_nav_menu li a,
+    #page-footer select,
+    #page-footer input,
+    #page-footer textarea,
+    #page-footer .widget-title h2:before,
+    #page-footer .widget-title h2:after,
+    .footer-widgets {
+      border-color: #e0dbdb;
+    }
+
+    #page-footer hr {
+      background-color: #e0dbdb;
+    }
+
+    .boxed-wrapper {
+      max-width: 1160px;
+    }
+
+    .sidebar-alt {
+      max-width: 340px;
+      left: -340px;
+      padding: 85px 35px 0px;
+    }
+
+    .sidebar-left,
+    .sidebar-right {
+      width: 307px;
+    }
+
+    .main-container {
+      width: calc(100% - 307px);
+      width: -webkit-calc(100% - 307px);
+    }
+
+    .main-content:not(:has(> :is(.sidebar-left-wrap, .sidebar-right-wrap))) > .main-container {
+      float: none;
+      width: 100%;
+      max-width: 48rem;
+      margin-inline: auto;
+    }
+
+    #main-nav > div,
+    #featured-links,
+    .main-content,
+    .page-footer-inner,
+    .featured-slider-area.boxed-wrapper {
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+
+    .logo-img {
+      max-width: 500px;
+    }
+
+    .mini-logo a {
+      max-width: 70px;
+    }
+
+    
+      .main-nav-sidebar {
+        position: absolute;
+        top: 0px;
+        left: 40px;
+        z-index: 1;
+      }
+
+      .main-nav-icons {
+        position: absolute;
+        top: 0px;
+        right: 40px;
+        z-index: 2;
+      }
+
+      .mini-logo {
+        position: absolute;
+        left: auto;
+        top: 0;
+      }
+
+      .main-nav-sidebar ~ .mini-logo {
+        margin-left: 30px;
+      }
+    
+
+    #featured-links .featured-link {
+      margin-right: 20px;
+      width: calc((100% - 0px) / 1 - 1px);
+      width: -webkit-calc((100% - 0px) / 1 - 1px);
+    }
+
+    #featured-links .featured-link:last-of-type {
+      margin-right: 0;
+    }
+
+    .blog-grid > li {
+      width: 100%;
+      margin-bottom: 30px;
+    }
+
+    
+
+    
+      .sidebar-right {
+        padding-left: 37px;
+      }
+    
+
+    .footer-widgets > .ashe-widget {
+      width: 30%;
+      margin-right: 5%;
+    }
+
+    .footer-widgets > .ashe-widget:nth-child(3n+3) {
+      margin-right: 0;
+    }
+
+    .footer-widgets > .ashe-widget:nth-child(3n+4) {
+      clear: both;
+    }
+
+    .copyright-info {
+      float: right;
+    }
+
+    .footer-socials {
+      float: left;
+    }
+
+    .header-logo a {
+      font-family: "Open Sans";
+    }
+
+    #main-menu li a,
+    #mobile-menu li,
+    .mobile-menu-btn a {
+      font-family: "Open Sans";
+    }
+
+    
+    
+    
+      #main-menu li a,
+      #mobile-menu li,
+      .mobile-menu-btn a {
+        text-transform: uppercase;
+      }
+    
+    
+    
+    
+    
+    
+      @media screen and (max-width: 768px) {
+        #featured-links {
+          display: none;
+        }
+      }
+    
+    
+      @media screen and (max-width: 640px) {
+        .related-posts {
+          display: none;
+        }
+      }
+    
+    
+      @media screen and (max-width: 979px) {
+        .sidebar-left-wrap,
+        .sidebar-right-wrap {
+          display: none !important;
+        }
+      }
+    
+  
+    
+      body.ashe-dark-mode {
+        background: #222222 !important;
+      }
+
+      body.ashe-dark-mode #main-nav,
+      body.ashe-dark-mode #main-menu .sub-menu,
+      body.ashe-dark-mode #main-nav #s {
+        background-color: #111111;
+      }
+
+      body.ashe-dark-mode #main-nav a,
+      body.ashe-dark-mode #main-nav i,
+      body.ashe-dark-mode #main-nav #s {
+        color: #ffffff;
+      }
+
+      body.ashe-dark-mode #main-nav .language-switcher-button {
+        color: #ffffff;
+      }
+
+      body.ashe-dark-mode #main-nav .language-switcher-menu {
+        background-color: #181818;
+        border-color: rgba(255,255,255,0.12);
+        box-shadow: 0 14px 30px rgba(0,0,0,0.35),
+          0 2px 8px rgba(0,0,0,0.3);
+      }
+
+      body.ashe-dark-mode #main-nav .language-switcher-menu a {
+        background-color: #181818;
+        color: #f4f4f4;
+      }
+
+      body.ashe-dark-mode #main-nav .language-switcher-menu a:hover,
+      body.ashe-dark-mode #main-nav .language-switcher-menu a[aria-current="true"] {
+        background-color: #242424;
+        color: #ca9b52;
+      }
+
+      body.ashe-dark-mode #main-menu .sub-menu {
+        border-color: rgba(255,255,255,0.12);
+        box-shadow: 0 14px 30px rgba(0,0,0,0.35),
+          0 2px 8px rgba(0,0,0,0.3);
+      }
+
+      body.ashe-dark-mode #main-menu .sub-menu,
+      body.ashe-dark-mode #main-menu .sub-menu a,
+      body.ashe-dark-mode #mobile-menu .sub-menu {
+        background-color: #181818;
+      }
+
+      body.ashe-dark-mode #main-menu .sub-menu a {
+        color: #f4f4f4;
+        border-color: rgba(255,255,255,0.1);
+      }
+
+      body.ashe-dark-mode #main-menu .sub-menu a:hover,
+      body.ashe-dark-mode #main-menu .sub-menu li.current-menu-item > a,
+      body.ashe-dark-mode #main-menu .sub-menu li.current-menu-ancestor > a {
+        background-color: #242424;
+        color: #ca9b52;
+      }
+
+      body.ashe-dark-mode #mobile-menu .sub-menu a {
+        color: #e8e8e8;
+      }
+
+      body.ashe-dark-mode .sidebar-alt,
+      body.ashe-dark-mode #featured-links,
+      body.ashe-dark-mode .main-content,
+      body.ashe-dark-mode .featured-slider-area,
+      body.ashe-dark-mode .page-content select,
+      body.ashe-dark-mode .page-content input,
+      body.ashe-dark-mode .page-content textarea {
+        background-color: #222222;
+      }
+
+      body.ashe-dark-mode .page-content,
+      body.ashe-dark-mode .page-content select,
+      body.ashe-dark-mode .page-content input,
+      body.ashe-dark-mode .page-content textarea,
+      body.ashe-dark-mode .page-content .post-author a,
+      body.ashe-dark-mode .page-content .ashe-widget a,
+      body.ashe-dark-mode .page-content .comment-author {
+        color: #c4c4c4;
+      }
+
+      body.ashe-dark-mode .page-content h1,
+      body.ashe-dark-mode .page-content h2,
+      body.ashe-dark-mode .page-content h3,
+      body.ashe-dark-mode .page-content h4,
+      body.ashe-dark-mode .page-content h5,
+      body.ashe-dark-mode .page-content h6,
+      body.ashe-dark-mode .page-content .post-title a,
+      body.ashe-dark-mode blockquote,
+      body.ashe-dark-mode .page-content .post-share a {
+        color: #ffffff;
+      }
+
+      body.ashe-dark-mode .page-content .post-date,
+      body.ashe-dark-mode .page-content .post-comments,
+      body.ashe-dark-mode .page-content .post-author,
+      body.ashe-dark-mode .page-content .comment-meta a,
+      body.ashe-dark-mode .page-content .post-tags a {
+        color: #9e9e9e;
+      }
+
+      body.ashe-dark-mode #featured-links h6 {
+        background-color: rgba(34, 34, 34, 0.85);
+        color: #c4c4c4;
+      }
+
+      body.ashe-dark-mode .main-nav-sidebar span,
+      body.ashe-dark-mode .sidebar-alt-close-btn span {
+        background-color: #ffffff;
+      }
+
+      body.ashe-dark-mode #page-footer,
+      body.ashe-dark-mode #page-footer select,
+      body.ashe-dark-mode #page-footer input,
+      body.ashe-dark-mode #page-footer textarea {
+        background-color: #333333;
+        color: #c4c4c4;
+      }
+
+      body.ashe-dark-mode #page-footer,
+      body.ashe-dark-mode #page-footer a {
+        color: #c4c4c4;
+      }
+
+      body.ashe-dark-mode #page-footer h1,
+      body.ashe-dark-mode #page-footer h2,
+      body.ashe-dark-mode #page-footer h3,
+      body.ashe-dark-mode #page-footer h4,
+      body.ashe-dark-mode #page-footer h5,
+      body.ashe-dark-mode #page-footer h6 {
+        color: #f2f2f2;
+      }
+
+      body.ashe-dark-mode .page-content .post-footer,
+      body.ashe-dark-mode [data-layout*="list"] .blog-grid > li,
+      body.ashe-dark-mode .page-content .author-description,
+      body.ashe-dark-mode .page-content .related-posts,
+      body.ashe-dark-mode .page-content .entry-comments,
+      body.ashe-dark-mode .page-content .ashe-widget li,
+      body.ashe-dark-mode .page-content input,
+      body.ashe-dark-mode .page-content textarea,
+      body.ashe-dark-mode .widget-title h2:before,
+      body.ashe-dark-mode .widget-title h2:after,
+      body.ashe-dark-mode .post-tags a,
+      body.ashe-dark-mode table tr,
+      body.ashe-dark-mode table th,
+      body.ashe-dark-mode table td,
+      body.ashe-dark-mode pre,
+      body.ashe-dark-mode .category-description,
+      body.ashe-dark-mode #page-footer a,
+      body.ashe-dark-mode #page-footer .ashe-widget li,
+      body.ashe-dark-mode #page-footer .widget-title h2:before,
+      body.ashe-dark-mode #page-footer .widget-title h2:after,
+      body.ashe-dark-mode .footer-widgets {
+        border-color: #6d6d6d;
+      }
+    
+  </style><link rel="stylesheet" href="/ashe/ashe-astro.css"><link rel="stylesheet" href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;600&amp;display=swap"><link rel="stylesheet" href="/ashe/editorial.css"><link rel="stylesheet" href="/_astro/_..V9V-6lM3.css"><style>.home-notes[data-astro-cid-objh5zbd][hidden]{display:none}.home-notes[data-astro-cid-objh5zbd] .home-notes-list[data-astro-cid-objh5zbd]{gap:.8rem;margin:0;padding:0;list-style:none;display:grid}.home-notes[data-astro-cid-objh5zbd] .home-notes-list[data-astro-cid-objh5zbd]>li{border:0;min-width:0;margin:0;padding:0}.home-notes-list[data-astro-cid-objh5zbd] a{color:var(--editorial-ink);overflow-wrap:anywhere;font-size:.9rem;line-height:1.55;display:block}.home-notes-list[data-astro-cid-objh5zbd] a:hover,.home-notes-list[data-astro-cid-objh5zbd] a:focus-visible{color:var(--editorial-accent);text-underline-offset:.18em;text-decoration:underline}.home-notes-list[data-astro-cid-objh5zbd] .home-note-meta{color:var(--editorial-muted);font:.75rem/1.45 var(--editorial-serif);text-overflow:ellipsis;white-space:nowrap;margin-top:.25rem;display:block;overflow:hidden}.home-notes-list[data-astro-cid-objh5zbd] .home-note-text{-webkit-line-clamp:2;font:400 .94rem/1.6 var(--editorial-serif);-webkit-box-orient:vertical;display:-webkit-box;overflow:hidden}.footer-travellings[data-astro-cid-objh5zbd]{margin-top:.65rem;display:inline-block}.footer-travellings[data-astro-cid-objh5zbd] img[data-astro-cid-objh5zbd]{width:auto;height:32px;display:block}
+</style></head><body class="ashe-astro title-tagline-shown single single-post"><div id="page-wrap"><div id="page-header"><div class="entry-header"><div class="cv-outer"><div class="cv-inner"><div class="header-logo"><h1><a href="/" class="header-logo-a">RAE</a></h1><p class="site-description" data-i18n-en="The road is long and rough, and I only have a pocket rose left.">此行山高路远，我只剩口袋玫瑰一片。</p></div></div></div></div><div id="main-nav" class="clear-fix"><div class="boxed-wrapper"><div class="main-nav-sidebar" role="button" tabindex="0" aria-label="打开侧边栏" data-i18n-aria-label="ui.openSidebar"><div><span></span><span></span><span></span></div></div><div class="main-nav-icons"><div class="dark-mode-switcher" role="button" tabindex="0" aria-label="切换明暗模式" data-i18n-aria-label="ui.toggleDarkMode"><i class="fa-regular fa-moon" aria-hidden="true"></i></div><div class="language-switcher" data-language-switcher data-default-language="zh-CN"><button class="language-switcher-button" type="button" aria-haspopup="true" aria-expanded="false" aria-label="切换语言" title="切换语言" data-i18n-aria-label="language.label" data-i18n-title="language.label"><i class="fa-solid fa-language" aria-hidden="true"></i><span class="screen-reader-text" data-i18n="language.label">切换语言</span></button><div class="language-switcher-menu" role="menu" aria-label="切换语言" data-i18n-aria-label="language.label"><a href="?lang=zh-CN" hreflang="zh-CN" lang="zh-CN" role="menuitem" aria-current="true" data-language-option="zh-CN"><span>简体中文</span><i class="fa-solid fa-check language-option-check" aria-hidden="true"></i></a><a href="?lang=en" hreflang="en" lang="en" role="menuitem" data-language-option="en"><span>English</span><i class="fa-solid fa-check language-option-check" aria-hidden="true"></i></a></div></div><div class="main-nav-search" role="button" tabindex="0" aria-label="搜索" aria-controls="searchform" aria-expanded="false" data-i18n-aria-label="ui.search"><i class="fa-solid fa-magnifying-glass"></i><i class="fa-solid fa-xmark"></i></div><a class="main-nav-rss" href="/rss.xml" aria-label="RSS 订阅" title="RSS 订阅" data-i18n-aria-label="rss.label" data-i18n-title="rss.label"><i class="fa-solid fa-rss" aria-hidden="true"></i><span class="screen-reader-text" data-i18n="rss.label">RSS 订阅</span></a></div><form id="searchform" action="/search/" method="get" role="search"><label class="screen-reader-text" for="s" data-i18n="ui.search">搜索</label><input id="s" type="search" name="q" required data-placeholder="搜索..." data-i18n-placeholder="ui.searchPlaceholder"><button id="searchsubmit" type="submit" data-i18n="ui.search">搜索</button></form><nav class="main-menu-container" aria-label="主菜单" data-i18n-aria-label="ui.mainMenu"><ul id="main-menu"><li class="menu-item"><a href="/" data-i18n="nav.home">首页</a></li><li class="menu-item"><a href="/gallery/" data-i18n="nav.gallery">相册</a></li><li class="menu-item"><a href="/about/" data-i18n="nav.about">关于</a></li></ul></nav><span class="mobile-menu-btn"><i class="fa-solid fa-chevron-down"></i></span><nav class="mobile-menu-container" aria-label="移动端菜单" data-i18n-aria-label="ui.mobileMenu"><ul id="mobile-menu"><li class="menu-item"><a href="/" data-i18n="nav.home">首页</a></li><li class="menu-item"><a href="/gallery/" data-i18n="nav.gallery">相册</a></li><li class="menu-item"><a href="/about/" data-i18n="nav.about">关于</a></li></ul></nav></div></div></div><div class="page-content"><div class="sidebar-alt-wrap"><div class="sidebar-alt-close image-overlay"></div><aside class="sidebar-alt"><div class="sidebar-alt-close-btn" role="button" tabindex="0" aria-label="关闭侧边栏" data-i18n-aria-label="ui.closeSidebar"><span></span><span></span></div><section class="ashe-widget widget_categories" data-astro-cid-objh5zbd><div class="widget-title" data-astro-cid-objh5zbd><h2 data-i18n="sidebar.categories" data-astro-cid-objh5zbd>分类</h2></div><ul data-astro-cid-objh5zbd><li data-astro-cid-objh5zbd><a href="/category/博客/" data-astro-cid-objh5zbd>博客</a>28</li><li data-astro-cid-objh5zbd><a href="/category/生活/" data-astro-cid-objh5zbd>生活</a>125</li><li data-astro-cid-objh5zbd><a href="/category/说说/" data-astro-cid-objh5zbd>说说</a>5</li><li data-astro-cid-objh5zbd><a href="/category/阅读/" data-astro-cid-objh5zbd>阅读</a>9</li></ul></section><section class="ashe-widget widget_tag_cloud" data-astro-cid-objh5zbd><div class="widget-title" data-astro-cid-objh5zbd><h2 data-i18n="sidebar.tags" data-astro-cid-objh5zbd>标签</h2></div><div class="tagcloud" data-astro-cid-objh5zbd><a href="/tag/百香果/" data-astro-cid-objh5zbd>百香果</a><a href="/tag/笔记/" data-astro-cid-objh5zbd>笔记</a><a href="/tag/测试/" data-astro-cid-objh5zbd>测试</a><a href="/tag/陈楚生/" data-astro-cid-objh5zbd>陈楚生</a><a href="/tag/打工/" data-astro-cid-objh5zbd>打工</a><a href="/tag/倒霉蛋/" data-astro-cid-objh5zbd>倒霉蛋</a><a href="/tag/低血糖/" data-astro-cid-objh5zbd>低血糖</a><a href="/tag/第一次尝试/" data-astro-cid-objh5zbd>第一次尝试</a><a href="/tag/电影/" data-astro-cid-objh5zbd>电影</a><a href="/tag/调酒/" data-astro-cid-objh5zbd>调酒</a><a href="/tag/读后感/" data-astro-cid-objh5zbd>读后感</a><a href="/tag/端午/" data-astro-cid-objh5zbd>端午</a></div></section></aside></div><div class="main-content clear-fix boxed-wrapper editorial-reading-page" data-astro-cid-7ep2gyjn><div class="main-container post-reading-column" data-astro-cid-7ep2gyjn><article class="blog-post post editorial-feature" data-astro-cid-7ep2gyjn><header class="post-header feature-head" data-astro-cid-7ep2gyjn><div class="post-categories feature-kicker" data-astro-cid-7ep2gyjn><a href="/category/博客/" data-astro-cid-7ep2gyjn>博客</a></div><h1 class="post-title" data-astro-cid-7ep2gyjn>新主题</h1><div class="feature-byline" data-astro-cid-7ep2gyjn><time datetime="2023-03-19T10:04:00.000Z" data-i18n-date data-astro-cid-7ep2gyjn>2023年3月19日</time><span data-i18n-en="5 min read" data-astro-cid-7ep2gyjn>5 分钟阅读</span></div></header><div class="post-content feature-prose" data-astro-cid-7ep2gyjn><p>我<strong>又又又又又</strong>换主题啦，这个主题是<a href="https://www.bio-w.cn/">西瓜撞地球</a>这位仁兄推荐的，当时第一眼就喜欢上了，但是这个主题年久失修，作者最后一次提交依然停留在四年前，当时对于hexo主题的结构又不太熟悉，还不知道怎么改动，中途还小小的换过一次，但是其他方面不满意就放弃了，前几天忙的团团转，这几天想休息就想着把这个博客主题研究研究，于是终于还是有点眉目，从周二开始琢磨，到这个周末，刚好一个周的时间，上网搜了很多的教程，终于进入到尾声，其实昨天晚上我还在想，要不就算了，但是还不甘心，毕竟花费了这几天的时间，搞得我生活作息都不规律了。我也不知道为什么一眼就看中了这个主题，直到前几天有个朋友留言说“这个主题看起来很文艺”，我才恍然明白，原来我一直都是钟爱这类偏文艺风的风格。但是不知道这个主题还能坚持多久，想当初信誓旦旦的说自己再也不换主题，现在感觉还是把话说太满，现在只能祈祷与下一个怦然心动的主题相遇的时间晚一点，但这种可能性比较大，大部分的hexo博客主题和hugo博客主题我几乎都浏览完毕了，就遇见这几款中意的。</p>
+<p>这个主题的改造相较还是比较简单的，我发现我写到一半的文章又开始去改动博客设置了，过程中遇到的很多问题我都不会，比如移动端适配，到现在我也不知道我的朋友圈页面怎么适配移动端，等到我哪天灵魂开窍了再说，以及我几天一直在找文章想弄明白GitHub action是怎么回事，发现看懂了，但是自己写一个代码还是不会，所以还是“借鉴”了其他人的代码，弄明白GitHub action的最终目的是想和obsidian连动起来，但是最终还是有一些缺陷，比如为什么obsidian每次使用obsidian-git插件上传改动到仓库的时候都会显示<code>No changes to push</code>，也就是我的改动上传不了GitHub，但是从新关闭再打开仓库上传一次就成功了，如此循环往复，难道这就是我追求的丝滑写博客流程，绝对不是，但我还没找到问题在哪，所以想借用另外一个obsidian插件shell command，大概初步设想是利用shell command运行<code>.\hexo.sh</code>，实现一键上传博客，再为shell command设置一个快捷键，这样在obsidian写好文章，然后点击快捷键的就可以了,可惜的是我还没实现，很好，到这篇博客写完也没弄好。</p>
+<p>根据上面，目前剩下的问题有：</p>
+<ul>
+<li><del>朋友圈移动端适配</del></li>
+<li><del>友链页面朋友圈适配</del></li>
+<li><del>hexo+obsidian+GitHub写作工作流程</del></li>
+<li><del>obsidian-git插件偶尔会失效</del></li>
+<li><del>meta栏的爱心点击数据和热度显示已经失效不知道怎么回事。</del></li>
+</ul>
+<hr>
+<p>后续，发现一个问题，hexo-deployer-heroku这个插件好像最近有点问题，导致我使用obsidian git出现问题，当我删掉根目录下<code>.deploy_git</code>这个文件后，obsidian-git就恢复了正常，于是我决定卸载这个插件，我估计前几次我执行GitHub action失败也有这个插件的问题。一个小问题就是我在obsidian里面改动一个小标点的时候它竟然提交不上去，气死我了。以及显示这<code>Aborting commit due to empty commit message</code>是啥意思啊,真的状况百出。</p>
+<h4 id="更新--2023年03月20---118">更新  2023年03月20   1:18</h4>
+<p>meta栏爱心和热度显示不正确的原因找到：原来是必须使用国内版的leancloud才可以，并且必须是备案的。</p>
+<h4 id="更新-2023年03月20日--11点">更新 2023年03月20日  11点</h4>
+<p>朋友圈移动端适配解决。</p>
+<h4 id="更新-2023年03月20日--1239">更新 2023年03月20日  12:39</h4>
+<p>友链页面朋友圈适配解决</p>
+<h4 id="更新-2023年03月22日--1345">更新 2023年03月22日  13:45</h4>
+<p>安装两个hexo博客速度优化的插件：</p>
+<h5 id="1安装资源压缩插件">1.安装资源压缩插件</h5>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>npm install hexo-neat --save</span></span></code></pre>
+<p>在博客目录文件<code>_config</code>添加如下代码：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span># hexo-neat 压缩</span></span>
+<span class="line"><span>neat_enable: true</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># 压缩html</span></span>
+<span class="line"><span>neat_html:</span></span>
+<span class="line"><span>  enable: true</span></span>
+<span class="line"><span>  exclude:</span></span>
+<span class="line"><span># 压缩css  </span></span>
+<span class="line"><span>neat_css:</span></span>
+<span class="line"><span>  enable: true</span></span>
+<span class="line"><span>  exclude:</span></span>
+<span class="line"><span>    - '**/*.min.css'</span></span>
+<span class="line"><span># 压缩js</span></span>
+<span class="line"><span>neat_js:</span></span>
+<span class="line"><span>  enable: true</span></span>
+<span class="line"><span>  mangle: true</span></span>
+<span class="line"><span>  output:</span></span>
+<span class="line"><span>  compress:</span></span>
+<span class="line"><span>  exclude:</span></span>
+<span class="line"><span>    - '**/*.min.js'</span></span>
+<span class="line"><span>    - '**/jquery.fancybox.pack.js'</span></span>
+<span class="line"><span>    - '**/index.js'</span></span></code></pre>
+<p>这个插件虽然能压缩资源，在hexo-g的时候压缩，随着文章数量多了之后就会压缩加载很多，导致hexo-g的时间变长。</p>
+<h5 id="2安装图片懒加载插件">2.安装图片懒加载插件</h5>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>npm install hexo-lazyload-image --save</span></span></code></pre>
+<p>在博客目录文件<code>_config</code>添加如下代码：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span># 图片懒加载</span></span>
+<span class="line"><span>lazyload:</span></span>
+<span class="line"><span>  enable: true </span></span>
+<span class="line"><span>  onlypost: true</span></span>
+<span class="line"><span>  loadingImg: /images/loading.gif #如果不填写图片则使用默认的图片</span></span></code></pre>
+<p>因为我有相册页面，如果不只加载文章页面的话就会出现相册页面的图片加载不出来的现象，于是将<code>onlypost</code>设置为true。</p>
+<h5 id="3安装代码突出插件">3.安装代码突出插件</h5>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>npm i -S hexo-prism-plugin</span></span></code></pre>
+<p>设置如下：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>highlight:</span></span>
+<span class="line"><span>  enable: true</span></span>
+<span class="line"><span>  line_number: true</span></span>
+<span class="line"><span>  auto_detect: false</span></span>
+<span class="line"><span>  tab_replace: ''</span></span>
+<span class="line"><span>  wrap: true</span></span>
+<span class="line"><span>  hljs: true</span></span>
+<span class="line"><span>prismjs:</span></span>
+<span class="line"><span>  enable: true</span></span>
+<span class="line"><span>  preprocess: true</span></span>
+<span class="line"><span>  line_number: true</span></span>
+<span class="line"><span>  tab_replace: ''</span></span></code></pre>
+<h5 id="4安装发布字数统计插件">4.安装发布字数统计插件</h5>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>npm i --save hexo-wordcount</span></span></code></pre>
+<p>设置如下：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>postInfo:</span></span>
+<span class="line"><span>  date: true</span></span>
+<span class="line"><span>  update: false</span></span>
+<span class="line"><span>  wordCount: false # set true.</span></span>
+<span class="line"><span>  totalCount: false # set true.</span></span>
+<span class="line"><span>  min2read: false # set true.</span></span>
+<span class="line"><span>  readCount: false # set true.</span></span></code></pre>
+<h5 id="5安装rss-feed插件">5.安装RSS feed插件</h5>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>npm install hexo-generator-feed --save</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>feed:</span></span>
+<span class="line"><span>  type: atom</span></span>
+<span class="line"><span>  path: atom.xml</span></span>
+<span class="line"><span>  limit: 20</span></span>
+<span class="line"><span>  hub:</span></span>
+<span class="line"><span>  content:</span></span>
+<span class="line"><span>  content_limit: 140</span></span>
+<span class="line"><span>  content_limit_delim: ' '</span></span>
+<span class="line"><span>  order_by: -date</span></span></code></pre>
+<h5 id="6安装豆瓣插件">6.安装豆瓣插件</h5>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>npm install hexo-douban --save</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>douban:</span></span>
+<span class="line"><span>  id: 162448367</span></span>
+<span class="line"><span>  builtin: false</span></span>
+<span class="line"><span>  item_per_page: 10</span></span>
+<span class="line"><span>  meta_max_line: 4</span></span>
+<span class="line"><span>  book:</span></span>
+<span class="line"><span>    path: books/index.html</span></span>
+<span class="line"><span>    title: 'This is my book title'</span></span>
+<span class="line"><span>    quote: 'This is my book quote'</span></span>
+<span class="line"><span>    option:</span></span>
+<span class="line"><span>  movie:</span></span>
+<span class="line"><span>    path: movies/index.html</span></span>
+<span class="line"><span>    title: 'This is my movie title'</span></span>
+<span class="line"><span>    quote: 'This is my movie quote'</span></span>
+<span class="line"><span>    option:</span></span>
+<span class="line"><span>  game:</span></span>
+<span class="line"><span>    path: games/index.html</span></span>
+<span class="line"><span>    title: 'This is my game title'</span></span>
+<span class="line"><span>    quote: 'This is my game quote'</span></span>
+<span class="line"><span>    option:</span></span>
+<span class="line"><span>  song:</span></span>
+<span class="line"><span>    path: songs/index.html</span></span>
+<span class="line"><span>    title: 'This is my song title'</span></span>
+<span class="line"><span>    quote: 'This is my song quote'</span></span>
+<span class="line"><span>    option:</span></span>
+<span class="line"><span>  timeout: 10000 </span></span></code></pre>
+<h4 id="更新-2023年03月22日--1412">更新 2023年03月22日  14:12</h4>
+<p>询问chatgpt4“如何将obsidian和hexo联动”，得到的答案令我感到满意，回答如下：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>1.  使用Obsidian插件obsidian-git和Hexo插件hexo-deployer-git进行联动。</span></span>
+<span class="line"><span>    </span></span>
+<span class="line"><span>    首先，在Obsidian中使用obsidian-git插件将笔记同步到GitHub上，然后在Hexo的博客目录中使用hexo-deployer-git插件将GitHub上的笔记同步到静态网站中。这将确保Obsidian和Hexo之间的内容同步。</span></span>
+<span class="line"><span>    </span></span>
+<span class="line"><span>2.  使用Hexo插件hexo-generator-obsidian和Obsidian插件Dataview进行联动。</span></span>
+<span class="line"><span>    </span></span>
+<span class="line"><span>    hexo-generator-obsidian是一个Hexo插件，它将Obsidian笔记转换为Markdown文件，并将其添加到Hexo博客中。Dataview是一个Obsidian插件，它可以在Obsidian中使用SQL查询语言搜索和过滤笔记。通过将这两个插件结合起来，可以在Hexo博客中使用Dataview的查询语言搜索和过滤笔记。</span></span>
+<span class="line"><span>    </span></span>
+<span class="line"><span>3.  使用Hexo主题Vault和Obsidian插件Vault进行联动。</span></span>
+<span class="line"><span>    </span></span>
+<span class="line"><span>    Vault是一个Hexo主题，它专门设计用于与Obsidian一起使用。它可以从Obsidian中导入笔记，并将它们作为静态页面添加到Hexo博客中。Vault还支持Obsidian插件Vault，该插件可以在Obsidian中添加元数据，例如标签和别名。这些元数据可以在Vault主题中使用，以便在Hexo博客中更好地组织和呈现笔记。</span></span></code></pre>
+<p>注意：我发现<code>hexo-generator-obsidian</code>根本不存在，只有一个hexo主题叫obsidian，所以谨慎使用。</p>
+<h4 id="更新-2023年03月22日-1517">更新 2023年03月22日 15:17</h4>
+<p><strong>出现一个bug</strong>
+<sub>Pushing to github.com:wangyunzi/Annie.git kex_exchange_identification:Connection closed by remote host
+Connection closed by UNKNOWN port 65535
+fatal:Could not read from remote repository. Please make sure you have the correct access rights
+and the repository exists.
+</sub></p>
+<p>在重新git push 的时候出现这样的提示，在另外一个系统也遇到过这样的错误提示，当时解决了但没记录下来，这次想着记录下来</p>
+<p><strong>解决方案</strong>
+将下列代码添加至 <code>~/.ssh/config</code></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Host github.com</span></span>
+<span class="line"><span> Hostname ssh.github.com</span></span>
+<span class="line"><span> Port 443</span></span></code></pre>
+<h4 id="更新--2023年03年30日">更新  2023年03年30日</h4>
+<p>遇到这样的问题不知道怎么解决：
+<img src="https://blog.wangyunzi.com/2023/03/30/1680186630.png" alt="image.png" loading="lazy" decoding="async"></p>
+<h4 id="参考文章">参考文章</h4>
+<ol>
+<li><a href="https://github.com/Sariay/hexo-theme-Annie">Annie theme</a></li>
+<li><a href="https://sariay.github.io/2018/09/25/Annie%E4%B8%BB%E9%A2%98%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97/">Annie主题更新日志</a></li>
+<li><a href="https://sariay.github.io/2018/08/27/Annie%E4%B8%BB%E9%A2%98%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">Annie主题使用说明</a></li>
+<li><a href="http://yulinzhong.xyz/%E7%BD%91%E7%AB%99%E6%90%AD%E5%BB%BA/Github-Hexo-Annie%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/">Github+Hexo+Annie博客搭建</a></li>
+<li><a href="https://shaogui.life/2022/01/05/Hexo%E5%8D%9A%E5%AE%A2%E9%80%9F%E5%BA%A6%E4%BC%98%E5%8C%96/">Hexo博客速度优化</a></li>
+<li><a href="https://livejq.github.io/2019/optimize-hexo-blog.html">HEXO博客的优化问题</a></li>
+<li><a href="https://hexo.io/plugins/">hexo插件合集</a></li>
+<li><a href="https://cloud.tencent.com/developer/article/2214749?areaSource=&#x26;traceId=">【工具】用AI辅助论文/博客的写作：Obsidian+Text Generator的详细安装教程</a></li>
+<li><a href="http://wtqdreamer.top/2020/05/24/hexo-chang-yong-an-zhuang-cha-jian/">hexo常用安装插件</a></li>
+<li><a href="https://stackoverflow.com/questions/65059250/ssh-and-scp-failed-with-createprocessw-failed-error2-posix-spawn-no-such-file">解决方案来源</a></li>
+</ol></div><footer class="post-footer post-end" data-astro-cid-7ep2gyjn><div class="post-end-row" data-astro-cid-7ep2gyjn><div class="post-tags" data-astro-cid-7ep2gyjn><a href="/tag/记录/" data-astro-cid-7ep2gyjn>记录</a></div><button class="post-comments-toggle" type="button" aria-controls="comments" aria-expanded="false" data-astro-cid-7ep2gyjn><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-7ep2gyjn><path d="M20 11.5a7 7 0 0 1-7 7H5l1.8-3.3A7 7 0 1 1 20 11.5Z" data-astro-cid-7ep2gyjn></path><path d="M9 11.5h6" data-astro-cid-7ep2gyjn></path></svg><span class="screen-reader-text" data-i18n-en="Comments" data-astro-cid-7ep2gyjn>评论</span></button></div></footer></article><div class="related-posts clear-fix"><h3 data-i18n="post.related">你可能也喜欢</h3><section><h4><a href="/posts/160/">渐觉社会包容度走低</a></h4><time class="related-post-date" datetime="2025-11-09T03:44:50.000Z" data-i18n-date>2025年11月9日</time></section><section><h4><a href="/posts/151/">认证follow订阅源</a></h4><time class="related-post-date" datetime="2024-12-29T08:26:23.000Z" data-i18n-date>2024年12月29日</time></section><section><h4><a href="/posts/147/">docker代理问题</a></h4><time class="related-post-date" datetime="2024-09-25T13:24:47.000Z" data-i18n-date>2024年9月25日</time></section></div><div class="post-comments-panel" id="comments" hidden data-astro-cid-nuen6n26><section class="comments-area" aria-labelledby="editorial-comment-title"><h2 class="editorial-comment-title" id="editorial-comment-title" data-i18n-en="Comments">留言</h2><div id="twikoo"><p class="twikoo-config-notice" data-i18n="comments.loading">评论加载中...</p></div><script>(function(){const twikooCdns = ["https://cdn.jsdelivr.net/npm/twikoo@1.7.13/dist/twikoo.all.min.js","https://unpkg.com/twikoo@1.7.13/dist/twikoo.all.min.js"];
+const twikooEnvId = "https://twikoo.wangyunzi.com";
+const twikooPath = "/posts/47/";
+const twikooLang = "zh-CN";
+
+          var twikooRoot = document.querySelector("#twikoo");
+          var twikooTextMap = {
+            "zh-CN": {
+              loadFailed: "评论加载失败：",
+              clientInvalid: "Twikoo 客户端未正确初始化",
+              clientMissingInit: "Twikoo 客户端未提供可用的初始化方法",
+              scriptFailed: "无法加载 Twikoo 客户端脚本",
+              unknownError: "未知错误"
+            },
+            en: {
+              loadFailed: "Failed to load comments: ",
+              clientInvalid: "The Twikoo client did not initialize correctly",
+              clientMissingInit: "The Twikoo client did not provide a usable init method",
+              scriptFailed: "Unable to load the Twikoo client script",
+              unknownError: "Unknown error"
+            }
+          };
+
+          function getTwikooLanguage(defaultLang) {
+            try {
+              var queryLang = new URLSearchParams(window.location.search).get("lang");
+              var storedLang = window.localStorage.getItem("asheLanguage");
+              var lang = queryLang || storedLang || defaultLang || "zh-CN";
+
+              return twikooTextMap[lang] ? lang : "zh-CN";
+            } catch (error) {
+              return defaultLang || "zh-CN";
+            }
+          }
+
+          function twikooText(key) {
+            var lang = getTwikooLanguage(twikooLang);
+            return (twikooTextMap[lang] && twikooTextMap[lang][key]) || twikooTextMap["zh-CN"][key];
+          }
+
+          function showTwikooError(message) {
+            if (!twikooRoot) return;
+            twikooRoot.innerHTML = "";
+            var notice = document.createElement("p");
+            notice.className = "twikoo-config-notice";
+            notice.textContent = twikooText("loadFailed") + message;
+            twikooRoot.appendChild(notice);
+          }
+
+          function loadTwikooScript(src) {
+            return new Promise(function (resolve, reject) {
+              var script = document.createElement("script");
+              script.src = src;
+              script.async = true;
+              script.onload = function () {
+                resolve(window.twikoo);
+              };
+              script.onerror = function () {
+                script.remove();
+                reject(new Error(src));
+              };
+              document.head.appendChild(script);
+            });
+          }
+
+          function loadTwikooClient() {
+            if (resolveTwikooInit(window.twikoo)) {
+              return Promise.resolve(window.twikoo);
+            }
+
+            return twikooCdns.reduce(function (promise, src) {
+              return promise.catch(function () {
+                return loadTwikooScript(src).then(function (twikoo) {
+                  if (resolveTwikooInit(twikoo)) {
+                    return twikoo;
+                  }
+
+                  throw new Error(twikooText("clientInvalid"));
+                });
+              });
+            }, Promise.reject()).catch(function () {
+              throw new Error(twikooText("scriptFailed"));
+            });
+          }
+
+          function resolveTwikooInit(twikoo) {
+            var candidates = [
+              twikoo,
+              twikoo && twikoo.default,
+              twikoo && twikoo.twikoo,
+              twikoo && twikoo.default && twikoo.default.default
+            ];
+
+            for (var index = 0; index < candidates.length; index += 1) {
+              var candidate = candidates[index];
+              if (typeof candidate === "function") {
+                return candidate;
+              }
+              if (candidate && typeof candidate.init === "function") {
+                return candidate.init.bind(candidate);
+              }
+            }
+
+            return null;
+          }
+
+          function startTwikoo() {
+            loadTwikooClient().then(function (twikoo) {
+              var initTwikoo = resolveTwikooInit(twikoo);
+
+              if (!initTwikoo) {
+                throw new Error(twikooText("clientMissingInit"));
+              }
+
+              return initTwikoo({
+                envId: twikooEnvId,
+                el: "#twikoo",
+                path: twikooPath,
+                lang: getTwikooLanguage(twikooLang)
+              });
+            }).catch(function (error) {
+              showTwikooError(error && error.message ? error.message : twikooText("unknownError"));
+              console.error("[Twikoo]", error);
+            });
+          }
+
+          var commentPanel = twikooRoot && twikooRoot.closest("#comments");
+          if (commentPanel && commentPanel.hidden) {
+            commentPanel.addEventListener("comments:open", startTwikoo, { once: true });
+          } else {
+            startTwikoo();
+          }
+        })();</script></section></div><script>
+  (() => {
+    const panel = document.getElementById("comments");
+    const button = document.querySelector(".post-comments-toggle[aria-controls='comments']");
+    if (!panel || !button) return;
+
+    function setOpen(open) {
+      const opening = open && panel.hidden;
+      panel.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+      if (opening) panel.dispatchEvent(new Event("comments:open"));
+    }
+
+    function openLinkedComments() {
+      if (location.hash !== "#comments") return;
+      setOpen(true);
+      panel.scrollIntoView({ block: "start" });
+    }
+
+    button.addEventListener("click", () => setOpen(panel.hidden));
+    openLinkedComments();
+    window.addEventListener("hashchange", openLinkedComments);
+  })();
+</script></div></div></div><footer id="page-footer" class="clear-fix"><span class="scrolltop"><i class="fa-solid fa-angle-up"></i></span><div class="page-footer-inner boxed-wrapper"><div class="footer-widgets clear-fix"><section class="ashe-widget widget_text footer-about-widget" style="--footer-about-image-width: 160px; --footer-about-image-height: 130px" data-astro-cid-objh5zbd><div class="widget-title" data-astro-cid-objh5zbd><h2 data-i18n-en="About Ashe" data-astro-cid-objh5zbd>关于 RAE</h2></div><p data-astro-cid-objh5zbd><img src="/assets/optimized/b6b1d60ea843f936c6fd-640.webp" alt="RAE" data-i18n-alt-en="Ashe blog preview" loading="lazy" decoding="async" data-astro-cid-objh5zbd></p><p data-i18n-en="That's all,nothing to say." data-astro-cid-objh5zbd>不知道说什么了，就这样吧。</p></section><section class="ashe-widget widget_footer_links" data-astro-cid-objh5zbd><div class="widget-title" data-astro-cid-objh5zbd><h2 data-i18n="footer.siteIndex" data-astro-cid-objh5zbd>站内索引</h2></div><ul data-astro-cid-objh5zbd><li data-astro-cid-objh5zbd><a href="/archives/" data-astro-cid-objh5zbd>旧文</a></li><li data-astro-cid-objh5zbd><a href="/gallery/" data-astro-cid-objh5zbd>影像</a></li><li data-astro-cid-objh5zbd><a href="/friends/" data-astro-cid-objh5zbd>好友</a></li><li data-astro-cid-objh5zbd><a href="/links/" data-astro-cid-objh5zbd>友邻</a></li><li data-astro-cid-objh5zbd><a href="/memos/" data-astro-cid-objh5zbd>片刻</a></li><li data-astro-cid-objh5zbd><a href="https://iamraya.cc/" data-astro-cid-objh5zbd>技术</a></li></ul></section><section class="ashe-widget widget_footer_links widget_site_info" data-astro-cid-objh5zbd><div class="widget-title" data-astro-cid-objh5zbd><h2 data-i18n="footer.siteInfo" data-astro-cid-objh5zbd>站点信息</h2></div><ul data-astro-cid-objh5zbd><li data-astro-cid-objh5zbd><span class="footer-info-text" data-i18n-html-zh-cn="&amp;copy; 2026 Ashe Astro。保留所有权利。Ashe 主题由 <a href=&quot;https://wp-royal-themes.com/&quot;>WP Royal</a> 提供，Astro 移植版。" data-astro-cid-objh5zbd>&copy; 2026 Ashe Astro。保留所有权利。Ashe 主题由 <a href="https://wp-royal-themes.com/">WP Royal</a> 提供，Astro 移植版。</span></li><li data-astro-cid-objh5zbd><span class="footer-info-text site-runtime" data-astro-cid-objh5zbd><span id="siteRuntime" data-astro-cid-objh5zbd>正在计算...</span></span></li><li data-astro-cid-objh5zbd><a href="/privacy/" data-i18n="footer.privacy" data-astro-cid-objh5zbd>隐私政策</a></li><li data-astro-cid-objh5zbd><a href="/terms/" data-i18n="footer.terms" data-astro-cid-objh5zbd>使用条款</a></li></ul><a class="footer-travellings" href="https://www.travellings.cn/go.html" target="_blank" rel="noopener" title="开往 · 友链接力" data-astro-cid-objh5zbd><img src="https://www.travellings.cn/assets/logo.gif" alt="开往 · 友链接力" height="32" data-astro-cid-objh5zbd></a></section><script>(function(){const runtimeStartTime = "2022/05/10 17:38:00";
+const runtimeTemplate = "小破站在风雨中飘摇了 $years 年 $days 天 $hours 小时";
+
+      function createtime() {
+        var now = new Date();
+        var grt = new Date(runtimeStartTime);
+        var siteRuntime = document.getElementById("siteRuntime");
+
+        if (!siteRuntime || Number.isNaN(grt.getTime())) {
+          return;
+        }
+
+        var diff = now - grt;
+
+        var totalDays = Math.floor(diff / (1000 * 60 * 60 * 24));
+        var years = Math.floor(totalDays / 365);
+        var days = totalDays % 365;
+        var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+
+        siteRuntime.textContent = runtimeTemplate
+          .replace("$years", years)
+          .replace("$days", days)
+          .replace("$hours", hours);
+      }
+
+      createtime();
+      setInterval(createtime, 1000);
+    })();</script></div></div></footer></div><script src="/ashe/ashe-astro.js" defer></script></body></html>

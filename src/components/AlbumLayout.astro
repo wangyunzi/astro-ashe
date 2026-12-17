@@ -3,6 +3,7 @@ import { asheConfig } from "../ashe.config";
 import { extractMarkdownImages, formatDate, type AlbumEntry } from "../lib/ashe";
 import { layoutHasLeftSidebar, layoutHasRightSidebar } from "../lib/ashe";
 import Sidebar from "./Sidebar.astro";
+import { imagePreview } from "../lib/rehype-image-loading.mjs";
 
 interface Props {
   album: AlbumEntry;
@@ -16,27 +17,6 @@ const mainClass = `main-content clear-fix${
 const hasLeftSidebar = layoutHasLeftSidebar(asheConfig.layout.homeLayout);
 const hasRightSidebar = layoutHasRightSidebar(asheConfig.layout.homeLayout);
 
-const thumbnailUrl = (src: string, format?: "avif" | "webp") => {
-  const separator = src.includes("?") ? "&" : "?";
-  const suffix = format ? `/format/${format}` : "";
-  return `${src}${separator}imageMogr2/thumbnail/x400${suffix}`;
-};
-
-const imagePreview = (src: string) => {
-  if (!src.startsWith("http") || src.includes("imageMogr2")) {
-    return {
-      thumbnail: src,
-      avif: "",
-      webp: ""
-    };
-  }
-
-  return {
-    thumbnail: thumbnailUrl(src),
-    avif: thumbnailUrl(src, "avif"),
-    webp: thumbnailUrl(src, "webp")
-  };
-};
 
 const galleryImages = images.map((image) => ({
   ...image,
@@ -74,10 +54,10 @@ const galleryImages = images.map((image) => ({
                       data-title={image.title || image.alt}
                     >
                       <picture>
-                        {image.preview.avif ? <source srcset={image.preview.avif} type="image/avif" /> : null}
-                        {image.preview.webp ? <source srcset={image.preview.webp} type="image/webp" /> : null}
                         <img
-                          src={image.preview.thumbnail}
+                          src={image.preview?.smallSrc ?? image.src}
+                          srcset={image.preview?.srcset}
+                          sizes={image.preview ? "(max-width: 560px) 48vw, (max-width: 900px) 32vw, 300px" : undefined}
                           alt={image.alt}
                           class="img-thumbnail js-lazy-image"
                           loading="lazy"

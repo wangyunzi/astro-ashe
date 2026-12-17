@@ -3,12 +3,16 @@ import { postHref, type PostEntry } from "../lib/ashe";
 
 interface Props {
   posts: PostEntry[];
+  openYear?: number;
 }
 
-const { posts } = Astro.props;
+const { posts, openYear } = Astro.props;
+const dateFormat = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit"
+});
 
 const groups = posts.reduce<Array<{ year: number; posts: PostEntry[] }>>((items, post) => {
-  const year = post.data.date.getFullYear();
+  const year = Number(dateFormat.formatToParts(post.data.date).find((part) => part.type === "year")?.value);
   const current = items[items.length - 1];
 
   if (current?.year === year) {
@@ -24,7 +28,7 @@ const groups = posts.reduce<Array<{ year: number; posts: PostEntry[] }>>((items,
 <div class="archive-year-groups">
   {
     groups.map((group) => (
-      <details class="archive-year-group">
+      <details class:list={["archive-year-group", { "archive-current-year": group.year === openYear }]} open={group.year === openYear}>
         <summary class="archive-year-heading" id={`archive-year-${group.year}`}>
           <span class="archive-year-label">{group.year}</span>
           <small>{group.posts.length} 篇</small>
@@ -34,7 +38,7 @@ const groups = posts.reduce<Array<{ year: number; posts: PostEntry[] }>>((items,
           {group.posts.map((post) => (
             <li class="archive-year-item">
               <time class="archive-year-date" datetime={post.data.date.toISOString()}>
-                {String(post.data.date.getMonth() + 1).padStart(2, "0")}-{String(post.data.date.getDate()).padStart(2, "0")}
+                {dateFormat.format(post.data.date).slice(-5)}
               </time>
               <div class="archive-year-content">
                 <h3 class="archive-year-title">
@@ -48,3 +52,102 @@ const groups = posts.reduce<Array<{ year: number; posts: PostEntry[] }>>((items,
     ))
   }
 </div>
+
+<style>
+  .archive-year-groups .archive-year-group {
+    border-color: var(--editorial-line);
+    padding-block: .35rem .55rem;
+  }
+
+  .archive-year-groups .archive-year-group[open] {
+    padding-block: 1.5rem 1.85rem;
+  }
+
+  .archive-year-group .archive-year-heading {
+    color: var(--editorial-muted);
+  }
+
+  .archive-year-group[open] .archive-year-heading {
+    color: var(--editorial-ink);
+  }
+
+  .archive-year-group .archive-year-heading:hover {
+    color: var(--editorial-accent);
+  }
+
+  .archive-year-group .archive-year-heading:focus-visible {
+    outline: 1px solid var(--editorial-accent);
+    outline-offset: .25rem;
+  }
+
+  .archive-year-group .archive-year-heading small {
+    color: var(--editorial-muted);
+  }
+
+  .archive-year-group[open] .archive-year-label {
+    font: 400 clamp(2.4rem, 5vw, 3.5rem)/1 var(--editorial-display, Georgia, serif);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .archive-year-group .archive-year-list {
+    columns: 2;
+    column-gap: clamp(1rem, 3vw, 2rem);
+    padding: .15rem 0 0;
+  }
+
+  @media (width > 640px) {
+    .archive-year-groups .archive-year-group[open] {
+      display: grid;
+      grid-template-columns: 8rem minmax(0, 1fr);
+      column-gap: clamp(1.15rem, 3vw, 2rem);
+      align-items: start;
+    }
+
+    .archive-year-group[open] > .archive-year-heading {
+      grid-column: 1;
+      grid-row: 1;
+      position: sticky;
+      top: 5rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      justify-items: start;
+      gap: .5rem;
+      padding: .2rem .4rem .45rem 0;
+    }
+
+    .archive-year-group[open] .archive-year-heading::after {
+      grid-column: 2;
+      grid-row: 2;
+      margin-inline: 0 .2rem;
+    }
+
+    .archive-year-group[open] > .archive-year-list {
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+    }
+
+    .archive-year-group[open]::details-content {
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+    }
+  }
+
+  .archive-year-group .archive-year-item {
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: .55rem;
+    break-inside: avoid;
+    padding: .35rem 0;
+  }
+
+  .archive-year-group .archive-year-list::before,
+  .archive-year-group .archive-year-item::before { content: none; }
+
+  .archive-year-group .archive-year-title { font-size: 1rem; overflow-wrap: anywhere; }
+  .archive-year-group .archive-year-date { color: var(--editorial-muted); line-height: 1.5; }
+
+  @media (max-width: 640px) {
+    .archive-year-group .archive-year-list { columns: 1; }
+  }
+</style>

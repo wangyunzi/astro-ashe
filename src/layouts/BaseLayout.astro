@@ -12,6 +12,7 @@ interface Props {
   description?: string;
   descriptionEn?: string;
   bodyClass?: string;
+  showPageHeader?: boolean;
 }
 
 const {
@@ -19,7 +20,8 @@ const {
   titleEn,
   description = asheConfig.site.description,
   descriptionEn,
-  bodyClass = ""
+  bodyClass = "",
+  showPageHeader = true
 } = Astro.props;
 const pageTitle = title === asheConfig.site.title ? title : `${title} - ${asheConfig.site.title}`;
 const pageTitleEn = titleEn
@@ -43,6 +45,16 @@ const rssUrl = new URL(asheConfig.rss.path, `${asheConfig.site.url.replace(/\/$/
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f3ec" />
+    {asheConfig.darkMode.enabled && <script is:inline>
+      (() => {
+        let saved;
+        try { saved = localStorage.getItem("asheDarkMode"); } catch {}
+        const dark = saved === "on" || (saved !== "off" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.querySelector('meta[name="theme-color"]').content = dark ? "#171512" : "#f6f3ec";
+      })();
+    </script>}
     <meta name="description" content={description} data-i18n-content-en={descriptionEn} />
     <title data-i18n-en={pageTitleEn}>{pageTitle}</title>
     {asheConfig.site.favicon ? <link rel="icon" href={asheConfig.site.favicon} /> : null}
@@ -65,13 +77,18 @@ const rssUrl = new URL(asheConfig.rss.path, `${asheConfig.site.url.replace(/\/$/
     <link rel="stylesheet" href="/ashe/assets/css/responsive.css" />
     <DynamicAsheStyle />
     <link rel="stylesheet" href="/ashe/ashe-astro.css" />
+    <link rel="stylesheet" href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;600&amp;display=swap" />
+    <link rel="stylesheet" href="/ashe/editorial.css" />
     <slot name="head" />
   </head>
 
   <body class={bodyClasses}>
+    <script is:inline>
+      document.body.classList.toggle("ashe-dark-mode", document.documentElement.dataset.theme === "dark");
+    </script>
     <div id="page-wrap">
       <div id="page-header" class={headerClass}>
-        <PageHeader />
+        {showPageHeader && <PageHeader />}
         <MainNavigation />
       </div>
 

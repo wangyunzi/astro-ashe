@@ -4,16 +4,14 @@ import {
   authorHref,
   categoryHref,
   formatDate,
-  postCover,
-  layoutHasLeftSidebar,
-  layoutHasRightSidebar,
+  postCoverPreview,
+  stripMarkdown,
   tagHref,
   type PostEntry
 } from "../lib/ashe";
 import AuthorDescription from "./AuthorDescription.astro";
 import Comments from "./Comments.astro";
 import RelatedPosts from "./RelatedPosts.astro";
-import Sidebar from "./Sidebar.astro";
 
 interface Props {
   post: PostEntry;
@@ -24,12 +22,16 @@ const { post, related } = Astro.props;
 const mainClass = `main-content clear-fix${
   asheConfig.layout.singleWidth === "boxed" ? " boxed-wrapper" : ""
 }`;
-const hasLeftSidebar = layoutHasLeftSidebar(asheConfig.layout.homeLayout);
-const hasRightSidebar = layoutHasRightSidebar(asheConfig.layout.homeLayout);
-const cover = postCover(post);
+const cover = asheConfig.single.showFeaturedImage ? post.data.image : undefined;
+const coverPreview = cover ? postCoverPreview(cover) : null;
+const plainText = stripMarkdown(post.body || "");
+const hanCount = (plainText.match(/\p{Script=Han}/gu) || []).length;
+const wordCount = (plainText.replace(/\p{Script=Han}/gu, " ").match(/[\p{L}\p{N}]+/gu) || []).length;
+const readingMinutes = plainText.trim() ? Math.max(1, Math.ceil(hanCount / 400 + wordCount / 220)) : 0;
 const articleClass = [
   "blog-post",
   "post",
+  "editorial-feature",
   cover && "has-post-thumbnail",
   asheConfig.blog.showDropcaps && "ashe-dropcaps"
 ]
@@ -37,71 +39,60 @@ const articleClass = [
   .join(" ");
 ---
 
-<div class={mainClass} data-sidebar-sticky={String(asheConfig.layout.sidebarSticky)}>
-  {hasLeftSidebar ? <Sidebar side="left" /> : null}
-
-  <div class="main-container">
+<div class:list={[mainClass, "editorial-reading-page"]}>
+  <div class="main-container post-reading-column">
     <article class={articleClass}>
-      {
-        asheConfig.single.showFeaturedImage && cover ? (
-          <div class="post-media">
-            <img src={cover} alt={post.data.title} />
+      <header class="post-header feature-head">
+        {asheConfig.single.showCategories && post.data.categories.length ? (
+          <div class="post-categories feature-kicker">
+            {post.data.categories.map((category) => <a href={categoryHref(category)}>{category}</a>)}
           </div>
-        ) : null
-      }
-
-      <header class="post-header">
-        {
-          asheConfig.single.showCategories && post.data.categories.length ? (
-            <div class="post-categories">
-              {post.data.categories.map((category, index) => (
-                <>
-                  <a href={categoryHref(category)}>{category}</a>
-                  {index < post.data.categories.length - 1 ? <>&nbsp;&nbsp;</> : null}
-                </>
-              ))}
-            </div>
-          ) : null
-        }
+        ) : null}
 
         <h1 class="post-title">{post.data.title}</h1>
 
-        {
-          asheConfig.single.showDate ? (
-            <div class="post-meta clear-fix">
-              {asheConfig.single.showDate ? (
-                <time class="post-date" datetime={post.data.date.toISOString()} data-i18n-date>
-                  {formatDate(post.data.date)}
-                </time>
-              ) : null}
-            </div>
-          ) : null
-        }
+        {asheConfig.single.showDate || asheConfig.single.showAuthor || readingMinutes ? (
+          <div class="feature-byline">
+            {asheConfig.single.showAuthor ? (
+              <span><span data-i18n-en="By">文 /</span> <a href={authorHref(post.data.author)}>{post.data.author}</a></span>
+            ) : null}
+            {asheConfig.single.showDate ? (
+              <time datetime={post.data.date.toISOString()} data-i18n-date>{formatDate(post.data.date)}</time>
+            ) : null}
+            {readingMinutes ? (
+              <span data-i18n-en={`${readingMinutes} min read`}>{readingMinutes} 分钟阅读</span>
+            ) : null}
+          </div>
+        ) : null}
       </header>
 
-      <div class="post-content">
+      {cover ? (
+        <figure class="post-media feature-cover">
+          <img src={coverPreview?.src ?? cover} srcset={coverPreview?.srcset} sizes={coverPreview ? "(max-width: 680px) calc(100vw - 2rem), 40rem" : undefined} width={coverPreview?.width} height={coverPreview?.height} alt="" decoding="async" />
+        </figure>
+      ) : null}
+
+      <div class="post-content feature-prose">
         <slot />
       </div>
 
-      <footer class="post-footer">
-        {
-          post.data.tags.length ? (
+      <footer class="post-footer post-end">
+        <div class="post-end-row">
+          {post.data.tags.length ? (
             <div class="post-tags">
-              {post.data.tags.map((tag) => (
-                <a href={tagHref(tag)}>{tag}</a>
-              ))}
+              {post.data.tags.map((tag) => <a href={tagHref(tag)}>{tag}</a>)}
             </div>
-          ) : null
-        }
-
-        {
-          asheConfig.single.showAuthor ? (
-            <span class="post-author">
-              <span data-i18n="post.authorLabel">作者：</span>
-              <a href={authorHref(post.data.author)}>{post.data.author}</a>
-            </span>
-          ) : null
-        }
+          ) : null}
+          {asheConfig.single.showComments && asheConfig.comments.enabled ? (
+            <button class="post-comments-toggle" type="button" aria-controls="comments" aria-expanded="false">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 11.5a7 7 0 0 1-7 7H5l1.8-3.3A7 7 0 1 1 20 11.5Z" />
+                <path d="M9 11.5h6" />
+              </svg>
+              <span class="screen-reader-text" data-i18n-en="Comments">评论</span>
+            </button>
+          ) : null}
+        </div>
       </footer>
     </article>
 
@@ -109,6 +100,152 @@ const articleClass = [
     <RelatedPosts posts={related} />
     {asheConfig.single.showComments ? <Comments post={post} /> : null}
   </div>
-
-  {hasRightSidebar ? <Sidebar side="right" /> : null}
 </div>
+
+<style>
+  .main-content.editorial-reading-page > .main-container.post-reading-column {
+    float: none;
+    width: 100%;
+    max-width: 40rem;
+    margin-inline: auto;
+    overflow: visible;
+  }
+
+  .editorial-feature .feature-head {
+    margin: 0;
+    padding: clamp(1.5rem, 4.2vw, 3.2rem) 0 clamp(1.75rem, 4vw, 2.7rem);
+    text-align: center;
+  }
+
+  .editorial-feature .feature-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .25rem .9rem;
+    margin: 0 0 .8rem;
+  }
+
+  .editorial-feature .feature-kicker a {
+    color: var(--editorial-accent);
+    font: 500 .84rem/1.6 var(--editorial-serif);
+    letter-spacing: .16em;
+    text-decoration: none;
+  }
+
+  .editorial-feature .feature-kicker a:hover,
+  .editorial-feature .feature-byline a:hover { text-decoration: underline; }
+
+  :global(body.ashe-astro #page-wrap) .editorial-feature .feature-head .post-title {
+    margin: 0;
+    font: 600 clamp(1.8rem, 4.4vw, 2.8rem)/1.35 var(--editorial-serif);
+    letter-spacing: .04em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .editorial-feature .feature-byline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .25rem 1.15rem;
+    margin-top: 1.25rem;
+    color: var(--editorial-muted);
+    font: 400 .86rem/1.55 var(--editorial-serif);
+    letter-spacing: .08em;
+  }
+
+  .editorial-feature .feature-byline a { color: inherit; }
+
+  .editorial-feature .feature-cover {
+    width: 100%;
+    margin: 0 auto clamp(1.75rem, 5vw, 3rem);
+  }
+
+  .editorial-feature .feature-cover img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+    background: var(--editorial-wash);
+  }
+
+  :global(body.ashe-astro #page-wrap) .editorial-feature .feature-prose {
+    font-size: 1.125rem;
+    line-height: 1.95;
+    letter-spacing: .04em;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .feature-prose :global(p) { margin: 0 0 1.2em; }
+  .feature-prose :global(> :first-child) { margin-top: 0; }
+  .feature-prose :global(> :last-child) { margin-bottom: 0; }
+
+  .feature-prose :global(:is(h2, h3, h4)) {
+    margin: 2em 0 .75em;
+    font-weight: 600;
+    line-height: 1.5;
+    scroll-margin-top: 5rem;
+  }
+
+  .feature-prose :global(h2) { font-size: 1.3rem; }
+  .feature-prose :global(h3) { font-size: 1.12rem; }
+  .feature-prose :global(h4) { font-size: 1rem; }
+
+  .feature-prose :global(a:not(:has(img))) {
+    color: var(--editorial-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+  }
+
+  .feature-prose :global(pre) { max-width: 100%; overflow-x: auto; }
+
+  @media (max-width: 640px) {
+    :global(body.ashe-astro #page-wrap) .editorial-feature .feature-prose { font-size: 1.0625rem; line-height: 1.88; }
+    .editorial-feature .feature-cover img { aspect-ratio: 16 / 9; }
+  }
+
+  .post-end-row {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+
+  .post-end-row .post-tags {
+    min-width: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+    overflow-wrap: anywhere;
+  }
+
+  .post-end-row .post-tags a { margin: 0; }
+
+  .post-end .post-author { margin-top: .4rem; }
+
+  .post-end-row .post-comments-toggle {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    margin-inline-start: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--editorial-muted);
+    cursor: pointer;
+  }
+
+  .post-end-row .post-comments-toggle:hover,
+  .post-end-row .post-comments-toggle[aria-expanded="true"] {
+    color: var(--editorial-accent);
+  }
+
+  .post-end-row .post-comments-toggle:focus-visible {
+    outline: 1px solid var(--editorial-accent);
+    outline-offset: -3px;
+  }
+</style>

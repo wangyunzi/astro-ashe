@@ -12,7 +12,7 @@ const { fallbackAvatar, fallbackBio, fallbackBioEn } = asheConfig.author;
 
 <div class="author-description">
   <div class="author-avatar">
-    <img src={fallbackAvatar} alt="" width="80" height="80" />
+    <img src={fallbackAvatar} alt="" width="80" height="80" loading="lazy" decoding="async" />
   </div>
   <h4>
     <a href={authorHref(post.data.author)}>{post.data.author}</a>

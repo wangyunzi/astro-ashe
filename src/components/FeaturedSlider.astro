@@ -1,6 +1,6 @@
 ---
 import { asheConfig } from "../ashe.config";
-import { categoryHref, excerpt, formatDate, postCover, postHref, postSummary, type PostEntry } from "../lib/ashe";
+import { categoryHref, excerpt, formatDate, postCover, postCoverPreview, postHref, postSummary, type PostEntry } from "../lib/ashe";
 
 interface Props {
   posts: PostEntry[];
@@ -8,8 +8,10 @@ interface Props {
 
 const { posts } = Astro.props;
 const sliderPosts = posts
-  .filter((post) => (asheConfig.featuredSlider.requireImages ? postCover(post) : true))
-  .slice(0, asheConfig.featuredSlider.amount);
+  .map((post) => ({ post, cover: postCover(post) }))
+  .filter(({ cover }) => !asheConfig.featuredSlider.requireImages || cover)
+  .slice(0, asheConfig.featuredSlider.amount)
+  .map(({ post, cover }) => ({ post, cover, preview: postCoverPreview(cover) }));
 const areaClass = `featured-slider-area${
   asheConfig.layout.sliderWidth === "boxed" ? " boxed-wrapper" : ""
 }`;
@@ -28,9 +30,24 @@ const sliderClass = `ashe-astro-slider${
         data-autoplay={String(asheConfig.featuredSlider.autoplay)}
         data-interval={String(asheConfig.featuredSlider.intervalMs)}
       >
-        {sliderPosts.map((post, index) => (
+        {sliderPosts.map(({ post, cover, preview }, index) => (
           <div class:list={["slider-item", index === 0 && "slick-current"]}>
-            <div class="slider-item-bg" style={`background-image:url(${postCover(post)});`}></div>
+            <div class="slider-item-bg">
+              {cover ? (
+                <img
+                  src={index === 0 ? preview?.src ?? cover : undefined}
+                  srcset={index === 0 ? preview?.srcset : undefined}
+                  sizes={preview ? "100vw" : undefined}
+                  data-slide-src={index > 0 ? preview?.src ?? cover : undefined}
+                  data-slide-srcset={index > 0 ? preview?.srcset : undefined}
+                  width={preview?.width}
+                  height={preview?.height}
+                  fetchpriority={index === 0 ? "high" : undefined}
+                  decoding="async"
+                  alt=""
+                />
+              ) : null}
+            </div>
 
             <div class="cv-container image-overlay">
               <div class="cv-outer">
