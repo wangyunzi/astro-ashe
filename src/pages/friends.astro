@@ -19,8 +19,73 @@ const descriptionEn = friendsPage.data.descriptionEn || friendsPage.data.titleEn
 ---
 
 <BaseLayout title={title} titleEn={titleEn} description={description} descriptionEn={descriptionEn} bodyClass="page page-friends">
-  <PageShell title={title} titleEn={titleEn} description={description} descriptionEn={descriptionEn}>
+  <PageShell title={title} titleEn={titleEn} description={description} descriptionEn={descriptionEn} centered>
     <LinksPageGroups page={friendsPage} />
-    <Content />
+    <section class="friends-notes" aria-labelledby="friends-notes-title">
+      <h2 id="friends-notes-title" data-i18n-en="A note on links">关于友链</h2>
+      <p class="friends-note-status" data-i18n-en="Not accepting new links for now.">暂不添加友链</p>
+      <Content />
+    </section>
   </PageShell>
 </BaseLayout>
+
+<style>
+  :global(.page-friends .page-shell-centered > .page > .post-header),
+  :global(.page-friends .page-shell-centered > .page > .post-content) {
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+
+  :global(.page-friends .page-shell-centered > .page > .post-header) {
+    margin-bottom: clamp(2.1rem, 6vw, 3.6rem);
+    text-align: start;
+  }
+
+  :global(.page-friends .post-header > .page-title) {
+    margin: 0;
+    color: var(--editorial-ink);
+    font: 600 clamp(1.65rem, 4vw, 2.25rem)/1.35 var(--editorial-display);
+  }
+
+  :global(.page-friends .post-header > .page-description) {
+    margin: .65rem 0 0;
+    color: var(--editorial-muted);
+    font-size: .95rem;
+    line-height: 1.75;
+  }
+
+  .friends-notes {
+    max-width: 36rem;
+    margin-block-start: clamp(3rem, 8vw, 5rem);
+    padding-block-start: clamp(1.4rem, 4vw, 2rem);
+    border-top: 1px solid var(--editorial-line);
+    font-size: .95rem;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+  }
+
+  .friends-notes h2 {
+    margin: 0;
+    font: 600 1.32rem/1.45 var(--editorial-display);
+  }
+
+  .friends-notes .friends-note-status {
+    margin: .35rem 0 0;
+    color: var(--editorial-muted);
+    font-size: .88rem;
+  }
+
+  .friends-notes :global(h3) {
+    margin: 1.8rem 0 .65rem;
+    font: 600 1.04rem/1.5 var(--editorial-display);
+  }
+
+  .friends-notes :global(ul) { margin: 0; padding-inline-start: 1.2em; }
+  .friends-notes :global(li + li) { margin-block-start: .5rem; }
+
+  .friends-notes :global(.friends-note-afterword) {
+    margin: 1.1rem 0 0;
+    color: var(--editorial-muted);
+    font-size: .88rem;
+  }
+</style>

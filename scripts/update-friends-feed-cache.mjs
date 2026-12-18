@@ -4,6 +4,7 @@ import process from "node:process";
 import Parser from "rss-parser";
 import yaml from "js-yaml";
 import { asheRuntimeConfig, configuredUserAgent } from "../src/ashe.runtime-config.mjs";
+import { friendSiteKey, readFriendActivity, recordFriendActivity } from "../src/lib/friend-activity.mjs";
 
 const root = process.cwd();
 const friendsPath = path.join(root, "src/content/pages/friends.md");
@@ -118,7 +119,7 @@ async function getConfiguredFeeds() {
   return uniqueFeeds([...inlineFeeds, ...extraFeeds, ...dataFeeds].map(normalizeFeed).filter(Boolean));
 }
 
-async function fetchFeed(feed, perFeedLimit) {
+async function fetchFeed(feed, perFeedLimit, now) {
   const candidates = [feed.feed, ...feed.feedCandidates].filter(Boolean);
   let parsed = null;
   let lastError = null;
@@ -136,8 +137,14 @@ async function fetchFeed(feed, perFeedLimit) {
     throw new Error(lastError?.message || `No valid RSS feed found for ${feed.site}`);
   }
 
-  return (parsed.items || []).slice(0, perFeedLimit).map((item) => {
-    const rawDate = item.isoDate || item.pubDate || item.published || item.created || "";
+  const publishedDate = (item) => item.isoDate || item.pubDate || item.published || item.created || "";
+  const entries = parsed.items || [];
+  const latest = entries.reduce((current, item) => {
+    const timestamp = Date.parse(publishedDate(item));
+    return timestamp <= now && timestamp > current ? timestamp : current;
+  }, -Infinity);
+  const items = entries.slice(0, perFeedLimit).map((item) => {
+    const rawDate = publishedDate(item);
     const date = rawDate ? new Date(rawDate) : null;
     const content = item.contentSnippet || stripHtml(item.content || item["content:encoded"] || "");
     const summary = content.trim().replace(/\s+/g, " ").slice(0, 180);
@@ -158,6 +165,7 @@ async function fetchFeed(feed, perFeedLimit) {
       category: feed.category
     };
   });
+  return { items, latest: Number.isFinite(latest) ? new Date(latest).toISOString() : null };
 }
 
 async function settleWithConcurrency(entries, limit, worker) {
@@ -213,6 +221,7 @@ async function readExistingCache() {
       updatedAt: typeof cache.updatedAt === "string" ? cache.updatedAt : "",
       expiresAt: typeof cache.expiresAt === "string" ? cache.expiresAt : "",
       items: Array.isArray(cache.items) ? cache.items : [],
+      latestBySite: cache.latestBySite,
       errors: Array.isArray(cache.errors) ? cache.errors : []
     };
   } catch {
@@ -233,7 +242,8 @@ async function main() {
   const cacheItemLimit = Number(process.env.RSS_CACHE_ITEM_LIMIT || 80);
   const maxAgeDays = Number(process.env.RSS_CACHE_MAX_AGE_DAYS || 120);
   const maxAgeMs = maxAgeDays * 24 * 60 * 60 * 1000;
-  const results = await settleWithConcurrency(feeds, fetchConcurrency, (feed) => fetchFeed(feed, perFeedLimit));
+  const activity = readFriendActivity(existingCache, now.getTime());
+  const results = await settleWithConcurrency(feeds, fetchConcurrency, (feed) => fetchFeed(feed, perFeedLimit, now.getTime()));
   const errors = [];
   const items = [];
   const successes = [];
@@ -242,11 +252,12 @@ async function main() {
     const feed = feeds[index];
 
     if (result.status === "fulfilled") {
-      items.push(...result.value);
+      items.push(...result.value.items);
+      recordFriendActivity(activity, friendSiteKey(feed.site), result.value.latest, now.getTime());
       successes.push({
         source: feed.title,
         sourceType: feed.sourceType,
-        count: result.value.length
+        count: result.value.items.length
       });
       return;
     }
@@ -290,7 +301,14 @@ async function main() {
     })
     .slice(0, cacheItemLimit);
 
+  // Keep one date per currently configured site, even when it drops out of the feed window.
+  const configuredSites = new Set(feeds.map((feed) => friendSiteKey(feed.site)));
+  const latestBySite = Object.fromEntries(
+    [...activity].filter(([key]) => configuredSites.has(key))
+      .map(([key, timestamp]) => [key, new Date(timestamp).toISOString()])
+  );
   const cache = {
+    latestBySite,
     updatedAt: now.toISOString(),
     expiresAt: new Date(now.getTime() + 6 * 60 * 60 * 1000).toISOString(),
     items: freshItems,

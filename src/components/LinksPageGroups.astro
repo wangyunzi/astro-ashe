@@ -1,5 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import feedCache from "../data/friends-feed-cache.json";
+import { friendSiteKey, readFriendActivity, recentFriendCutoff } from "../lib/friend-activity.mjs";
 
 interface Props {
   page: CollectionEntry<"pages">;
@@ -8,34 +10,138 @@ interface Props {
 const { page } = Astro.props;
 const groups = page.data.groups;
 
-const getAvatarInitial = (title: string) => title.trim().slice(0, 1).toUpperCase();
+const isFriendsPage = page.id === "friends";
+const now = Date.now();
+const activity = isFriendsPage ? readFriendActivity(feedCache, now) : new Map();
+const recentCutoff = recentFriendCutoff(now);
+const isRecent = (href: string) => (activity.get(friendSiteKey(href)) ?? -Infinity) >= recentCutoff;
+const directoryGroups = groups.flatMap((group) => {
+  if (!isFriendsPage || group.title !== (page.data.friendsGroupTitle ?? "友情链接")) {
+    return [{ ...group, activityGroup: false }];
+  }
+
+  return [
+    { title: "近期更新", titleEn: "Recently updated", items: group.items.filter((item) => isRecent(item.href)), activityGroup: true },
+    { title: "长期掉线", titleEn: "Long inactive", items: group.items.filter((item) => !isRecent(item.href)), activityGroup: true }
+  ].filter((section) => section.items.length > 0);
+});
+const getAvatarInitial = (title: string) => Array.from(title.trim())[0]?.toUpperCase();
 ---
 
 {
   groups.length ? (
-    <div class="links-page-groups ashe-link-cards" aria-label={page.data.title}>
-      {groups.map((group) => (
-        <section class="links-page-group">
-          <h2 data-i18n-en={group.titleEn}>{group.title}</h2>
-          <div class="links-page-grid">
-            {group.items.map((item) => (
-              <a class="links-page-card" href={item.href} target="_blank" rel="noreferrer">
-                <span class="links-page-card-icon" aria-hidden="true">
-                  {item.avatar ? (
-                    <img src={item.avatar} alt="" loading="lazy" decoding="async" />
-                  ) : (
-                    <span class="links-page-card-initial">{getAvatarInitial(item.title)}</span>
-                  )}
-                </span>
-                <span class="links-page-card-content">
-                  <strong data-i18n-en={item.titleEn}>{item.title}</strong>
-                  <span data-i18n-en={item.descriptionEn}>{item.description}</span>
-                </span>
-              </a>
-            ))}
-          </div>
-        </section>
-      ))}
+    <div class:list={isFriendsPage ? "friend-directory" : "links-page-groups ashe-link-cards"} aria-label={page.data.title}>
+      {directoryGroups.map((group) => {
+        const showActivity = group.activityGroup;
+        return (
+          <section class:list={isFriendsPage ? "directory-section" : "links-page-group"}>
+            <h2 data-i18n-en={group.titleEn}>{group.title}</h2>
+            <div class:list={isFriendsPage ? "directory-grid" : "links-page-grid"}>
+              {group.items.map((item) => {
+                const active = showActivity && isRecent(item.href);
+                return (
+                  <a class:list={isFriendsPage ? ["directory-link", { "is-recent": active }] : "links-page-card"} href={item.href} target="_blank" rel="noreferrer">
+                    <span class:list={isFriendsPage ? "directory-mark" : "links-page-card-icon"} aria-hidden="true">
+                      {item.avatar ? (
+                        <img src={item.avatar} alt="" loading="lazy" decoding="async" />
+                      ) : (
+                        <span class="links-page-card-initial">{getAvatarInitial(item.title)}</span>
+                      )}
+                    </span>
+                    <span class:list={isFriendsPage ? "directory-copy" : "links-page-card-content"}>
+                      <strong data-i18n-en={item.titleEn}>{item.title}</strong>
+                      {item.description && <span class:list={isFriendsPage && "directory-description"} data-i18n-en={item.descriptionEn}>{item.description}</span>}
+                    </span>
+                    {showActivity && <span class="directory-status-dot" aria-hidden="true"></span>}
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
     </div>
   ) : null
 }
+
+<style>
+  .friend-directory {
+    display: grid;
+    gap: clamp(1.85rem, 5vw, 2.75rem);
+    overflow-wrap: anywhere;
+  }
+
+  .friend-directory .directory-section h2 {
+    margin: 0 0 clamp(.9rem, 2.4vw, 1.3rem);
+    color: var(--editorial-ink);
+    font: 600 1.13rem/1.5 var(--editorial-display);
+    letter-spacing: .06em;
+  }
+
+  .directory-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .42rem clamp(.9rem, 3vw, 1.5rem);
+  }
+
+  @media (min-width: 34rem) {
+    .directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 48rem) {
+    .directory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .friend-directory a.directory-link {
+    --directory-avatar-size: 1.85rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--directory-avatar-size) minmax(0, 1fr);
+    align-items: start;
+    gap: .62rem;
+    padding-block: .38rem;
+    color: var(--editorial-ink);
+    text-decoration: none;
+    box-shadow: none;
+  }
+
+  .friend-directory a.directory-link:is(:hover, :focus-visible) .directory-copy strong {
+    color: var(--editorial-accent);
+    text-decoration: underline;
+    text-underline-offset: .24em;
+  }
+  .directory-link:focus-visible { outline: 2px solid var(--editorial-accent); outline-offset: .22rem; }
+
+  .directory-mark {
+    display: grid;
+    place-items: center;
+    width: var(--directory-avatar-size);
+    height: var(--directory-avatar-size);
+    margin-block-start: .1rem;
+    border-radius: .3rem;
+    background: var(--editorial-wash);
+    color: var(--editorial-muted);
+    font: 600 .75rem/1 var(--editorial-serif);
+    overflow: hidden;
+  }
+
+  .directory-mark img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .directory-copy { min-width: 0; display: grid; gap: .22rem; }
+  .directory-copy strong { font-size: .98rem; font-weight: 600; line-height: 1.5; }
+  .directory-description { color: var(--editorial-muted); font-size: .85rem; line-height: 1.65; }
+
+  .friend-directory a.directory-link:has(.directory-status-dot) { padding-inline-end: 1.1rem; }
+
+  .directory-status-dot {
+    position: absolute;
+    inset-block-start: .88rem;
+    inset-inline-end: .12rem;
+    width: .4rem;
+    height: .4rem;
+    border-radius: 50%;
+    background: var(--editorial-muted);
+    opacity: .6;
+  }
+
+  .is-recent .directory-status-dot { background: var(--editorial-accent); opacity: 1; }
+</style>

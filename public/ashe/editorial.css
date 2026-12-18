@@ -7,8 +7,9 @@
   --editorial-wash: #ebe6db;
   --editorial-accent: #b2412c;
   --editorial-surface: #f0ebe2;
-  --editorial-serif: "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", "Noto Serif SC", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
-  --editorial-display: "Bodoni 72", Didot, "Bodoni MT", "Playfair Display", var(--editorial-serif);
+  /* Prefer the same bundled glyphs on every platform; keep regional fallbacks for missing glyphs. */
+  --editorial-serif: "Noto Serif SC Variable", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  --editorial-display: var(--editorial-serif);
   background-color: var(--editorial-paper);
 }
 

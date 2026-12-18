@@ -18,7 +18,7 @@ const currentYear = Number(new Intl.DateTimeFormat("en", { year: "numeric", time
   bodyClass="page page-archives archive"
 >
   <PageShell title={pageConfig.title} titleEn={pageConfig.titleEn} centered>
-    <ArchiveYearGroups posts={posts} openYear={currentYear} />
+    <ArchiveYearGroups posts={posts} openYear={currentYear} yearNavigation />
   </PageShell>
 </BaseLayout>
 

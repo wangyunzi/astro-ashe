@@ -19,17 +19,16 @@ const albumCards = albums.map((album) => {
       {albumCards.map(({ album, cover, preview, photoCount }) => (
         <article class="gallery-album-card">
           <a
-            class="gallery-album-cover lazy-image-shell"
+            class="gallery-album-link"
             href={albumHref(album)}
-            aria-label={`打开相簿：${album.data.title}`}
-            data-i18n-aria-label-en={`Open album: ${album.data.title}`}
           >
+            <span class="gallery-album-photo lazy-image-shell" aria-hidden="true">
             {cover ? (
               <img
                 src={preview?.smallSrc ?? cover}
                 srcset={preview?.srcset}
-                sizes={preview ? "(max-width: 560px) 48vw, (max-width: 900px) 32vw, 300px" : undefined}
-                alt={album.data.title}
+                sizes={preview ? "(max-width: 34rem) 92vw, (max-width: 54rem) 46vw, 300px" : undefined}
+                alt=""
                 class="js-lazy-image"
                 loading="lazy"
                 decoding="async"
@@ -37,9 +36,10 @@ const albumCards = albums.map((album) => {
                 height="400"
               />
             ) : null}
-            <span class="gallery-album-overlay">
-              <span class="gallery-album-title">{album.data.title}</span>
-              <span class="gallery-album-meta">
+            </span>
+            <span class="gallery-caption-copy">
+              <span class="gallery-caption-title">{album.data.title}</span>
+              <span class="gallery-caption-meta">
                 <time datetime={album.data.date.toISOString()} data-i18n-date>
                   {formatDate(album.data.date)}
                 </time>
@@ -59,3 +59,44 @@ const albumCards = albums.map((album) => {
     </div>
   )
 }
+
+<style>
+  .gallery-album-grid.gallery-album-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.65rem, 4vw, 2.65rem) clamp(1rem, 3vw, 1.7rem);
+    margin: 0;
+  }
+
+  @media (min-width: 34rem) {
+    .gallery-album-grid.gallery-album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 54rem) {
+    .gallery-album-grid.gallery-album-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  a.gallery-album-link { display: block; text-decoration: none; color: var(--editorial-ink); box-shadow: none; }
+  .gallery-album-link:focus-visible { outline: 2px solid var(--editorial-accent); outline-offset: .24rem; }
+  .gallery-album-link:is(:hover, :focus-visible) .gallery-caption-title { color: var(--editorial-accent); }
+
+  .gallery-album-photo {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: .18rem;
+    background-color: var(--editorial-wash);
+  }
+
+  .gallery-album-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .gallery-caption-copy { display: grid; gap: .28rem; margin-block-start: .7rem; overflow-wrap: anywhere; }
+  .gallery-caption-title { font: 600 1.07rem/1.45 var(--editorial-display); }
+  .gallery-caption-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .2rem .7rem;
+    color: var(--editorial-muted);
+    font-size: .79rem;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

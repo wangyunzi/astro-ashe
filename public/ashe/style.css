@@ -310,7 +310,7 @@ table {
 input,
 textarea,
 select {
-  font-family: 'Open Sans';
+  font-family: var(--editorial-serif, serif);
   outline: 0;
   -webkit-border-radius: 0;
 }
@@ -566,7 +566,7 @@ blockquote {
 }
 
 blockquote p {
-  font-family: 'Playfair Display';
+  font-family: var(--editorial-display, serif);
   font-size: 19px;
   line-height: 30.7px;
   letter-spacing: 0.5px;
@@ -1403,7 +1403,7 @@ sup {
 #featured-links h6 {
   display: inline-block;
   padding: 9px 20px;
-  font-family: 'Open Sans';
+  font-family: var(--editorial-serif, serif);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 1px;
@@ -1584,7 +1584,7 @@ sup {
 }
 
 .no-result-found h3 {
-  font-family: 'Open Sans';
+  font-family: var(--editorial-serif, serif);
   font-size: 40px;
   margin-bottom: 20px;
   letter-spacing: 2px;
@@ -1990,7 +1990,7 @@ sup {
 }
 
 .related-posts h3 {
-  font-family: 'Open Sans';
+  font-family: var(--editorial-serif, serif);
   margin-bottom: 19px;
   text-align: center;
   line-height: 1;
@@ -2103,7 +2103,7 @@ sup {
 }
 
 .comment-author {
-  font-family: 'Open Sans';
+  font-family: var(--editorial-serif, serif);
   font-size: 13px;
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -2547,7 +2547,7 @@ body:not(.elementor-page) .gallery-item {
 }
 
 .instagram-title h2 {
-  font-family: 'Open Sans';
+  font-family: var(--editorial-serif, serif);
   font-size: 14px;
   letter-spacing: 1px;
   font-weight: bold;
@@ -2992,7 +2992,7 @@ h5,
 h6,
 #reply-title,
 #reply-title a {
-  font-family: 'Playfair Display';
+  font-family: var(--editorial-display, serif);
   font-weight: 400;
 }
 
@@ -3000,7 +3000,7 @@ h6,
 body,
 .page-404 h2,
 .comment-author {
-  font-family: 'Open Sans';
+  font-family: var(--editorial-serif, serif);
   font-size: 15px;
   letter-spacing: 0px;
 }
@@ -3024,7 +3024,7 @@ body,
 .upsells.products > h2,
 .crosssells.products > h2,
 .related.products > h2 {
-  font-family: 'Open Sans';
+  font-family: var(--editorial-serif, serif);
   font-size: 14px;
 }
 

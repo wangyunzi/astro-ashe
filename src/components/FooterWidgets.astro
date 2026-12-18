@@ -60,8 +60,14 @@ import SidebarWidgets from "./SidebarWidgets.astro";
     overflow-wrap: anywhere;
   }
   .footer-widgets :global(.widget_footer_links:not(.widget_site_info) ul) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .24rem 1rem; }
-  .footer-widgets :global(.widget_site_info ul) { display: flex; flex-wrap: wrap; justify-content: start; gap: .22rem .9rem; }
-  .footer-widgets :global(.widget_site_info .site-runtime-item) { flex: 0 0 100%; }
+  .footer-widgets :global(.widget_site_info ul) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: start;
+    gap: .25rem .8rem;
+  }
+  .footer-widgets :global(.widget_site_info .site-icp-item) { white-space: nowrap; }
   :global(body.ashe-astro #page-wrap #page-footer) .footer-widgets :global(a) { color: var(--editorial-muted); }
   :global(body.ashe-astro #page-wrap #page-footer) .footer-widgets :global(a:hover),
   :global(body.ashe-astro #page-wrap #page-footer) .footer-widgets :global(a:focus-visible) { color: var(--editorial-accent); text-decoration: underline; text-underline-offset: .2em; }

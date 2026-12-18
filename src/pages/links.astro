@@ -12,75 +12,38 @@ const feedPage = {
 };
 
 const items = feedCache.items
-  .map((item) => ({
-    ...item,
-    date: item.date ? new Date(item.date) : null
-  }))
+  .map((item) => ({ ...item, timestamp: Date.parse(item.date ?? "") }))
+  .filter((item) => Number.isFinite(item.timestamp))
+  .sort((a, b) => b.timestamp - a.timestamp)
   .slice(0, feedPage.limit);
 
-function formatAbsoluteTime(date: Date) {
-  return new Intl.DateTimeFormat("zh-CN", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit"
-  }).format(date);
+const dateFormat = new Intl.DateTimeFormat("zh-CN", {
+  timeZone: "Asia/Shanghai",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit"
+});
+
+const monthFormat = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit" });
+const editions = new Map<string, typeof items>();
+for (const item of items) {
+  const month = monthFormat.format(item.timestamp);
+  if (!editions.has(month)) editions.set(month, []);
+  editions.get(month)!.push(item);
 }
 
-function formatAbsoluteTimeEn(date: Date) {
-  return new Intl.DateTimeFormat("en", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit"
-  }).format(date);
-}
-
-function formatRelativeTime(date: Date) {
-  const diff = Date.now() - date.getTime();
-  const minute = 60 * 1000;
-  const hour = 60 * minute;
-  const day = 24 * hour;
-
-  if (diff < hour) {
-    return `${Math.max(1, Math.floor(diff / minute))} 分钟前`;
-  }
-
-  if (diff < day) {
-    return `${Math.max(1, Math.floor(diff / hour))} 小时前`;
-  }
-
-  if (diff < day * 7) {
-    return `${Math.max(1, Math.floor(diff / day))} 天前`;
-  }
-
-  return formatAbsoluteTime(date);
-}
-
-function formatRelativeTimeEn(date: Date) {
-  const diff = Date.now() - date.getTime();
-  const minute = 60 * 1000;
-  const hour = 60 * minute;
-  const day = 24 * hour;
-
-  if (diff < hour) {
-    const value = Math.max(1, Math.floor(diff / minute));
-    return `${value} ${value === 1 ? "minute" : "minutes"} ago`;
-  }
-
-  if (diff < day) {
-    const value = Math.max(1, Math.floor(diff / hour));
-    return `${value} ${value === 1 ? "hour" : "hours"} ago`;
-  }
-
-  if (diff < day * 7) {
-    const value = Math.max(1, Math.floor(diff / day));
-    return `${value} ${value === 1 ? "day" : "days"} ago`;
-  }
-
-  return formatAbsoluteTimeEn(date);
+function articleExcerpt(summary: string | undefined, title: string, limit: number) {
+  const text = (summary ?? "")
+    .replace(/!\[[^\]]*\]\([^)]*\)|<[^>]+>|\[![A-Z]+\]|:[a-z][a-z0-9_+-]+:/gi, " ")
+    .replace(/\s+/gu, " ")
+    .trim();
+  const heading = title.trim();
+  const excerpt = (heading && text.startsWith(heading) ? text.slice(heading.length) : text)
+    .trim()
+    .replace(/^(?:\d{1,2}\s+[A-Za-z]{3,9},\s*\d{4}\s+|(?:null|undefined)\b\s*)+/i, "")
+    .trim();
+  const chars = Array.from(excerpt);
+  return chars.length > limit ? `${chars.slice(0, limit).join("").trimEnd().replace(/[.。…]+$/u, "")}…` : excerpt;
 }
 ---
 
@@ -91,63 +54,133 @@ function formatRelativeTimeEn(date: Date) {
   descriptionEn={feedPage.descriptionEn}
   bodyClass="page page-links"
 >
-  <PageShell title={feedPage.title} titleEn={feedPage.titleEn} description={feedPage.description} descriptionEn={feedPage.descriptionEn}>
-    {
-      items.length ? (
-        <div class="friends-feed-list friends-feed-moments">
-          {items.map((item) => (
-            <article class="friends-feed-item friends-moment-card">
-              <div class="friends-moment-avatar-wrap">
-                {item.avatar ? (
-                  <img class="friends-feed-avatar" src={item.avatar} alt="" loading="lazy" decoding="async" />
-                ) : (
-                  <span class="friends-feed-avatar friends-feed-avatar-placeholder" aria-hidden="true">
-                    {item.source.slice(0, 1)}
-                  </span>
-                )}
-              </div>
-
-              <div class="friends-moment-body">
-                <div class="friends-moment-head">
-                  <a class="friends-moment-name" href={item.sourceUrl} target="_blank" rel="noreferrer" data-i18n-en={item.sourceEn}>
-                    {item.source}
-                  </a>
-                  {item.description ? <div class="friends-moment-bio" data-i18n-en={item.descriptionEn}>{item.description}</div> : null}
-                </div>
-
-                <div class="friends-moment-content">
-                  <a class="friends-moment-title" href={item.link} target="_blank" rel="noreferrer">
-                    {item.title}
-                  </a>
-                  {item.summary ? <p>{item.summary}</p> : null}
-                </div>
-
-                <div class="friends-moment-meta">
-                  {item.date ? (
-                    <time
-                      datetime={item.date.toISOString()}
-                      title={formatAbsoluteTime(item.date)}
-                      data-i18n-en={formatRelativeTimeEn(item.date)}
-                      data-i18n-title-en={formatAbsoluteTimeEn(item.date)}
-                    >
-                      {formatRelativeTime(item.date)}
-                    </time>
-                  ) : null}
-                  {item.category ? <span>{item.category}</span> : null}
-                  <a href={item.link} target="_blank" rel="noreferrer" data-i18n-en="Read original">查看原文</a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      ) : (
-        <div class="no-result-found">
-          <h3 data-i18n-en="No feed items yet">暂时还没有抓到动态</h3>
-          <p data-i18n-en="Check your configured RSS feeds or try again later.">
-            请先运行缓存更新任务，或稍后等待定时任务刷新。
-          </p>
-        </div>
-      )
-    }
+  <PageShell title={feedPage.title} titleEn={feedPage.titleEn} centered>
+    {editions.size ? (
+      <div class="friends-journal">
+        <p class="journal-intro" data-i18n-en="Recent reads from the blogs I follow.">从友邻博客里，读一读最近写下的事。</p>
+        {[...editions].map(([month, stories]) => (
+          <section class="journal-issue" aria-labelledby={`journal-${month}`}>
+            <h2 class="issue-heading" id={`journal-${month}`}>
+              <time datetime={month}>{month.replace("-", ".")}</time>
+            </h2>
+            <ul class="friends-edition" role="list">
+              {stories.map((item) => {
+                const date = dateFormat.format(item.timestamp).replaceAll("/", ".");
+                const excerpt = articleExcerpt(item.summary, item.title, 95);
+                return (
+                  <li>
+                    <article class="edition-story">
+                      <h3 class="edition-title"><a href={item.link}>{item.title}</a></h3>
+                      <div class="edition-meta">
+                        <span data-i18n-en={item.sourceEn}>{item.source}</span>
+                        <span aria-hidden="true">·</span>
+                        <time datetime={new Date(item.timestamp).toISOString()}>{date}</time>
+                      </div>
+                      {excerpt && <p class="edition-excerpt">{excerpt}</p>}
+                    </article>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
+    ) : (
+      <p class="edition-empty" data-i18n-en="No recent articles yet.">暂时还没有新文章。</p>
+    )}
   </PageShell>
 </BaseLayout>
+
+<style>
+  :global(.page-links .page-shell-centered > .page > .post-header),
+  :global(.page-links .page-shell-centered > .page > .post-content) {
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+
+  :global(.page-links .page-shell-centered > .page > .post-header) {
+    margin-bottom: .6rem;
+    text-align: start;
+  }
+
+  :global(.page-links .page-shell-centered > .page > .post-header > .page-title) {
+    margin: 0;
+    font: 600 clamp(1.65rem, 4vw, 2.25rem)/1.35 var(--editorial-display);
+  }
+
+  .friends-journal p.journal-intro {
+    margin: 0 0 clamp(2.3rem, 6vw, 3.45rem);
+    color: var(--editorial-muted);
+    font-size: .92rem;
+    line-height: 1.75;
+  }
+
+  .journal-issue + .journal-issue { margin-top: clamp(3.1rem, 8vw, 4.6rem); }
+
+  .friends-journal h2.issue-heading {
+    margin: 0 0 1.45rem;
+    color: var(--editorial-muted);
+    font: 600 .82rem/1.5 var(--editorial-serif);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .12em;
+  }
+
+  ul.friends-edition {
+    display: grid;
+    gap: clamp(2rem, 5.5vw, 2.85rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .friends-edition > li { min-width: 0; margin: 0; padding: 0; }
+
+  .edition-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .1rem .45rem;
+    margin-top: .3rem;
+    color: var(--editorial-muted);
+    font-size: .78rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .edition-meta time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .friends-edition h3.edition-title {
+    margin: 0;
+    font-size: clamp(1.13rem, 2.7vw, 1.37rem);
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: .015em;
+    overflow-wrap: anywhere;
+  }
+
+  .friends-edition .edition-title a {
+    color: var(--editorial-ink);
+    text-decoration: none;
+    box-shadow: none;
+  }
+
+  .friends-edition .edition-title a:is(:hover, :focus-visible) {
+    color: var(--editorial-accent);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  .edition-title a:focus-visible { outline: 2px solid var(--editorial-accent); outline-offset: .24rem; }
+
+  .friends-edition p.edition-excerpt {
+    max-width: 32rem;
+    margin: .65rem 0 0;
+    color: var(--editorial-muted);
+    font-size: .93rem;
+    line-height: 1.85;
+    letter-spacing: .02em;
+    overflow-wrap: anywhere;
+  }
+
+  .edition-empty { color: var(--editorial-muted); }
+</style>

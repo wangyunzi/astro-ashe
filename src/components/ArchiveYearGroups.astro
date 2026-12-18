@@ -4,9 +4,10 @@ import { postHref, type PostEntry } from "../lib/ashe";
 interface Props {
   posts: PostEntry[];
   openYear?: number;
+  yearNavigation?: boolean;
 }
 
-const { posts, openYear } = Astro.props;
+const { posts, openYear, yearNavigation = false } = Astro.props;
 const dateFormat = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit"
 });
@@ -24,6 +25,12 @@ const groups = posts.reduce<Array<{ year: number; posts: PostEntry[] }>>((items,
   return items;
 }, []);
 ---
+
+{yearNavigation && groups.length > 0 && (
+  <nav class="archive-year-nav" aria-label="按年份跳转" data-i18n-aria-label-en="Jump to a year">
+    {groups.map(({ year }) => <a href={`#archive-year-${year}`}>{year}</a>)}
+  </nav>
+)}
 
 <div class="archive-year-groups">
   {
@@ -53,7 +60,54 @@ const groups = posts.reduce<Array<{ year: number; posts: PostEntry[] }>>((items,
   }
 </div>
 
+<script>
+  function showArchiveYear(hash: string) {
+    if (!/^#archive-year-\d{4}$/.test(hash)) return;
+    const heading = document.getElementById(hash.slice(1));
+    const group = heading?.closest<HTMLDetailsElement>("details.archive-year-group");
+    if (!group) return;
+    group.open = true;
+    group.scrollIntoView({ block: "start" });
+  }
+
+  document.querySelectorAll<HTMLAnchorElement>(".archive-year-nav a").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (link.hash !== location.hash) return;
+      event.preventDefault();
+      showArchiveYear(link.hash);
+    });
+  });
+  window.addEventListener("hashchange", () => showArchiveYear(location.hash));
+  if (location.hash) requestAnimationFrame(() => showArchiveYear(location.hash));
+</script>
+
 <style>
+  .archive-year-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .35rem 1rem;
+    margin-block: 0 1.4rem;
+  }
+
+  .archive-year-nav a {
+    padding: .25rem .15rem;
+    color: var(--editorial-muted);
+    font: 600 .95rem/1.5 var(--editorial-serif);
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+  }
+
+  .archive-year-nav a:is(:hover, :focus-visible) {
+    color: var(--editorial-accent);
+    text-decoration: underline;
+    text-underline-offset: .24em;
+  }
+
+  .archive-year-nav a:focus-visible { outline: 1px solid currentColor; outline-offset: .2rem; }
+  .archive-year-group, .archive-year-heading { scroll-margin-block-start: 5rem; }
+
   .archive-year-groups .archive-year-group {
     border-color: var(--editorial-line);
     padding-block: .35rem .55rem;

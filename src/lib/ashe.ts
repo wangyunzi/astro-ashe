@@ -580,8 +580,6 @@ export function buildDynamicCss() {
 
     body {
       background-color: #ffffff;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
     }
 
     .header-logo a,

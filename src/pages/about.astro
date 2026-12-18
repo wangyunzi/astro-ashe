@@ -22,7 +22,62 @@ const descriptionEn = page.data.descriptionEn || page.data.titleEn;
   descriptionEn={descriptionEn}
   bodyClass="page page-about"
 >
-  <PageShell title={page.data.title} titleEn={page.data.titleEn}>
-    <Content />
+  <PageShell title={page.data.title} titleEn={page.data.titleEn} centered>
+    <div class="about-notebook">
+      <Content />
+    </div>
   </PageShell>
 </BaseLayout>
+
+<style>
+  :global(.page-about .page-shell-centered > .page > :is(.post-header, .post-content)) {
+    max-width: 40rem;
+    margin-inline: auto;
+  }
+
+  :global(.page-about .page-shell-centered > .page > .post-header) {
+    margin-bottom: clamp(2rem, 6vw, 3.25rem);
+    text-align: start;
+  }
+
+  :global(.page-about .post-header > .page-title) {
+    margin: 0;
+    font: 600 clamp(1.65rem, 4vw, 2.25rem)/1.35 var(--editorial-display);
+  }
+
+  .about-notebook { font-size: .97rem; line-height: 1.85; overflow-wrap: anywhere; }
+
+  .about-notebook :global(h2) {
+    margin: clamp(2.3rem, 6vw, 3.4rem) 0 .9rem;
+    font: 600 1.25rem/1.5 var(--editorial-display);
+  }
+
+  .about-notebook :global(h2:first-child) { margin-top: 0; }
+
+  .about-notebook :global(#site-notes + ul) { margin: 0; padding-inline-start: 1.25em; }
+  .about-notebook :global(#site-notes + ul li + li) { margin-block-start: .45rem; }
+
+  .about-notebook :global(#site-history + ul) { list-style: none; padding: 0; margin: 0; }
+  .about-notebook :global(#site-history + ul li) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 1.15rem;
+    margin: 0;
+    padding: .38rem 0;
+  }
+  .about-notebook :global(#site-history + ul time) { color: var(--editorial-muted); font-size: .84rem; font-variant-numeric: tabular-nums; }
+
+  @media (min-width: 36rem) {
+    .about-notebook :global(#site-history + ul li) { grid-template-columns: 7rem minmax(0, 1fr); }
+  }
+
+  .about-notebook :global(.about-site-marks) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem 1rem;
+    margin-block-start: 1.8rem;
+  }
+
+  .about-notebook :global(.about-site-marks img) { display: block; width: auto; height: 1.7rem; }
+</style>

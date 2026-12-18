@@ -439,16 +439,13 @@ export const asheConfig = {
   },
 
   typography: {
-    // Google Fonts 样式地址。若改用系统字体，可以留空。
-    googleFontsHref:
-      "https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@400;700&family=Kalam:wght@400;700&family=Rokkitt:wght@400;600&display=swap",
+    // 阅读字体由 BaseLayout 同站加载，外部字体样式不再是默认依赖。
+    googleFontsHref: "",
 
-    bodyFamily: "Open Sans",
-    headingFamily: "Playfair Display",
-
-    // 支持普通 CSS 字体名。Google Fonts 在 BaseLayout 中引入。
-    logoFamily: "Open Sans",
-    navFamily: "Open Sans",
+    bodyFamily: "Noto Serif SC Variable",
+    headingFamily: "Noto Serif SC Variable",
+    logoFamily: "Noto Serif SC Variable",
+    navFamily: "Noto Serif SC Variable",
 
     // 导航文字样式开关。
     navItalic: false,
@@ -487,7 +484,7 @@ export const asheConfig = {
     path: "/links/",
 
     // 页面展示的动态数量；RSS 缓存总量在 scripts/update-friends-feed-cache.mjs 中控制。
-    limit: 8
+    limit: 16
   } satisfies FriendsFeedConfig,
 
   feeds: {

@@ -106,10 +106,18 @@ const runtime = asheConfig.footer.runtime;
             <a href={item.href} data-i18n={item.i18nKey}>{item.label}</a>
           </li>
         ))}
+        <li class="site-icp-item">
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">浙ICP备2022025879号-1</a>
+        </li>
+        <li class="footer-badges">
+          <a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener" title="开往 · 友链接力">
+            <img src="https://www.travellings.cn/assets/logo.gif" alt="开往 · 友链接力" height="32" loading="lazy" decoding="async" />
+          </a>
+          <a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener noreferrer" title="虫洞 · 随机访问十年之约成员博客">
+            <img src="https://www.foreverblog.cn/assets/logo/wormhole_v2_dark.webp" alt="十年之约虫洞" height="32" loading="lazy" decoding="async" />
+          </a>
+        </li>
       </ul>
-      <a class="footer-travellings" href="https://www.travellings.cn/go.html" target="_blank" rel="noopener" title="开往 · 友链接力">
-        <img src="https://www.travellings.cn/assets/logo.gif" alt="开往 · 友链接力" height="32" loading="lazy" decoding="async" />
-      </a>
     </section>
   ) : null
 }
@@ -167,12 +175,14 @@ const runtime = asheConfig.footer.runtime;
     font: 400 .94rem/1.6 var(--editorial-serif);
   }
 
-  .footer-travellings {
-    display: inline-block;
-    margin-top: .65rem;
+  .footer-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .8rem;
   }
 
-  .footer-travellings img {
+  .footer-badges img {
     display: block;
     width: auto;
     height: 32px;

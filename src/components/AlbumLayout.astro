@@ -1,8 +1,6 @@
 ---
 import { asheConfig } from "../ashe.config";
 import { extractMarkdownImages, formatDate, type AlbumEntry } from "../lib/ashe";
-import { layoutHasLeftSidebar, layoutHasRightSidebar } from "../lib/ashe";
-import Sidebar from "./Sidebar.astro";
 import { imagePreview } from "../lib/rehype-image-loading.mjs";
 
 interface Props {
@@ -14,9 +12,6 @@ const images = extractMarkdownImages(album.body);
 const mainClass = `main-content clear-fix${
   asheConfig.layout.singleWidth === "boxed" ? " boxed-wrapper" : ""
 }`;
-const hasLeftSidebar = layoutHasLeftSidebar(asheConfig.layout.homeLayout);
-const hasRightSidebar = layoutHasRightSidebar(asheConfig.layout.homeLayout);
-
 
 const galleryImages = images.map((image) => ({
   ...image,
@@ -25,11 +20,10 @@ const galleryImages = images.map((image) => ({
 ---
 
 <div class={mainClass} data-sidebar-sticky={String(asheConfig.layout.sidebarSticky)}>
-  {hasLeftSidebar ? <Sidebar side="left" /> : null}
-
-  <div class="main-container">
+  <div class="main-container album-centered">
     <section class="page album-page">
       <header class="post-header">
+        <a class="album-back" href="/gallery/" data-i18n-en="← All albums">← 全部相册</a>
         <h1 class="page-title">{album.data.title}</h1>
         <div class="post-meta clear-fix">
           <time class="post-date" datetime={album.data.date.toISOString()} data-i18n-date>
@@ -81,6 +75,32 @@ const galleryImages = images.map((image) => ({
       </div>
     </section>
   </div>
-
-  {hasRightSidebar ? <Sidebar side="right" /> : null}
 </div>
+
+<style>
+  .main-container.album-centered { float: none; width: 100%; max-width: 58rem; margin-inline: auto; }
+  .album-page .post-header { text-align: start; }
+  .album-page .page-title { margin: .55rem 0 .25rem; font: 600 clamp(1.65rem, 4vw, 2.25rem)/1.35 var(--editorial-display); }
+  .album-back, .album-page .post-meta .post-date { color: var(--editorial-muted); font-size: .85rem; }
+  .album-back { text-underline-offset: .2em; }
+  .album-back:hover { color: var(--editorial-accent); }
+  .album-back:focus-visible, .picture-container a:focus-visible { outline: 2px solid var(--editorial-accent); outline-offset: .2rem; }
+
+  #main .inner .gallery-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.5rem, 2vw, 1.15rem);
+    padding-bottom: 0;
+  }
+
+  #main .inner .gallery-container .picture-container { min-width: 0; }
+  #main .inner .gallery-container .picture-container a { background-color: var(--editorial-wash); }
+
+  @media (min-width: 48rem) {
+    #main .inner .gallery-container { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #main .inner .gallery-container .picture-container a .img-thumbnail { transition: none; transform: none; }
+  }
+</style>
