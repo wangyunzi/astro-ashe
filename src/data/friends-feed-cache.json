@@ -1,9 +1,31 @@
 {
   "latestBySite": {
-    "vlieo.com": "2026-10-05T18:27:07.000Z"
+    "vlieo.com": "2026-10-05T18:27:07.000Z",
+    "blog.el9.cn": "2026-12-16T03:35:17.000Z",
+    "lhasa.icu": "2026-12-12T16:05:00.000Z",
+    "tianheg.co": "2026-12-15T16:00:00.000Z",
+    "dusays.com": "2026-12-15T16:00:00.000Z",
+    "1900.live": "2026-12-07T02:07:00.000Z",
+    "jingxin18.cn": "2026-12-04T15:01:20.000Z",
+    "hongtaoh.com": "2026-11-27T23:32:49.000Z",
+    "hutusi.com": "2026-11-27T00:00:00.000Z",
+    "inkss.cn": "2026-11-21T09:58:00.000Z",
+    "imsun.org": "2026-11-08T09:28:00.000Z",
+    "jdeal.cn": "2026-10-24T01:54:58.000Z",
+    "guanqr.com": "2026-10-18T02:09:47.000Z",
+    "eallion.com": "2026-10-15T12:18:44.000Z",
+    "waynerv.com": "2023-03-19T07:42:43.000Z",
+    "immmmm.com": "2026-01-25T00:22:01.000Z",
+    "lisenhui.cn": "2026-02-19T12:31:07.000Z",
+    "yyyzyyyz.cn": "2026-03-15T06:23:22.000Z",
+    "liveout.cn": "2026-05-08T05:06:00.000Z",
+    "easyf12.top": "2026-09-18T23:05:36.000Z",
+    "blog.cuger.cn": "2026-01-07T03:25:00.000Z",
+    "lingxiankong.github.io": "2026-02-22T00:00:00.000Z",
+    "imiku.me": "2022-12-10T13:07:48.000Z"
   },
-  "updatedAt": "2026-12-16T05:45:13.547Z",
-  "expiresAt": "2026-12-16T11:45:13.547Z",
+  "updatedAt": "2026-12-18T13:51:31.380Z",
+  "expiresAt": "2026-12-18T19:51:31.380Z",
   "items": [
     {
       "title": "说说：#2026-12-16 11:35",
@@ -15,6 +37,30 @@
       "feedUrl": "https://blog.el9.cn/feed",
       "sourceType": "friends",
       "description": "个人博客记录日常。",
+      "category": "友情链接"
+    },
+    {
+      "title": "胸前挂个小相机，它把我的日子画成了漫画",
+      "link": "https://dusays.com/posts/903/",
+      "date": "2026-12-15T16:00:00.000Z",
+      "summary": "上一篇写凌晨开椰子，评论区一半人在问：这些细节你哪来的？那些手绘配图是谁画的？答案都挂在胸前：一台 32 克的 Looki L1。这篇把三件事一次说清：它是什么，怎么戴进日常，一天下来能给我什么。 那台小方块是什么 先说结论：它不是相机，也不是运动手环，官方叫法是「AI 生活助手」。 没有屏幕，没有取景框，机身 50.5×16.8×48mm，重 32 克，比",
+      "source": "杜老师说",
+      "sourceUrl": "https://dusays.com",
+      "feedUrl": "https://dusays.com/atom.xml",
+      "sourceType": "friends",
+      "description": "杜老师说。",
+      "category": "友情链接"
+    },
+    {
+      "title": "写作的意义",
+      "link": "https://tianheg.co/posts/why-i-write-a-blog/",
+      "date": "2026-12-15T16:00:00.000Z",
+      "summary": "写作的意义 16 Dec, 2026 写作写给谁？未来的自己。 写作的意义：记录当下，在未来回顾。 写作的媒介：博客（纯文本 Org-mode 公开发表）。 为什么要公开写作：因为有这样一种信念——期待与有趣的陌生人交流。 写作的方法：尽可能地还原自己的真实想法，表达自己的真实观点。 源文（.org） #随笔",
+      "source": "一大加贝",
+      "sourceUrl": "https://tianheg.co/",
+      "feedUrl": "https://tianheg.co/index.xml",
+      "sourceType": "friends",
+      "description": "学习技术，热爱生活。",
       "category": "友情链接"
     },
     {
@@ -32,7 +78,7 @@
     {
       "title": "逛 26 年的 Maker Faire 深圳",
       "link": "https://tianheg.co/posts/visiting-maker-faire-sz-26/",
-      "date": "2026-12-12T12:00:00.000Z",
+      "date": "2026-12-11T16:00:00.000Z",
       "summary": "逛 26 年的 Maker Faire 深圳 12 Dec, 2026 距离上次看这个活动已经过去两年了。当时是开源社的大鹏邀请，说是开源社有个展位需要帮忙看一下，就去看了。但是，当时虽然觉得这些开源硬件新鲜，对我的工作和生活却并没有多大改变。 这次来逛，我也不抱指望一次活动就能改变我的心态。只是来看一下，看看两年过去，这些公司或者组织发展得如何。 十点半到",
       "source": "一大加贝",
       "sourceUrl": "https://tianheg.co/",
@@ -45,7 +91,7 @@
       "title": "Muse 封号、小豆没码：我换了个每月一亿 Token 的 AI 搭子",
       "link": "https://dusays.com/posts/902/",
       "date": "2026-12-09T16:00:00.000Z",
-      "summary": "最近用 AI 助手连着碰了两回壁：Muse 动不动封大陆账号，小豆的邀请码又一位难求。折腾一圈，我换到了 Today——每月一亿 Token，邀请注册还能再送一次重置额度。这篇把它的用法和入口捋一遍。 两边都碰了壁：一个封号，一个没码 先说为什么折腾。 Muse 这东西好用是真好用，但对大陆账号不太友好，用着用着就给你来一下封禁。我前后注册过两个号，都没撑过",
+      "summary": "最近用 AI 助手连着碰了两回壁：Muse 动不动封大陆账号，小豆的邀请码又一位难求。折腾一圈，我换到了 Today，每月一亿 Token，邀请注册还能再送一次重置额度。这篇把它的用法和入口捋一遍。 两边都碰了壁：一个封号，一个没码 先说为什么折腾。 Muse 这东西好用是真好用，但对大陆账号不太友好，用着用着就给你来一下封禁。我前后注册过两个号，都没撑过一",
       "source": "杜老师说",
       "sourceUrl": "https://dusays.com",
       "feedUrl": "https://dusays.com/atom.xml",
@@ -57,7 +103,7 @@
       "title": "Typecho的刷题插件EL9题库",
       "link": "https://blog.el9.cn/notes/el9tk.html",
       "date": "2026-12-09T05:43:00.000Z",
-      "summary": "[!NOTE]目前最新版为v0.5.15 更新于2026.12.09前几天朋友吐槽说现在刷题软件好多广告弹窗，正好月初了免费积分来了我就用ai搓个Typecho的刷题插件，EL9题库是一款Typ...",
+      "summary": "[!NOTE]目前最新版为v0.5.22 更新于2026.12.17前几天朋友吐槽说现在刷题软件好多广告弹窗，正好月初了免费积分来了我就用ai搓个Typecho的刷题插件，EL9题库是一款Typ...",
       "source": "老卢",
       "sourceUrl": "https://blog.el9.cn/",
       "feedUrl": "https://blog.el9.cn/feed",
@@ -165,7 +211,7 @@
       "title": "我把日程、订位和降价提醒，都交给了一颗豆子",
       "link": "https://dusays.com/posts/900/",
       "date": "2026-11-27T16:00:00.000Z",
-      "summary": "豆包最近长出了一个新形态，叫「小豆」。区别是以前你问它才答，现在它会自己找上门：该出门了提醒你、看中的东西降价了喊你、每天给你一份简报。这篇把它的玩法捋一遍。 先说清楚：小豆不是新 App 第一次听到「小豆」我以为字节又发了什么新应用，结果是豆包自己长出来的新形态。入口就在豆包里，同一个账号进去，它就从「你问我答的聊天框」变成了「会主动找你办事的助手」。 这",
+      "summary": "豆包最近长出了一个新形态，叫「小豆」。区别是以前你问它才答，现在它会自己找上门：该出门了提醒你，看中的东西降价了喊你，每天给你一份简报。这篇把它的玩法捋一遍。 先说清楚：小豆不是新 App 第一次听到「小豆」我以为字节又发了什么新应用，结果是豆包自己长出来的新形态。入口就在豆包里，同一个账号进去，它就从「你问我答的聊天框」变成了「会主动找你办事的助手」。 这",
       "source": "杜老师说",
       "sourceUrl": "https://dusays.com",
       "feedUrl": "https://dusays.com/atom.xml",
@@ -249,7 +295,7 @@
       "title": "凌晨一点，我在厨房开椰子",
       "link": "https://dusays.com/posts/899/",
       "date": "2026-11-21T16:00:00.000Z",
-      "summary": "Looki 昨天的 DIARY 记了件挺逗的事：我深夜在厨房拿菜刀给椰子削皮，当夜宵。翻完这六天的记录，我发现白天的自己和深夜的自己，简直像两个人。这篇就顺着这些碎片段，写写我这段日子的原样。 深夜开椰，一把菜刀就够了 11 月 17 号那条 DIARY 只有一句话——深夜在厨房拿菜刀给椰子削皮，准备当夜宵。 我看到的时候笑了。确实有这么回事。那天夜里饿得睡",
+      "summary": "Looki 昨天的 DIARY 记了件挺逗的事：我深夜在厨房拿菜刀给椰子削皮，当夜宵。翻完这六天的记录，我发现白天的自己和深夜的自己，简直像两个人。这篇就顺着这些碎片段，写写我这段日子的原样。 深夜开椰，一把菜刀就够了 11 月 17 号那条 DIARY 只有一句话：深夜在厨房拿菜刀给椰子削皮，准备当夜宵。 我看到的时候笑了。确实有这么回事。那天夜里饿得睡不",
       "source": "杜老师说",
       "sourceUrl": "https://dusays.com",
       "feedUrl": "https://dusays.com/atom.xml",
@@ -693,7 +739,7 @@
       "summary": "今年的中秋假期，我從北京出發，穿過河北承德，來到了內蒙古的烏蘭布統草原。考慮到草原地廣人稀，交通不便，一個人單獨行動很難應對突發事件，我就選擇了跟團出行。團裡總共二十多人，加上我卻只有三個年輕人，其餘大多是已經退休的老法師——可能是因為出發時間是在假期前吧，大部分人還在上班，我是提前一個月跟領導請了三天假才趕過來的。老年人多的最大的好處是，每次一起吃飯的時候",
       "source": "荷戟独彷徨",
       "sourceUrl": "https://guanqr.com/",
-      "feedUrl": "https://guanqr.com/atom.xml",
+      "feedUrl": "https://guanqr.com/rss.xml",
       "sourceType": "friends",
       "description": "爱光学，爱生活，爱创造。",
       "category": "友情链接"
@@ -799,6 +845,18 @@
       "sourceType": "extraFeeds",
       "description": "只用于好友动态的订阅源。",
       "category": "额外动态"
+    },
+    {
+      "title": "迈向新时代，从Gridea迁移到Gridea Pro",
+      "link": "https://vlieo.com/post/migrate-gridea-to-gridea-pro/",
+      "date": "2026-10-05T18:27:07.000Z",
+      "summary": "写在我的博客迁移之时 从2019年开始用Gridea更新博客到现在2026，不知不觉间，竟然已经7年过去了。Gridea作为到目前为止仍然是最用户友好的博客客户端之一，不需要繁琐的terminal操作，也不需要去操心其他繁琐的流程，只需要写作发布就可以了，但是多年没有更新的客户端，遗漏的种种bug在现在也确实谈不上好用。之前Gridea作者的网页端虽然更加的",
+      "source": "记忆一隅",
+      "sourceUrl": "https://vlieo.com/",
+      "feedUrl": "https://vlieo.com/feed.xml",
+      "sourceType": "friends",
+      "description": "凡事总需研究，才会明白。",
+      "category": "友情链接"
     },
     {
       "title": "论坛 SEO 实战：从零散帖子到权重跃升的 5 个动作",
@@ -943,52 +1001,9 @@
       "sourceType": "friends",
       "description": "杜老师说。",
       "category": "友情链接"
-    },
-    {
-      "title": "说说：#2026-09-21 15:21",
-      "link": "https://blog.el9.cn/memos/d4ff5808.html",
-      "date": "2026-09-21T07:25:00.000Z",
-      "summary": "不知道从什么时候起运营商的短信基本上一天一条，比骚扰短信还勤😂{cat_gallery}{/cat_gallery}",
-      "source": "老卢",
-      "sourceUrl": "https://blog.el9.cn/",
-      "feedUrl": "https://blog.el9.cn/feed",
-      "sourceType": "friends",
-      "description": "个人博客记录日常。",
-      "category": "友情链接"
-    },
-    {
-      "title": "No More Blind Dates; Dating Is Fine, Marriage Is Not",
-      "link": "https://tianheg.co/posts/no-more-blind-dates-en/",
-      "date": "2026-09-20T14:57:43.000Z",
-      "summary": "No More Blind Dates; Dating Is Fine, Marriage Is Not 20 Sep, 2026 If she hadn't sent me a text today, I wouldn't have written this piece, because I want to forget that stretch of m",
-      "source": "一大加贝",
-      "sourceUrl": "https://tianheg.co/",
-      "feedUrl": "https://tianheg.co/index.xml",
-      "sourceType": "friends",
-      "description": "学习技术，热爱生活。",
-      "category": "友情链接"
-    },
-    {
-      "title": "我再也不想相亲了；恋爱还是要谈，结婚就算了",
-      "link": "https://tianheg.co/posts/no-more-blind-dates/",
-      "date": "2026-09-20T14:43:24.000Z",
-      "summary": "如果不是她今天给我发短信，我也不会写这篇文章，因为我想忘掉那段经历，尽管它的确教会了我一些东西。她说要电话聊一下，我不觉得有什么好聊的，她打电话的时候我在睡觉。醒来看到她的未接来电，为了避免她再次打来，我把她的号码拉黑了。",
-      "source": "一大加贝",
-      "sourceUrl": "https://tianheg.co/",
-      "feedUrl": "https://tianheg.co/index.xml",
-      "sourceType": "friends",
-      "description": "学习技术，热爱生活。",
-      "category": "友情链接"
     }
   ],
   "errors": [
-    {
-      "source": "是非题",
-      "sourceType": "friends",
-      "site": "https://www.shifeiti.com",
-      "feed": "https://www.shifeiti.com/atom.xml",
-      "message": "Status code 404"
-    },
     {
       "source": "UyoAhz",
       "sourceType": "friends",
@@ -1004,25 +1019,11 @@
       "message": "Request timed out after 4000ms"
     },
     {
-      "source": "Echo's blog",
-      "sourceType": "friends",
-      "site": "https://www.liveout.cn/",
-      "feed": "https://www.liveout.cn/feed",
-      "message": "Status code 503"
-    },
-    {
       "source": "Jdeal",
       "sourceType": "friends",
       "site": "https://www.jdeal.cn",
       "feed": "https://www.jdeal.cn/feed",
-      "message": "getaddrinfo ENOTFOUND www.jdeal.cn"
-    },
-    {
-      "source": "Leonus",
-      "sourceType": "friends",
-      "site": "https://blog.leonus.cn",
-      "feed": "https://blog.leonus.cn/atom.xml",
-      "message": "getaddrinfo ENOTFOUND blog.leonus.cn"
+      "message": "Request timed out after 4000ms"
     },
     {
       "source": "二猫 blog",
@@ -1044,13 +1045,6 @@
       "site": "https://www.frytea.com/",
       "feed": "https://www.frytea.com/atom.xml",
       "message": "Status code 404"
-    },
-    {
-      "source": "Inks",
-      "sourceType": "extraFeeds",
-      "site": "https://inkss.cn/",
-      "feed": "https://inkss.cn/atom.xml",
-      "message": "Request timed out after 4000ms"
     },
     {
       "source": "LMS",
