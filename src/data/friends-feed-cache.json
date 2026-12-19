@@ -11,7 +11,7 @@
     "hutusi.com": "2026-11-27T00:00:00.000Z",
     "inkss.cn": "2026-11-21T09:58:00.000Z",
     "imsun.org": "2026-11-08T09:28:00.000Z",
-    "jdeal.cn": "2026-12-18T01:25:40.000Z",
+    "jdeal.cn": "2026-12-19T11:35:58.000Z",
     "guanqr.com": "2026-10-18T02:09:47.000Z",
     "eallion.com": "2026-10-15T12:18:44.000Z",
     "waynerv.com": "2023-03-19T07:42:43.000Z",
@@ -24,9 +24,21 @@
     "lingxiankong.github.io": "2026-02-22T00:00:00.000Z",
     "imiku.me": "2022-12-10T13:07:48.000Z"
   },
-  "updatedAt": "2026-12-19T16:47:39.905Z",
-  "expiresAt": "2026-12-19T22:47:39.905Z",
+  "updatedAt": "2026-12-19T21:02:05.479Z",
+  "expiresAt": "2026-12-20T03:02:05.479Z",
   "items": [
+    {
+      "title": "片刻・Jdeal 发布了一条新动态~",
+      "link": "https://www.jdeal.cn/cross.html#5389",
+      "date": "2026-12-19T11:35:58.000Z",
+      "summary": "真的是绝了，下雨天加周末，平时20分钟的路程，开了我一个多小时，要老命了🥲 据说无锡今晚会下雪呢",
+      "source": "Jdeal",
+      "sourceUrl": "https://www.jdeal.cn",
+      "feedUrl": "https://www.jdeal.cn/feed",
+      "sourceType": "friends",
+      "description": "Life is like a Design.",
+      "category": "友情链接"
+    },
     {
       "title": "12月读书",
       "link": "https://1900.live/12yue-du-shu/",
@@ -76,18 +88,6 @@
       "category": "友情链接"
     },
     {
-      "title": "胸前挂个小相机，它把我的日子画成了漫画",
-      "link": "https://dusays.com/posts/903/",
-      "date": "2026-12-15T16:00:00.000Z",
-      "summary": "上一篇写凌晨开椰子，评论区一半人在问：这些细节你哪来的？那些手绘配图是谁画的？答案都挂在胸前：一台 32 克的 Looki L1。这篇把三件事一次说清：它是什么，怎么戴进日常，一天下来能给我什么。 那台小方块是什么 先说结论：它不是相机，也不是运动手环，官方叫法是「AI 生活助手」。 没有屏幕，没有取景框，机身 50.5×16.8×48mm，重 32 克，比",
-      "source": "杜老师说",
-      "sourceUrl": "https://dusays.com",
-      "feedUrl": "https://dusays.com/atom.xml",
-      "sourceType": "friends",
-      "description": "杜老师说。",
-      "category": "友情链接"
-    },
-    {
       "title": "写作的意义",
       "link": "https://tianheg.co/posts/why-i-write-a-blog/",
       "date": "2026-12-15T16:00:00.000Z",
@@ -97,6 +97,18 @@
       "feedUrl": "https://tianheg.co/index.xml",
       "sourceType": "friends",
       "description": "学习技术，热爱生活。",
+      "category": "友情链接"
+    },
+    {
+      "title": "胸前挂个小相机，它把我的日子画成了漫画",
+      "link": "https://dusays.com/posts/903/",
+      "date": "2026-12-15T16:00:00.000Z",
+      "summary": "上一篇写凌晨开椰子，评论区一半人在问：这些细节你哪来的？那些手绘配图是谁画的？答案都挂在胸前：一台 32 克的 Looki L1。这篇把三件事一次说清：它是什么，怎么戴进日常，一天下来能给我什么。 那台小方块是什么 先说结论：它不是相机，也不是运动手环，官方叫法是「AI 生活助手」。 没有屏幕，没有取景框，机身 50.5×16.8×48mm，重 32 克，比",
+      "source": "杜老师说",
+      "sourceUrl": "https://dusays.com",
+      "feedUrl": "https://dusays.com/atom.xml",
+      "sourceType": "friends",
+      "description": "杜老师说。",
       "category": "友情链接"
     },
     {
@@ -139,7 +151,7 @@
       "title": "Typecho的刷题插件EL9题库",
       "link": "https://blog.el9.cn/notes/el9tk.html",
       "date": "2026-12-09T05:43:00.000Z",
-      "summary": "[!NOTE]目前最新版为v0.5.22 更新于2026.12.17前几天朋友吐槽说现在刷题软件好多广告弹窗，正好月初了免费积分来了我就用ai搓个Typecho的刷题插件，EL9题库是一款Typ...",
+      "summary": "[!NOTE]目前最新版为v0.5.29 更新于2026.12.19前几天朋友吐槽说现在刷题软件好多广告弹窗，正好月初了免费积分来了我就用ai搓个Typecho的刷题插件，EL9题库是一款Typ...",
       "source": "老卢",
       "sourceUrl": "https://blog.el9.cn/",
       "feedUrl": "https://blog.el9.cn/feed",
@@ -184,18 +196,6 @@
       "category": "友情链接"
     },
     {
-      "title": "Memos 升级把 API v1 砍了，说说广场这样迁过来",
-      "link": "https://dusays.com/posts/901/",
-      "date": "2026-12-03T16:00:00.000Z",
-      "summary": "我的 Memos 实例升到 26.11.3 之后，说说广场直接加载不出来了——v1 接口被整个拿掉。这篇把新版 API 的改动逐条捋清：地址怎么改、参数怎么调、哪些接口没了、迁的时候哪些坑必须避开。 先说结论：v1 已经不能用了 升级后拿旧地址试一下： 1 2 curl https://s.dusays.com/api/v1/workspace/profil",
-      "source": "杜老师说",
-      "sourceUrl": "https://dusays.com",
-      "feedUrl": "https://dusays.com/atom.xml",
-      "sourceType": "friends",
-      "description": "杜老师说。",
-      "category": "友情链接"
-    },
-    {
       "title": "可能不可能",
       "link": "https://tianheg.co/posts/possible-impossible/",
       "date": "2026-12-03T16:00:00.000Z",
@@ -205,6 +205,18 @@
       "feedUrl": "https://tianheg.co/index.xml",
       "sourceType": "friends",
       "description": "学习技术，热爱生活。",
+      "category": "友情链接"
+    },
+    {
+      "title": "Memos 升级把 API v1 砍了，说说广场这样迁过来",
+      "link": "https://dusays.com/posts/901/",
+      "date": "2026-12-03T16:00:00.000Z",
+      "summary": "我的 Memos 实例升到 26.11.3 之后，说说广场直接加载不出来了——v1 接口被整个拿掉。这篇把新版 API 的改动逐条捋清：地址怎么改、参数怎么调、哪些接口没了、迁的时候哪些坑必须避开。 先说结论：v1 已经不能用了 升级后拿旧地址试一下： 1 2 curl https://s.dusays.com/api/v1/workspace/profil",
+      "source": "杜老师说",
+      "sourceUrl": "https://dusays.com",
+      "feedUrl": "https://dusays.com/atom.xml",
+      "sourceType": "friends",
+      "description": "杜老师说。",
       "category": "友情链接"
     },
     {
@@ -989,21 +1001,16 @@
       "sourceType": "friends",
       "description": "学习技术，热爱生活。",
       "category": "友情链接"
-    },
-    {
-      "title": "Windows镜像合集",
-      "link": "https://blog.el9.cn/appgo/Windows-iso.html",
-      "date": "2026-09-25T07:18:00.000Z",
-      "summary": "最近准备重装系统，在网上搜集了几个系统包存档一下，用来为了下次做准备品牌机重装选消费者版，联网自动激活（数字权利绑主板）。系统说明镜像说明Win11_25H2_Consumer新机首选，需 UE...",
-      "source": "老卢",
-      "sourceUrl": "https://blog.el9.cn/",
-      "feedUrl": "https://blog.el9.cn/feed",
-      "sourceType": "friends",
-      "description": "个人博客记录日常。",
-      "category": "友情链接"
     }
   ],
   "errors": [
+    {
+      "source": "杜老师说",
+      "sourceType": "friends",
+      "site": "https://dusays.com",
+      "feed": "https://dusays.com/atom.xml",
+      "message": "Request timed out after 4000ms"
+    },
     {
       "source": "UyoAhz",
       "sourceType": "friends",
@@ -1019,20 +1026,6 @@
       "message": "Request timed out after 4000ms"
     },
     {
-      "source": "Jdeal",
-      "sourceType": "friends",
-      "site": "https://www.jdeal.cn",
-      "feed": "https://www.jdeal.cn/feed",
-      "message": "Request timed out after 4000ms"
-    },
-    {
-      "source": "老卢",
-      "sourceType": "friends",
-      "site": "https://blog.el9.cn/",
-      "feed": "https://blog.el9.cn/feed",
-      "message": "Request timed out after 4000ms"
-    },
-    {
       "source": "二猫 blog",
       "sourceType": "friends",
       "site": "https://jingxin18.cn",
@@ -1044,7 +1037,7 @@
       "sourceType": "extraFeeds",
       "site": "https://www.shephe.com/",
       "feed": "https://www.shephe.com/feed",
-      "message": "Request timed out after 4000ms"
+      "message": "Status code 410"
     },
     {
       "source": "Frytea",
@@ -1052,6 +1045,13 @@
       "site": "https://www.frytea.com/",
       "feed": "https://www.frytea.com/atom.xml",
       "message": "Status code 404"
+    },
+    {
+      "source": "Inks",
+      "sourceType": "extraFeeds",
+      "site": "https://inkss.cn/",
+      "feed": "https://inkss.cn/atom.xml",
+      "message": "Request timed out after 4000ms"
     },
     {
       "source": "LMS",
