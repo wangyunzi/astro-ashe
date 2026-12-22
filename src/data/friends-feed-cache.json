@@ -4,7 +4,7 @@
     "blog.el9.cn": "2026-12-16T03:35:17.000Z",
     "lhasa.icu": "2026-12-12T16:05:00.000Z",
     "tianheg.co": "2026-12-15T16:00:00.000Z",
-    "dusays.com": "2026-12-15T16:00:00.000Z",
+    "dusays.com": "2026-12-21T16:00:00.000Z",
     "1900.live": "2026-12-19T10:12:55.000Z",
     "jingxin18.cn": "2026-12-04T15:01:20.000Z",
     "hongtaoh.com": "2026-11-27T23:32:49.000Z",
@@ -24,9 +24,21 @@
     "lingxiankong.github.io": "2026-02-22T00:00:00.000Z",
     "imiku.me": "2022-12-10T13:07:48.000Z"
   },
-  "updatedAt": "2026-12-22T00:15:15.999Z",
-  "expiresAt": "2026-12-22T06:15:15.999Z",
+  "updatedAt": "2026-12-22T13:44:29.402Z",
+  "expiresAt": "2026-12-22T19:44:29.402Z",
   "items": [
+    {
+      "title": "Looki 别只用来看漫画：把它接进自己的智能体",
+      "link": "https://dusays.com/posts/904/",
+      "date": "2026-12-21T16:00:00.000Z",
+      "summary": "上一篇讲日常佩戴，这篇讲进阶。Looki 出厂自带的漫画日记、健康报告只是开胃菜，真正好玩的是：把「今天的记录」变成智能体可以随时读取的上下文。下面五个玩法，都是我自己在跑的。 出厂功能只是开胃菜 普通用法很简单：挂着，晚上看漫画。 但 App 里那个侧边栏点开，会看到「记忆」「漫画风格」「连接」「Looki 网页版」「数据与隐私」几项。前两个是给普通用户的",
+      "source": "杜老师说",
+      "sourceUrl": "https://dusays.com",
+      "feedUrl": "https://dusays.com/atom.xml",
+      "sourceType": "friends",
+      "description": "杜老师说。",
+      "category": "友情链接"
+    },
     {
       "title": "片刻・Jdeal 发布了一条新动态~",
       "link": "https://www.jdeal.cn/cross.html#5389",
@@ -175,7 +187,7 @@
       "title": "296、大雪",
       "link": "https://1900.live/296-da-xue/",
       "date": "2026-12-07T02:07:00.000Z",
-      "summary": "null 露重成雪，风紧成寒，天地在素白与沉静之间，缓缓写下冬日最深的一笔。 太阳行至黄经255°，大雪——仲冬之始，亦是万物深藏的正篇。 鹖鴠不鸣，虎始交，荔挺出。寒号鸟收起最后的啼声，长夜自此无声；古人以为阴极而阳生，猛虎于此时求偶，冰雪之下已有暖意暗涌；荔草（马蔺）感知微阳，抽出新芽。三候连起来看，是极有意思的：一层是静，一层是动，一层是生——大雪封住",
+      "summary": "露重成雪，风紧成寒，天地在素白与沉静之间，缓缓写下冬日最深的一笔。 太阳行至黄经255°，大雪——仲冬之始，亦是万物深藏的正篇。 鹖鴠不鸣，虎始交，荔挺出。寒号鸟收起最后的啼声，长夜自此无声；古人以为阴极而阳生，猛虎于此时求偶，冰雪之下已有暖意暗涌；荔草（马蔺）感知微阳，抽出新芽。三候连起来看，是极有意思的：一层是静，一层是动，一层是生——大雪封住了天地，却",
       "source": "1900",
       "sourceUrl": "https://1900.live/",
       "feedUrl": "https://1900.live/rss.xml",
@@ -331,7 +343,7 @@
       "title": "295、小雪",
       "link": "https://1900.live/295-xiao-xue/",
       "date": "2026-11-22T02:19:00.000Z",
-      "summary": "null 寒风渐紧，云色低垂，天地在清冷与静默之间，轻轻落下冬日的第一笔。 太阳行至黄经240°，小雪——寒意渐深，雪意初萌，万物在收藏中沉静，在等待中蓄力。 虹藏不见，天气上升，地气下降，闭塞而成冬。雨水渐少，彩虹隐去，天空褪去秋日的明朗；天地间寒意渐盛，万物的生息也缓缓收敛。山野渐寂，枝头清瘦，北方或有雪花翩然而至，南方仍是细雨微寒。雪未必落下，冬却已在",
+      "summary": "寒风渐紧，云色低垂，天地在清冷与静默之间，轻轻落下冬日的第一笔。 太阳行至黄经240°，小雪——寒意渐深，雪意初萌，万物在收藏中沉静，在等待中蓄力。 虹藏不见，天气上升，地气下降，闭塞而成冬。雨水渐少，彩虹隐去，天空褪去秋日的明朗；天地间寒意渐盛，万物的生息也缓缓收敛。山野渐寂，枝头清瘦，北方或有雪花翩然而至，南方仍是细雨微寒。雪未必落下，冬却已在一日比一日",
       "source": "1900",
       "sourceUrl": "https://1900.live/",
       "feedUrl": "https://1900.live/rss.xml",
@@ -989,18 +1001,6 @@
       "sourceType": "friends",
       "description": "学习技术，热爱生活。",
       "category": "友情链接"
-    },
-    {
-      "title": "【运动记】风与极限",
-      "link": "https://tianheg.co/posts/sport-wind-limit/",
-      "date": "2026-09-27T12:13:34.000Z",
-      "summary": "【运动记】风与极限 27 Sep, 2026 今天加班，晚上去跑步了，按照Zepp的计划，今天要跑11km。上次跑超过10km，还是八月的事情。 出门，走一段路，伸展双臂，扭腰，活动脚。为长跑准备。耳边混着音乐和路人的声音，来公园散步的人很多，我不喜欢人多。开始跑了，跑的时候脑袋很清晰，我都在惊讶自己为什么会这么清醒，我关注着自己的身体变化，看到手臂流汗，感",
-      "source": "一大加贝",
-      "sourceUrl": "https://tianheg.co/",
-      "feedUrl": "https://tianheg.co/index.xml",
-      "sourceType": "friends",
-      "description": "学习技术，热爱生活。",
-      "category": "友情链接"
     }
   ],
   "errors": [
@@ -1010,6 +1010,13 @@
       "site": "https://uyoahz.cn/",
       "feed": "https://uyoahz.cn/atom.xml",
       "message": "Status code 404"
+    },
+    {
+      "source": "凡梦星尘空间站",
+      "sourceType": "friends",
+      "site": "https://lisenhui.cn",
+      "feed": "https://lisenhui.cn/rss.xml",
+      "message": "Request timed out after 4000ms"
     },
     {
       "source": "风记星辰",
@@ -1023,6 +1030,13 @@
       "sourceType": "friends",
       "site": "https://www.jdeal.cn",
       "feed": "https://www.jdeal.cn/feed",
+      "message": "Request timed out after 4000ms"
+    },
+    {
+      "source": "老卢",
+      "sourceType": "friends",
+      "site": "https://blog.el9.cn/",
+      "feed": "https://blog.el9.cn/feed",
       "message": "Request timed out after 4000ms"
     },
     {
@@ -1044,7 +1058,7 @@
       "sourceType": "extraFeeds",
       "site": "https://www.frytea.com/",
       "feed": "https://www.frytea.com/atom.xml",
-      "message": "self-signed certificate"
+      "message": "read ECONNRESET"
     },
     {
       "source": "LMS",
