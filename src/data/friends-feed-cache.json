@@ -24,8 +24,8 @@
     "lingxiankong.github.io": "2026-02-22T00:00:00.000Z",
     "imiku.me": "2022-12-10T13:07:48.000Z"
   },
-  "updatedAt": "2026-12-21T14:42:09.882Z",
-  "expiresAt": "2026-12-21T20:42:09.882Z",
+  "updatedAt": "2026-12-22T00:15:15.999Z",
+  "expiresAt": "2026-12-22T06:15:15.999Z",
   "items": [
     {
       "title": "片刻・Jdeal 发布了一条新动态~",
@@ -1026,13 +1026,6 @@
       "message": "Request timed out after 4000ms"
     },
     {
-      "source": "老卢",
-      "sourceType": "friends",
-      "site": "https://blog.el9.cn/",
-      "feed": "https://blog.el9.cn/feed",
-      "message": "Request timed out after 4000ms"
-    },
-    {
       "source": "二猫 blog",
       "sourceType": "friends",
       "site": "https://jingxin18.cn",
@@ -1051,14 +1044,14 @@
       "sourceType": "extraFeeds",
       "site": "https://www.frytea.com/",
       "feed": "https://www.frytea.com/atom.xml",
-      "message": "Status code 404"
+      "message": "self-signed certificate"
     },
     {
       "source": "LMS",
       "sourceType": "extraFeeds",
       "site": "https://lms.pub/",
       "feed": "https://lms.pub/feed",
-      "message": "No valid RSS feed found for https://lms.pub/"
+      "message": "Unexpected close tag\nLine: 10\nColumn: 7\nChar: >"
     }
   ]
 }
