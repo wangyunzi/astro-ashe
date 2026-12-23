@@ -5,7 +5,7 @@
     "lhasa.icu": "2026-12-12T16:05:00.000Z",
     "tianheg.co": "2026-12-15T16:00:00.000Z",
     "dusays.com": "2026-12-21T16:00:00.000Z",
-    "1900.live": "2026-12-19T10:12:55.000Z",
+    "1900.live": "2026-12-23T02:56:49.000Z",
     "jingxin18.cn": "2026-12-04T15:01:20.000Z",
     "hongtaoh.com": "2026-11-27T23:32:49.000Z",
     "hutusi.com": "2026-11-27T00:00:00.000Z",
@@ -24,9 +24,21 @@
     "lingxiankong.github.io": "2026-02-22T00:00:00.000Z",
     "imiku.me": "2022-12-10T13:07:48.000Z"
   },
-  "updatedAt": "2026-12-22T22:51:43.039Z",
-  "expiresAt": "2026-12-23T04:51:43.039Z",
+  "updatedAt": "2026-12-23T05:30:03.515Z",
+  "expiresAt": "2026-12-23T11:30:03.515Z",
   "items": [
+    {
+      "title": "297、冬至",
+      "link": "https://1900.live/297-dongzhi/",
+      "date": "2026-12-23T02:56:49.000Z",
+      "summary": "夜到此夜最长，日到此日最短，天地在最深的黑里，悄悄翻过了冬至这一页。 太阳行至黄经 270°，冬至，阴极之至，一阳来复，是数九寒天的第一夜，也是岁末最深的一笔。 蚯蚓结，麋角解，水泉动。蚯蚓蜷起身子，在冻土里把身子结成结；麋鹿感到阴气渐退，头上旧角应时而落；山间的冰层之下，泉水开始有了细响，先醒的总是最里面那一点暖。三候连起来看，是极有意思的：一层是蜷，一层",
+      "source": "1900",
+      "sourceUrl": "https://1900.live/",
+      "feedUrl": "https://1900.live/rss.xml",
+      "sourceType": "extraFeeds",
+      "description": "只用于好友动态的订阅源。",
+      "category": "额外动态"
+    },
     {
       "title": "Looki 别只用来看漫画：把它接进自己的智能体",
       "link": "https://dusays.com/posts/904/",
@@ -988,18 +1000,6 @@
       "feedUrl": "https://blog.el9.cn/feed",
       "sourceType": "friends",
       "description": "个人博客记录日常。",
-      "category": "友情链接"
-    },
-    {
-      "title": "Wind and Limits",
-      "link": "https://tianheg.co/posts/sport-wind-limit-en/",
-      "date": "2026-09-27T12:30:00.000Z",
-      "summary": "Wind and Limits 27 Sep, 2026 I worked overtime today, and went for a run in the evening. According to Zepp's plan, today's run was 11km. The last time I ran more than 10km was back",
-      "source": "一大加贝",
-      "sourceUrl": "https://tianheg.co/",
-      "feedUrl": "https://tianheg.co/index.xml",
-      "sourceType": "friends",
-      "description": "学习技术，热爱生活。",
       "category": "友情链接"
     }
   ],
