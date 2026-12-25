@@ -24,8 +24,8 @@
     "lingxiankong.github.io": "2026-02-22T00:00:00.000Z",
     "imiku.me": "2022-12-10T13:07:48.000Z"
   },
-  "updatedAt": "2026-12-25T13:23:42.320Z",
-  "expiresAt": "2026-12-25T19:23:42.320Z",
+  "updatedAt": "2026-12-25T22:38:12.253Z",
+  "expiresAt": "2026-12-26T04:38:12.253Z",
   "items": [
     {
       "title": "记忆锚点",
@@ -223,7 +223,7 @@
       "title": "Typecho的刷题插件EL9题库",
       "link": "https://blog.el9.cn/notes/el9tk.html",
       "date": "2026-12-09T05:43:00.000Z",
-      "summary": "[!NOTE]目前最新版为v0.5.29 更新于2026.12.19前几天朋友吐槽说现在刷题软件好多广告弹窗，正好月初了免费积分来了我就用ai搓个Typecho的刷题插件，EL9题库是一款Typ...",
+      "summary": "[!NOTE]目前最新版为v0.5.33 更新于2026.12.22前几天朋友吐槽说现在刷题软件好多广告弹窗，正好月初了免费积分来了我就用ai搓个Typecho的刷题插件，EL9题库是一款Typ...",
       "source": "老卢",
       "sourceUrl": "https://blog.el9.cn/",
       "feedUrl": "https://blog.el9.cn/feed",
@@ -1019,20 +1019,6 @@
       "message": "Request timed out after 4000ms"
     },
     {
-      "source": "Jdeal",
-      "sourceType": "friends",
-      "site": "https://www.jdeal.cn",
-      "feed": "https://www.jdeal.cn/feed",
-      "message": "Request timed out after 4000ms"
-    },
-    {
-      "source": "老卢",
-      "sourceType": "friends",
-      "site": "https://blog.el9.cn/",
-      "feed": "https://blog.el9.cn/feed",
-      "message": "Request timed out after 4000ms"
-    },
-    {
       "source": "二猫 blog",
       "sourceType": "friends",
       "site": "https://jingxin18.cn",
@@ -1044,7 +1030,7 @@
       "sourceType": "extraFeeds",
       "site": "https://www.shephe.com/",
       "feed": "https://www.shephe.com/feed",
-      "message": "Request timed out after 4000ms"
+      "message": "Status code 410"
     },
     {
       "source": "Frytea",
@@ -1054,18 +1040,11 @@
       "message": "read ECONNRESET"
     },
     {
-      "source": "Inks",
-      "sourceType": "extraFeeds",
-      "site": "https://inkss.cn/",
-      "feed": "https://inkss.cn/atom.xml",
-      "message": "Request timed out after 4000ms"
-    },
-    {
       "source": "LMS",
       "sourceType": "extraFeeds",
       "site": "https://lms.pub/",
       "feed": "https://lms.pub/feed",
-      "message": "Request timed out after 4000ms"
+      "message": "Unexpected close tag\nLine: 10\nColumn: 7\nChar: >"
     }
   ]
 }
