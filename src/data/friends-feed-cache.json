@@ -5,7 +5,7 @@
     "lhasa.icu": "2026-12-12T16:05:00.000Z",
     "tianheg.co": "2026-12-15T16:00:00.000Z",
     "dusays.com": "2026-12-21T16:00:00.000Z",
-    "1900.live": "2026-12-23T03:30:23.000Z",
+    "1900.live": "2026-12-25T06:40:18.000Z",
     "jingxin18.cn": "2026-12-04T15:01:20.000Z",
     "hongtaoh.com": "2026-11-27T23:32:49.000Z",
     "hutusi.com": "2026-11-27T00:00:00.000Z",
@@ -24,9 +24,21 @@
     "lingxiankong.github.io": "2026-02-22T00:00:00.000Z",
     "imiku.me": "2022-12-10T13:07:48.000Z"
   },
-  "updatedAt": "2026-12-25T05:21:09.686Z",
-  "expiresAt": "2026-12-25T11:21:09.686Z",
+  "updatedAt": "2026-12-25T13:23:42.320Z",
+  "expiresAt": "2026-12-25T19:23:42.320Z",
   "items": [
+    {
+      "title": "记忆锚点",
+      "link": "https://1900.live/post-20261225-144018-f5d217ce/",
+      "date": "2026-12-25T06:40:18.000Z",
+      "summary": "为什么聊这个呢？因为恰好最近碰到了两个事。 锚点#歌 一是忽然一位已经很久没联系的同学忽然发了他去听周杰伦演唱会的视频，标题是【我的青春回头看了我一眼】，视频大部分是他去听演唱会的记录，结尾部分放了一些他从幼年到现在的照片，其中就有我和他的一些合影。 看到这些照片，脑子里关于那时候的画面开始闪烁，墨水绘制了一张张略微模糊的照片，也激活了我的记忆。 那时候刚高",
+      "source": "1900",
+      "sourceUrl": "https://1900.live/",
+      "feedUrl": "https://1900.live/rss.xml",
+      "sourceType": "extraFeeds",
+      "description": "只用于好友动态的订阅源。",
+      "category": "额外动态"
+    },
     {
       "title": "说说：#2026-12-24 10:02",
       "link": "https://blog.el9.cn/memos/talk-6b2c7d45c230.html",
@@ -989,18 +1001,6 @@
       "sourceType": "friends",
       "description": "学习技术，热爱生活。",
       "category": "友情链接"
-    },
-    {
-      "title": "猫",
-      "link": "https://jingxin18.cn/3579.html",
-      "date": "2026-10-01T17:15:54.000Z",
-      "summary": "李来福一岁了！一大波图片来袭。",
-      "source": "二猫 blog",
-      "sourceUrl": "https://jingxin18.cn",
-      "feedUrl": "https://jingxin18.cn/feed",
-      "sourceType": "friends",
-      "description": "一个简单的 Blog 站点。",
-      "category": "友情链接"
     }
   ],
   "errors": [
@@ -1010,13 +1010,6 @@
       "site": "https://uyoahz.cn/",
       "feed": "https://uyoahz.cn/atom.xml",
       "message": "Status code 404"
-    },
-    {
-      "source": "凡梦星尘空间站",
-      "sourceType": "friends",
-      "site": "https://lisenhui.cn",
-      "feed": "https://lisenhui.cn/rss.xml",
-      "message": "Request timed out after 4000ms"
     },
     {
       "source": "风记星辰",
@@ -1037,13 +1030,6 @@
       "sourceType": "friends",
       "site": "https://blog.el9.cn/",
       "feed": "https://blog.el9.cn/feed",
-      "message": "Request timed out after 4000ms"
-    },
-    {
-      "source": "记忆一隅",
-      "sourceType": "friends",
-      "site": "https://vlieo.com/",
-      "feed": "https://vlieo.com/feed.xml",
       "message": "Request timed out after 4000ms"
     },
     {
@@ -1068,11 +1054,18 @@
       "message": "read ECONNRESET"
     },
     {
+      "source": "Inks",
+      "sourceType": "extraFeeds",
+      "site": "https://inkss.cn/",
+      "feed": "https://inkss.cn/atom.xml",
+      "message": "Request timed out after 4000ms"
+    },
+    {
       "source": "LMS",
       "sourceType": "extraFeeds",
       "site": "https://lms.pub/",
       "feed": "https://lms.pub/feed",
-      "message": "Unexpected close tag\nLine: 10\nColumn: 7\nChar: >"
+      "message": "Request timed out after 4000ms"
     }
   ]
 }
