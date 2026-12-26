@@ -7,6 +7,47 @@
     }
   }
 
+  function initNewTabLinks() {
+    var root = document.getElementById("page-wrap");
+    if (!root) return;
+    var siteHost = root.dataset.siteHost;
+
+    function updateLink(link) {
+      if (link.matches("[download], [data-lightbox], [data-same-tab]")) return;
+      var href = link.getAttribute("href").trim();
+      if (!href) return;
+
+      var url;
+      try { url = new URL(href, document.baseURI); } catch (_) { return; }
+      if (url.protocol !== "http:" && url.protocol !== "https:") return;
+      if (href.startsWith("#") || url.origin === location.origin || url.hostname === siteHost) {
+        link.removeAttribute("target");
+        return;
+      }
+
+      link.target = "_blank";
+      link.relList.remove("opener");
+      link.relList.add("noopener");
+    }
+
+    function updateLinks(node) {
+      if (node.nodeType !== 1) return;
+      if (node.matches("a[href]")) updateLink(node);
+      node.querySelectorAll("a[href]").forEach(updateLink);
+    }
+
+    updateLinks(root);
+    new MutationObserver(function (records) {
+      records.forEach(function (record) {
+        if (record.type === "attributes") {
+          if (record.target.matches("a[href]")) updateLink(record.target);
+        } else {
+          record.addedNodes.forEach(updateLinks);
+        }
+      });
+    }).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
+  }
+
   function setDisplay(element, value) {
     if (element) {
       element.style.display = value;
@@ -1117,4 +1158,6 @@
     initPostImageGrids();
     initCodeCopyButtons();
   });
+
+  ready(initNewTabLinks);
 })();

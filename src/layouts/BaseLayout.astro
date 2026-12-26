@@ -86,7 +86,7 @@ const rssUrl = new URL(asheConfig.rss.path, `${asheConfig.site.url.replace(/\/$/
     <script is:inline>
       document.body.classList.toggle("ashe-dark-mode", document.documentElement.dataset.theme === "dark");
     </script>
-    <div id="page-wrap">
+    <div id="page-wrap" data-site-host={new URL(asheConfig.site.url).hostname}>
       <div id="page-header" class={headerClass}>
         {showPageHeader && <PageHeader />}
         <MainNavigation />
