@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageShell from "../components/PageShell.astro";
+import GalleryIndex from "../components/GalleryIndex.astro";
+import { asheConfig } from "../ashe.config";
+import { getPublishedAlbums } from "../lib/content";
+
+const albums = await getPublishedAlbums();
+const pageConfig = asheConfig.pages.gallery;
+---
+
+<BaseLayout
+  title={pageConfig.title}
+  titleEn={pageConfig.titleEn}
+  description={pageConfig.description}
+  descriptionEn={pageConfig.descriptionEn}
+  bodyClass="page page-gallery"
+>
+  <PageShell title={pageConfig.title} titleEn={pageConfig.titleEn} description={pageConfig.intro} descriptionEn={pageConfig.introEn} centered>
+    <GalleryIndex albums={albums} />
+  </PageShell>
+</BaseLayout>
+
+<style>
+  :global(.page-gallery .main-container.page-shell-centered) { max-width: 58rem; }
+
+  :global(.page-gallery .page-shell-centered > .page > .post-header) {
+    margin-bottom: clamp(1.65rem, 5vw, 2.9rem);
+    text-align: start;
+  }
+
+  :global(.page-gallery .post-header > .page-title) {
+    margin: 0;
+    font: 600 clamp(1.65rem, 4vw, 2.25rem)/1.35 var(--editorial-display);
+  }
+
+  :global(.page-gallery .post-header > .page-description) {
+    margin: .55rem 0 0;
+    color: var(--editorial-muted);
+    line-height: 1.75;
+  }
+</style>

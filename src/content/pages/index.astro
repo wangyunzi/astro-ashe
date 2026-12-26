@@ -1,0 +1,218 @@
+---
+import { asheConfig } from "../ashe.config";
+import SidebarWidgets from "../components/SidebarWidgets.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPublishedPosts } from "../lib/content";
+import { categoryHref, excerpt, paginatePosts, postCover, postCoverPreview, postHref, postSummary } from "../lib/ashe";
+
+const { site, sidebar, rss } = asheConfig;
+const archivePage = asheConfig.pages.archives;
+const archiveHref = "/archives/";
+const { items, pagination } = paginatePosts(await getPublishedPosts(), 1);
+const lead = items.find((post) => postCover(post)) ?? items[0];
+const recent = items.filter((post) => post !== lead);
+const cover = lead ? postCover(lead) : "";
+const coverPreview = postCoverPreview(cover);
+const roamItems: { label: string; href: string; i18nKey?: string }[] = [
+  { label: "片刻", href: "/memos/", i18nKey: "nav.memos" },
+  { label: "关于", href: "/about/", i18nKey: "nav.about" },
+  ...asheConfig.footer.links.items,
+  { label: "RSS", href: rss.path }
+];
+const roamLinks = [...new Map(roamItems.map((item) => [item.href, item] as const)).values()];
+const avatar = asheConfig.footer.about.image || sidebar.about.image;
+const avatarPreview = postCoverPreview(avatar);
+const leadSummary = lead ? excerpt(postSummary(lead), 78) : "";
+const dateFormatter = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" });
+const printDate = (date: Date) => dateFormatter.format(date).replaceAll("-", ".");
+---
+
+<BaseLayout title={site.title} titleEn={site.title} description={site.description} descriptionEn={site.descriptionEn} bodyClass="home blog rae-front-page" showPageHeader={false}>
+  <main class="front-edition" id="main-content">
+    <header class="edition-masthead">
+      {avatar && (
+        <a class="edition-mark" href="/about/" aria-label="关于 RAE" data-i18n-aria-label-en="About RAE">
+          <img src={avatarPreview?.smallSrc ?? avatar} alt="" width="72" height="72" decoding="async" />
+        </a>
+      )}
+      <div class="edition-identity">
+        <h1>{site.title}</h1>
+        <p data-i18n-en={site.descriptionEn}>{site.description}</p>
+      </div>
+    </header>
+
+    <div class="edition-front">
+      {lead && (
+        <section class="edition-feature" aria-labelledby="edition-feature-heading">
+          <h2 id="edition-feature-heading" class="edition-section-title" data-i18n-en="In the spotlight">本期头条</h2>
+          <article class:list={["edition-feature-story", cover && "has-cover"]}>
+            {cover && (
+              <a href={postHref(lead)} class="edition-cover" tabindex="-1" aria-hidden="true">
+                <img src={coverPreview?.src ?? cover} srcset={coverPreview?.srcset} sizes={coverPreview ? "(max-width: 420px) 112px, clamp(148px, 20vw, 240px)" : undefined} width={coverPreview?.width} height={coverPreview?.height} alt="" fetchpriority="high" decoding="async" />
+              </a>
+            )}
+            <div class="edition-feature-copy">
+              <h3><a href={postHref(lead)}>{lead.data.title}<span aria-hidden="true"> ↗</span></a></h3>
+              {leadSummary && <p class="edition-excerpt">{leadSummary}</p>}
+              <div class="edition-meta">
+                <time datetime={lead.data.date.toISOString()}>{printDate(lead.data.date)}</time>
+                {lead.data.categories[0] && <a href={categoryHref(lead.data.categories[0])}>{lead.data.categories[0]}</a>}
+              </div>
+            </div>
+          </article>
+        </section>
+      )}
+
+      <section class="edition-latest" aria-labelledby="edition-latest-heading">
+        <div class="edition-section-head">
+          <h2 id="edition-latest-heading" class="edition-section-title" data-i18n-en="Recent writing">最近写作</h2>
+          <a class="edition-more" href={archiveHref}><span data-i18n-en={archivePage.titleEn}>{archivePage.title}</span><span aria-hidden="true">↗</span></a>
+        </div>
+        {recent.length ? <ol class="edition-list">
+          {recent.map((post) => (
+            <li><a href={postHref(post)}>
+              <time datetime={post.data.date.toISOString()}>{printDate(post.data.date)}</time>
+              <span>{post.data.title}</span>
+              <span class="edition-list-arrow" aria-hidden="true">↗</span>
+            </a></li>
+          ))}
+        </ol> : !lead && <p data-i18n-en="No articles yet.">暂无文章。</p>}
+        {pagination.totalPages > 1 && <a class="edition-more edition-older" href="/page/2/"><span data-i18n-en="Older posts">往前翻</span><span aria-hidden="true">→</span></a>}
+      </section>
+    </div>
+
+    <div class="edition-notes">
+      <nav id="site-roam" class="edition-roam" aria-labelledby="edition-elsewhere-heading">
+        <h2 id="edition-elsewhere-heading" class="edition-note-title" data-i18n-en="Elsewhere on RAE">站内漫游</h2>
+        <ul class="edition-shortcuts">
+          {roamLinks.map(({ href, label, i18nKey }) => (
+            <li><a href={href}>
+              {href === archiveHref
+                ? <span data-i18n-en={archivePage.titleEn}>{archivePage.title}</span>
+                : <span data-i18n={href.startsWith("/") ? i18nKey : undefined}>{label}</span>}
+              <span aria-hidden="true">↗</span>
+            </a></li>
+          ))}
+        </ul>
+      </nav>
+      <SidebarWidgets variant="home-right">
+        <section slot="after-reading-picks" class="edition-moments" data-home-moments data-memos="https://s.dusays.com/" data-creator-id="9" aria-labelledby="edition-moments-heading">
+          <header class="edition-moments-head">
+            <h2 id="edition-moments-heading" data-i18n-en="Moments">片刻</h2>
+            <a class="edition-more" href="/memos/" aria-label="查看全部片刻" data-i18n-aria-label-en="View all moments"><span data-i18n-en="All">全部</span><span aria-hidden="true">↗</span></a>
+          </header>
+          <div class="edition-moment-preview" id="edition-moment-preview" aria-live="off">
+            <div class="edition-moment-window" data-moment-window hidden>
+              <ul class="edition-moment-list" data-moment-list></ul>
+            </div>
+            <template data-moment-row>
+              <li class="edition-moment-row">
+                <time data-moment-date hidden></time>
+                <p class="edition-moment-copy"><span data-moment-copy></span><span data-moment-photo hidden><span lang="zh-CN">图片片刻</span><span lang="en">Photo moment</span></span></p>
+              </li>
+            </template>
+            <p data-moment-loading data-i18n-en="Loading moments…" hidden>正在翻阅片刻…</p>
+            <p data-moment-empty data-i18n-en="No public moments yet." hidden>暂无公开片刻。</p>
+            <p data-moment-error data-i18n-en="Moments are unavailable for now." hidden>暂时读不到片刻。</p>
+          </div>
+          <noscript><p>启用 JavaScript 后可查看最新片刻。</p></noscript>
+        </section>
+      </SidebarWidgets>
+    </div>
+  </main>
+  <script is:inline src="/assets/js/memos.js" defer></script>
+</BaseLayout>
+
+<style>
+  .front-edition {
+    width: min(68rem, calc(100% - 5rem));
+    margin-inline: auto;
+    padding-bottom: clamp(3rem, 7vw, 6rem);
+    color: var(--editorial-ink);
+    font-family: var(--editorial-serif);
+  }
+  .front-edition :where(a) { color: inherit; }
+  .front-edition :where(a:hover, a:focus-visible) { color: var(--editorial-accent); }
+  .front-edition :where(a:focus-visible) { outline: 1px solid currentColor; outline-offset: 4px; }
+  .front-edition > .edition-masthead { display: flex; flex-direction: row; justify-content: flex-start; align-items: center; text-align: left; gap: clamp(.85rem, 2vw, 1.45rem); padding-block: clamp(1.65rem, 3.7vw, 3.25rem); }
+  .edition-mark { display: inline-block; flex: none; border-radius: 50%; }
+  .edition-mark img { display: block; width: clamp(2.85rem, 6vw, 4.25rem); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+  .edition-identity { min-width: 0; }
+  .edition-masthead h1 {
+    margin: 0;
+    color: var(--editorial-ink);
+    font: 600 clamp(2rem, 4.6vw, 3.55rem)/1.06 var(--editorial-display);
+    letter-spacing: .14em;
+  }
+  .edition-masthead p { margin: .4rem 0 0; color: var(--editorial-muted); font-size: clamp(.87rem, 1.8vw, 1.03rem); line-height: 1.6; letter-spacing: .035em; }
+  .edition-front, .edition-notes { display: grid; }
+  .edition-front { grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr); align-items: start; gap: clamp(2rem, 5vw, 4rem); padding-top: clamp(.6rem, 2vw, 1.45rem); }
+  .edition-front:has(> .edition-latest:only-child) { grid-template-columns: minmax(0, 1fr); }
+  .edition-latest { min-width: 0; }
+  .edition-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.4rem, 3.5vw, 2.8rem); margin-top: clamp(2.5rem, 5.2vw, 4.4rem); }
+  .edition-roam { scroll-margin-top: 5rem; }
+  .edition-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1rem; margin-bottom: 1.2rem; }
+  .edition-section-head .edition-section-title { margin: 0; }
+  .edition-section-title {
+    color: var(--editorial-ink); margin: 0 0 1.2rem; font: 600 .94rem/1.5 var(--editorial-serif); letter-spacing: .18em;
+  }
+  .edition-feature-story.has-cover { display: grid; grid-template-columns: minmax(0, 1fr) clamp(148px, 20vw, 240px); gap: clamp(1rem, 2.1vw, 1.75rem); align-items: center; }
+  .edition-cover { display: block; grid-column: 2; grid-row: 1; }
+  .edition-feature-copy { grid-column: 1; grid-row: 1; min-width: 0; }
+  .edition-cover img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; background: var(--editorial-wash); }
+  .edition-meta { display: flex; flex-wrap: wrap; gap: .2rem .7rem; margin-top: .85rem; color: var(--editorial-muted); font-size: .78rem; letter-spacing: .05em; }
+  .edition-feature h3 { margin: 0 0 .55rem; color: var(--editorial-ink); font: 600 clamp(1.35rem, 2.7vw, 2.15rem)/1.27 var(--editorial-display); letter-spacing: .02em; overflow-wrap: anywhere; }
+  .edition-feature h3 span { color: var(--editorial-muted); font-size: .72em; white-space: nowrap; }
+  .edition-excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; margin: 0; color: var(--editorial-muted); font-size: .9rem; line-height: 1.65; overflow-wrap: anywhere; }
+  @media (max-width: 420px) {
+    .edition-feature-story.has-cover { grid-template-columns: minmax(0, 1fr) 112px; }
+  }
+  .edition-more { display: inline-flex; align-items: baseline; gap: .45em; color: var(--editorial-muted); font-size: .85rem; letter-spacing: .06em; }
+  .edition-more:hover, .edition-more:focus-visible { color: var(--editorial-accent); }
+  .edition-list, .edition-shortcuts { list-style: none; margin: 0; padding: 0; }
+  .edition-list > li, .edition-shortcuts > li { margin: 0; padding: 0; }
+  .edition-list > li > a { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr) 1rem; grid-template-areas: "date title arrow"; gap: .6rem; align-items: baseline; padding: .55rem 0; font-size: .94rem; line-height: 1.55; overflow-wrap: anywhere; }
+  .edition-list > li > a > time { grid-area: date; }
+  .edition-list > li > a > span:not(.edition-list-arrow) { grid-area: title; min-width: 0; }
+  .edition-list-arrow { grid-area: arrow; justify-self: end; white-space: nowrap; }
+  .edition-list li:first-child a { padding-top: .08rem; }
+  .edition-list time { font-size: .8rem; color: var(--editorial-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .edition-list-arrow, .edition-shortcuts a > span:last-child { color: var(--editorial-muted); font-size: .8rem; }
+  .edition-older { margin-top: .8rem; }
+  .edition-shortcuts { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1rem; }
+  .edition-shortcuts a { display: inline-flex; gap: .35rem; align-items: baseline; }
+  .edition-notes :global(.home-notes) { min-width: 0; padding: 0; margin: 0; }
+  .edition-notes :global(.home-reading-column) { min-width: 0; }
+  .front-edition .edition-notes :global(h2.edition-note-title) {
+    margin: 0 0 1.2rem;
+    padding: 0;
+    color: var(--editorial-muted);
+    font: 600 .94rem/1.5 var(--editorial-serif);
+    letter-spacing: .18em;
+    text-align: center;
+  }
+  .edition-moments { margin-top: 1.8rem; }
+  .edition-moments [hidden] { display: none; }
+  .edition-moments-head { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; margin-bottom: .65rem; }
+  .edition-moments-head h2 { margin: 0; color: var(--editorial-ink); font: 600 .94rem/1.5 var(--editorial-serif); letter-spacing: .18em; }
+  .edition-moment-preview { color: var(--editorial-muted); }
+  .edition-moment-window { overflow: clip; }
+  .edition-moment-window.is-flowing { mask-image: linear-gradient(to bottom, transparent, #000 .25rem, #000 calc(100% - .25rem), transparent); }
+  .edition-moment-list { list-style: none; padding: 0; margin: 0; }
+  .edition-moment-row { padding: .32rem 0 .45rem; margin: 0; }
+  .edition-moment-preview p { margin: 0; font-size: .94rem; line-height: 1.48; }
+  .edition-moment-copy { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; color: var(--editorial-ink); }
+  .edition-moments:lang(en) [data-moment-photo] [lang="zh-CN"],
+  .edition-moments:not(:lang(en)) [data-moment-photo] [lang="en"] { display: none; }
+  .edition-moment-preview time { display: block; margin-bottom: .2rem; font: .84rem/1.35 var(--editorial-display); font-variant-numeric: tabular-nums; letter-spacing: .05em; white-space: pre; }
+  @media (prefers-reduced-motion: reduce) { .edition-moment-window.is-flowing { mask-image: none; } }
+  @media (max-width: 760px) {
+    .front-edition { width: calc(100% - 2.5rem); }
+    .edition-front { grid-template-columns: minmax(0, 1fr); }
+    .edition-notes { grid-template-columns: minmax(0, 1fr); }
+    .front-edition > .edition-masthead { padding-block: 1.5rem; }
+    .edition-front, .edition-notes { gap: 1.65rem; }
+    .edition-notes { margin-top: 2.6rem; }
+    .edition-list > li > a { grid-template-columns: 5rem minmax(0, 1fr) 1rem; gap: .45rem; }
+  }
+</style>

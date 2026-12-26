@@ -56,6 +56,7 @@ order: 6
 
 
 #### 🌞建站日记
+- 2026年12月26日 使用ai按照自己的想法随意更改博客样式。
 - 2026年06月28日 实用Astro框架，主题移植自[ASHE](https://wordpress.org/themes/ashe/)
 - 2024年08月03日  使用jekyll框架，主题[Travelogue](https://github.com/SalGnt/Travelogue)
 - 2024年05月01日  转回静态博客，使用框架hugo，主题[ZOZO](https://github.com/varkai/hugo-theme-zozo)
@@ -76,6 +77,4 @@ order: 6
 
 ![:wangyunzi](https://count.getloli.com/get/@wangyunzi?theme=asoul)
 
-<a href="https://www.foreverblog.cn/go.html" target="_blank"> <img src="https://img.foreverblog.cn/wormhole_4_tp.gif" alt="" style="width:auto;height:32px;" title="穿梭虫洞-随机访问十年之约友链博客"></a>
 
-<a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener" title="开往-友链接力"><img src="https://www.travellings.cn/assets/logo.gif" alt="开往-友链接力" style="width:auto;height:32px;"></a> 
