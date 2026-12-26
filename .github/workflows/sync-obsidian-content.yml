@@ -78,6 +78,13 @@ jobs:
             fi
           done
 
+          for page in about friends links memos privacy terms; do
+            if [ ! -f "$source_dir/pages/$page.md" ]; then
+              echo "::error::Missing required content page: $source_dir/pages/$page.md"
+              exit 1
+            fi
+          done
+
           mkdir -p blog/src/content/album blog/src/content/pages blog/src/content/posts
 
           rsync -a --delete --exclude=".DS_Store" "$source_dir/album/" blog/src/content/album/
