@@ -11,7 +11,7 @@
     "hutusi.com": "2026-11-27T00:00:00.000Z",
     "inkss.cn": "2026-11-21T09:58:00.000Z",
     "imsun.org": "2026-11-08T09:28:00.000Z",
-    "jdeal.cn": "2026-10-24T01:54:58.000Z",
+    "jdeal.cn": "2026-12-21T22:06:00.000Z",
     "guanqr.com": "2026-10-18T02:09:47.000Z",
     "eallion.com": "2026-10-15T12:18:44.000Z",
     "waynerv.com": "2023-03-19T07:42:43.000Z",
@@ -24,8 +24,8 @@
     "lingxiankong.github.io": "2026-02-22T00:00:00.000Z",
     "imiku.me": "2022-12-10T13:07:48.000Z"
   },
-  "updatedAt": "2026-12-26T06:13:51.265Z",
-  "expiresAt": "2026-12-26T12:13:51.265Z",
+  "updatedAt": "2026-12-26T06:34:02.560Z",
+  "expiresAt": "2026-12-26T12:34:02.560Z",
   "items": [
     {
       "title": "记忆锚点",
@@ -52,6 +52,18 @@
       "category": "额外动态"
     },
     {
+      "title": "26年度存档：那些半途而废的有趣计划",
+      "link": "https://www.jdeal.cn/575.html",
+      "date": "2026-12-21T22:06:00.000Z",
+      "summary": "今年大概是近几年里我最忙的一年。年初抽空捣鼓了博客登录后端页面美化，年中折腾了两套 ESP32 桌搭小装置，剩下的大把时间，基本把我的博客晾在一边吃灰。要不是前阵子域名备案集体失效、网站被迫闭站...",
+      "source": "Jdeal",
+      "sourceUrl": "https://www.jdeal.cn",
+      "feedUrl": "https://www.jdeal.cn/feed",
+      "sourceType": "friends",
+      "description": "Life is like a Design.",
+      "category": "友情链接"
+    },
+    {
       "title": "Looki 别只用来看漫画：把它接进自己的智能体",
       "link": "https://dusays.com/posts/904/",
       "date": "2026-12-21T16:00:00.000Z",
@@ -61,6 +73,18 @@
       "feedUrl": "https://dusays.com/atom.xml",
       "sourceType": "friends",
       "description": "杜老师说。",
+      "category": "友情链接"
+    },
+    {
+      "title": "片刻・Jdeal 发布了一条新动态~",
+      "link": "https://www.jdeal.cn/cross.html#5389",
+      "date": "2026-12-19T11:35:58.000Z",
+      "summary": "真的是绝了，下雨天加周末，平时20分钟的路程，开了我一个多小时，要老命了😞据说无锡今晚会下雪呢",
+      "source": "Jdeal",
+      "sourceUrl": "https://www.jdeal.cn",
+      "feedUrl": "https://www.jdeal.cn/feed",
+      "sourceType": "friends",
+      "description": "Life is like a Design.",
       "category": "友情链接"
     },
     {
@@ -86,6 +110,18 @@
       "sourceType": "extraFeeds",
       "description": "只用于好友动态的订阅源。",
       "category": "额外动态"
+    },
+    {
+      "title": "片刻・Jdeal 发布了一条新动态~",
+      "link": "https://www.jdeal.cn/cross.html#5343",
+      "date": "2026-12-18T01:25:40.000Z",
+      "summary": "无语了，网站备案莫名其妙掉了，申请了两次，终于又备案上了，看来还是要多玩玩博客了 😣 网站内容正在逐步恢复中.. 不过还有个域名也要备案，唉，下周再搞！",
+      "source": "Jdeal",
+      "sourceUrl": "https://www.jdeal.cn",
+      "feedUrl": "https://www.jdeal.cn/feed",
+      "sourceType": "friends",
+      "description": "Life is like a Design.",
+      "category": "友情链接"
     },
     {
       "title": "说说：#2026-12-16 11:35",
@@ -799,7 +835,7 @@
       "summary": "今年的中秋假期，我從北京出發，穿過河北承德，來到了內蒙古的烏蘭布統草原。考慮到草原地廣人稀，交通不便，一個人單獨行動很難應對突發事件，我就選擇了跟團出行。團裡總共二十多人，加上我卻只有三個年輕人，其餘大多是已經退休的老法師——可能是因為出發時間是在假期前吧，大部分人還在上班，我是提前一個月跟領導請了三天假才趕過來的。老年人多的最大的好處是，每次一起吃飯的時候",
       "source": "荷戟独彷徨",
       "sourceUrl": "https://guanqr.com/",
-      "feedUrl": "https://guanqr.com/rss.xml",
+      "feedUrl": "https://guanqr.com/atom.xml",
       "sourceType": "friends",
       "description": "爱光学，爱生活，爱创造。",
       "category": "友情链接"
@@ -965,51 +1001,29 @@
       "sourceType": "extraFeeds",
       "description": "只用于好友动态的订阅源。",
       "category": "额外动态"
-    },
-    {
-      "title": "我家猫叫西瓜",
-      "link": "https://dusays.com/posts/890/",
-      "date": "2026-09-28T16:00:00.000Z",
-      "summary": "我家那只橘白猫叫「西瓜」。从 Looki 这两年的 DIARY 里我筛出 5 张他直接入镜的图。算是给西瓜的「日常 5 张」。 她抱着橘猫站在粉色窗帘前 Looki 那天的 DIARY 只留了一句： 她抱着橘猫站在粉色窗帘前。 「她」是爱人，「橘猫」是西瓜。 我家那只猫一旦被抱超过 30 秒就要挣扎——唯独爱人抱他能坚持一分钟以上。我没问过原因，大概是角度：",
-      "source": "杜老师说",
-      "sourceUrl": "https://dusays.com",
-      "feedUrl": "https://dusays.com/atom.xml",
-      "sourceType": "friends",
-      "description": "杜老师说。",
-      "category": "友情链接"
-    },
-    {
-      "title": "Figma汉化版",
-      "link": "https://blog.el9.cn/appgo/Figmasex.html",
-      "date": "2026-09-28T05:43:00.000Z",
-      "summary": "✅ 状态|老卢亲测可用🔄 最后更新时间|2026-09-28我用MasterGo挺久了2022年开始用到现在。不过今年开始他们的操作太下头了，可能他们操作是为了用户付费，但是行为我不太认可，除非...",
-      "source": "老卢",
-      "sourceUrl": "https://blog.el9.cn/",
-      "feedUrl": "https://blog.el9.cn/feed",
-      "sourceType": "friends",
-      "description": "个人博客记录日常。",
-      "category": "友情链接"
-    },
-    {
-      "title": "Wind and Limits",
-      "link": "https://tianheg.co/posts/sport-wind-limit-en/",
-      "date": "2026-09-27T12:30:00.000Z",
-      "summary": "Wind and Limits 27 Sep, 2026 I worked overtime today, and went for a run in the evening. According to Zepp's plan, today's run was 11km. The last time I ran more than 10km was back",
-      "source": "一大加贝",
-      "sourceUrl": "https://tianheg.co/",
-      "feedUrl": "https://tianheg.co/index.xml",
-      "sourceType": "friends",
-      "description": "学习技术，热爱生活。",
-      "category": "友情链接"
     }
   ],
   "errors": [
+    {
+      "source": "是非题",
+      "sourceType": "friends",
+      "site": "https://www.shifeiti.com",
+      "feed": "https://www.shifeiti.com/atom.xml",
+      "message": "Status code 404"
+    },
     {
       "source": "UyoAhz",
       "sourceType": "friends",
       "site": "https://uyoahz.cn/",
       "feed": "https://uyoahz.cn/atom.xml",
       "message": "Status code 404"
+    },
+    {
+      "source": "凡梦星尘空间站",
+      "sourceType": "friends",
+      "site": "https://lisenhui.cn",
+      "feed": "https://lisenhui.cn/rss.xml",
+      "message": "Request timed out after 4000ms"
     },
     {
       "source": "风记星辰",
@@ -1019,11 +1033,11 @@
       "message": "Request timed out after 4000ms"
     },
     {
-      "source": "Jdeal",
+      "source": "Echo's blog",
       "sourceType": "friends",
-      "site": "https://www.jdeal.cn",
-      "feed": "https://www.jdeal.cn/feed",
-      "message": "Request timed out after 4000ms"
+      "site": "https://www.liveout.cn/",
+      "feed": "https://www.liveout.cn/feed",
+      "message": "Status code 503"
     },
     {
       "source": "老卢",
@@ -1033,11 +1047,25 @@
       "message": "Request timed out after 4000ms"
     },
     {
+      "source": "记忆一隅",
+      "sourceType": "friends",
+      "site": "https://vlieo.com/",
+      "feed": "https://vlieo.com/atom.xml",
+      "message": "Status code 404"
+    },
+    {
+      "source": "Leonus",
+      "sourceType": "friends",
+      "site": "https://blog.leonus.cn",
+      "feed": "https://blog.leonus.cn/atom.xml",
+      "message": "getaddrinfo ENOTFOUND blog.leonus.cn"
+    },
+    {
       "source": "二猫 blog",
       "sourceType": "friends",
       "site": "https://jingxin18.cn",
       "feed": "https://jingxin18.cn/feed",
-      "message": "Status code 514"
+      "message": "Request timed out after 4000ms"
     },
     {
       "source": "Shephe",
@@ -1058,14 +1086,7 @@
       "sourceType": "extraFeeds",
       "site": "https://lms.pub/",
       "feed": "https://lms.pub/feed",
-      "message": "No valid RSS feed found for https://lms.pub/"
-    },
-    {
-      "source": "Lhasa",
-      "sourceType": "extraFeeds",
-      "site": "https://lhasa.icu/",
-      "feed": "https://lhasa.icu/rss.xml",
-      "message": "No valid RSS feed found for https://lhasa.icu/"
+      "message": "Unexpected close tag\nLine: 10\nColumn: 7\nChar: >"
     }
   ]
 }
