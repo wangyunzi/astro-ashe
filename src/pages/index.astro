@@ -129,7 +129,7 @@ const printDate = (date: Date) => dateFormatter.format(date).replaceAll("-", "."
     margin-inline: auto;
     padding-bottom: clamp(3rem, 7vw, 6rem);
     color: var(--editorial-ink);
-    font-family: var(--editorial-serif);
+    font-family: var(--editorial-body);
   }
   .front-edition :where(a) { color: inherit; }
   .front-edition :where(a:hover, a:focus-visible) { color: var(--editorial-accent); }
@@ -154,7 +154,7 @@ const printDate = (date: Date) => dateFormatter.format(date).replaceAll("-", "."
   .edition-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1rem; margin-bottom: 1.2rem; }
   .edition-section-head .edition-section-title { margin: 0; }
   .edition-section-title {
-    color: var(--editorial-ink); margin: 0 0 1.2rem; font: 600 .94rem/1.5 var(--editorial-serif); letter-spacing: .18em;
+    color: var(--editorial-ink); margin: 0 0 1.2rem; font: 600 .94rem/1.5 var(--editorial-ui); letter-spacing: .18em;
   }
   .edition-feature-story.has-cover { display: grid; grid-template-columns: minmax(0, 1fr) clamp(148px, 20vw, 240px); gap: clamp(1rem, 2.1vw, 1.75rem); align-items: center; }
   .edition-cover { display: block; grid-column: 2; grid-row: 1; }
@@ -187,14 +187,14 @@ const printDate = (date: Date) => dateFormatter.format(date).replaceAll("-", "."
     margin: 0 0 1.2rem;
     padding: 0;
     color: var(--editorial-muted);
-    font: 600 .94rem/1.5 var(--editorial-serif);
+    font: 600 .94rem/1.5 var(--editorial-ui);
     letter-spacing: .18em;
     text-align: center;
   }
   .edition-moments { margin-top: 1.8rem; }
   .edition-moments [hidden] { display: none; }
   .edition-moments-head { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; margin-bottom: .65rem; }
-  .edition-moments-head h2 { margin: 0; color: var(--editorial-ink); font: 600 .94rem/1.5 var(--editorial-serif); letter-spacing: .18em; }
+  .edition-moments-head h2 { margin: 0; color: var(--editorial-ink); font: 600 .94rem/1.5 var(--editorial-ui); letter-spacing: .18em; }
   .edition-moment-preview { color: var(--editorial-muted); }
   .edition-moment-window { overflow: clip; }
   .edition-moment-window.is-flowing { mask-image: linear-gradient(to bottom, transparent, #000 .25rem, #000 calc(100% - .25rem), transparent); }

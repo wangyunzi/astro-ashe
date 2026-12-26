@@ -7,10 +7,18 @@
   --editorial-wash: #ebe6db;
   --editorial-accent: #b2412c;
   --editorial-surface: #f0ebe2;
-  /* Prefer the same bundled glyphs on every platform; keep regional fallbacks for missing glyphs. */
+  /* Bundled editorial typefaces keep the reading experience consistent everywhere. */
+  --editorial-sans: "Noto Sans SC Variable", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   --editorial-serif: "Noto Serif SC Variable", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  --editorial-body: var(--editorial-serif);
+  --editorial-ui: var(--editorial-sans);
   --editorial-display: var(--editorial-serif);
   background-color: var(--editorial-paper);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 :root[data-theme="dark"],
@@ -26,11 +34,15 @@ body.ashe-dark-mode {
 }
 
 body.ashe-astro {
-  --ashe-body-font: var(--editorial-serif);
+  --ashe-body-font: var(--editorial-body);
   --ashe-heading-font: var(--editorial-display);
   background-color: var(--editorial-paper);
   color: var(--editorial-ink);
-  font-family: var(--editorial-serif);
+  font-family: var(--editorial-body);
+  font-size: 16px;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
 }
 
 body.ashe-astro.ashe-dark-mode { background-color: var(--editorial-paper) !important; }
@@ -51,15 +63,27 @@ body.ashe-astro #page-wrap :is(#main-menu a, #mobile-menu a, .language-switcher-
 
 body.ashe-astro #page-wrap :is(#main-menu a, #mobile-menu a, .language-switcher-menu a, #page-footer a):hover { color: var(--editorial-accent); }
 
-body.ashe-astro :is(.post-content, .post-excerpt, .widget, .site-description, .header-logo a:not(.logo-img), #main-menu a, #mobile-menu a, #page-footer, input, textarea, button, select) {
-  font-family: var(--editorial-serif);
+body.ashe-astro :is(.post-content, .post-excerpt) {
+  font-family: var(--editorial-body);
+}
+
+body.ashe-astro :is(.widget, .site-description, .header-logo a:not(.logo-img), #main-menu a, #mobile-menu a, #page-footer, input, textarea, button, select) {
+  font-family: var(--editorial-ui);
 }
 
 body.ashe-astro #page-wrap :is(.post-content, .post-excerpt) {
   color: var(--editorial-ink);
-  font-size: 1.125rem;
-  letter-spacing: .04em;
-  line-height: 1.9;
+  font-size: clamp(1.125rem, 1.075rem + .2vw, 1.2rem);
+  font-weight: 425;
+  letter-spacing: .025em;
+  line-height: 1.88;
+}
+
+@media (max-width: 760px) {
+  body.ashe-astro #page-wrap :is(.post-content, .post-excerpt) {
+    font-size: 1.125rem;
+    line-height: 1.85;
+  }
 }
 
 body.ashe-astro #page-wrap :is(.post-title, .post-title a, .post-content h1, .post-content h2, .post-content h3, .post-content h4, .post-content h5, .post-content h6, .widget-title h2) {
@@ -155,7 +179,7 @@ body.ashe-astro #page-wrap .search-page-form input[type="search"] {
   border: 1px solid var(--editorial-line);
   border-radius: .4rem;
   color: var(--editorial-ink);
-  font: 1rem/1.35 var(--editorial-serif);
+  font: 1rem/1.35 var(--editorial-ui);
   letter-spacing: .03em;
   text-align: start;
 }
@@ -174,7 +198,7 @@ body.ashe-astro #main-nav #searchform #searchsubmit {
   border: 1px solid var(--editorial-line);
   border-radius: .4rem;
   color: var(--editorial-ink);
-  font: .9rem/1.3 var(--editorial-serif);
+  font: .9rem/1.3 var(--editorial-ui);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -201,13 +225,13 @@ body.ashe-astro .comments-area:has(#twikoo) {
 .comments-area h2.editorial-comment-title {
   margin: 0 0 .8rem;
   color: var(--editorial-ink);
-  font: 600 1.1rem/1.5 var(--editorial-serif);
+  font: 600 1.1rem/1.5 var(--editorial-ui);
   letter-spacing: .08em;
 }
 
 body.ashe-astro .comments-area #twikoo {
   color: var(--editorial-ink);
-  font: 400 1rem/1.8 var(--editorial-serif);
+  font: 400 1rem/1.8 var(--editorial-body);
   letter-spacing: .04em;
 }
 
@@ -310,7 +334,7 @@ body.ashe-astro .comments-area #twikoo .tk-submit .el-button:is(.tk-send, .tk-ca
   box-shadow: none;
   background: transparent;
   color: var(--editorial-accent);
-  font: .9rem/1.3 var(--editorial-serif);
+  font: .9rem/1.3 var(--editorial-ui);
   letter-spacing: .14em;
 }
 body.ashe-astro .comments-area #twikoo .tk-submit .el-button:is(.tk-send, .tk-cancel):not(:disabled):hover,
