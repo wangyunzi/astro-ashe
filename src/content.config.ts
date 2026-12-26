@@ -50,6 +50,10 @@ const posts = defineCollection({
     tags: stringListSchema,
     author: z.string().default("Ashe Editor"),
     authorBio: z.string().optional(),
+    layout: z.enum(["default", "letter"]).default("default"),
+    subtitle: z.string().optional(),
+    letterDate: z.string().optional(),
+    signature: z.string().optional(),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false)
   })
