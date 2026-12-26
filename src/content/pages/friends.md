@@ -11,7 +11,7 @@ feedPage:
   description: 通过 RSS 聚合好友博客的最新更新。
   descriptionEn: A live RSS-powered stream of updates from friendly blogs.
   path: /links/
-  limit: 16
+  limit: 8
 extraFeeds:
   - title: "1900"
     site: https://1900.live/
@@ -95,6 +95,11 @@ groups:
         feed: https://www.imsun.org/feed/
         avatar: https://img.imsun.org/avatar.jpg
         icon: fa-solid fa-link
+      - title: 是非题
+        description: 友邻博客。
+        href: https://www.shifeiti.com
+        feed: https://www.shifeiti.com/atom.xml
+        icon: fa-solid fa-link
       - title: Shall We Code
         description: 一名后端工程师。
         href: https://waynerv.com/
@@ -126,7 +131,7 @@ groups:
       - title: 荷戟独彷徨
         description: 爱光学，爱生活，爱创造。
         href: https://guanqr.com/
-        feed: https://guanqr.com/rss.xml
+        feed: https://guanqr.com/atom.xml
         icon: fa-solid fa-link
       - title: Amnesia's Blog
         description: 零碎的岛屿总会找到海。
@@ -176,7 +181,7 @@ groups:
       - title: Echo's blog
         description: 韶华不为少年留 恨悠悠 几时休。
         href: https://www.liveout.cn/
-        feed: https://blog.liveout.cn/feed/
+        feed: https://www.liveout.cn/feed
         icon: fa-solid fa-link
       - title: Jdeal
         description: Life is like a Design.
@@ -196,11 +201,16 @@ groups:
       - title: 记忆一隅
         description: 凡事总需研究，才会明白。
         href: https://vlieo.com/
-        feed: https://vlieo.com/feed.xml
+        feed: https://vlieo.com/atom.xml
         icon: fa-solid fa-link
       - title: This Cute World
         description: 脚下虽有万水千山，但行者必至。
         href: https://thiscute.world/
+        icon: fa-solid fa-link
+      - title: Leonus
+        description: 进一寸有进一寸的欢喜。
+        href: https://blog.leonus.cn
+        feed: https://blog.leonus.cn/atom.xml
         icon: fa-solid fa-link
       - title: 二猫 blog
         description: 一个简单的 Blog 站点。
@@ -211,19 +221,6 @@ groups:
         description: 地质、炼丹、编程、GIS、摄影。
         href: https://blog.cuger.cn
         feed: https://blog.cuger.cn/atom.xml
-        icon: fa-solid fa-link
-  - title: 暂不可访问
-    titleEn: Currently unavailable
-    items:
-      - title: 是非题
-        description: 网站已暂停。
-        descriptionEn: Website paused.
-        href: https://www.shifeiti.com
-        icon: fa-solid fa-link
-      - title: Leonus
-        description: 网站暂时打不开。
-        descriptionEn: Website currently unreachable.
-        href: https://blog.leonus.cn
         icon: fa-solid fa-link
   - title: 推荐资源
     titleEn: Recommended
@@ -241,6 +238,8 @@ groups:
         href: https://twikoo.js.org/
         icon: fa-regular fa-comments
 ---
+
+<div style="text-align:center;color:red;">暂不添加友链</div>
 
 <h3>友链要求</h3>
 
@@ -263,4 +262,8 @@ groups:
 > 网站描述：此行山高路远，我只剩口袋玫瑰一片
 
 
-<p class="friends-note-afterword">请谨慎是否添加博主友链，博主希望友链是平时能够相互互动的，而不是添加了躺在我的友链里面，然后迁移博客的时候看着一堆自己不熟悉的链接。</p>
+<div style="text-align:center;"><span class="with-love" id="animate1">
+    <i class="icon-heart"></i>
+  </span>请谨慎是否添加博主友链，博主希望友链是平时能够相互互动的，而不是添加了躺在我的友链里面，然后迁移博客的时候看着一堆自己不熟悉的链接<span class="with-love" id="animate2">
+    <i class="icon-heart"></i>
+  </span></div>

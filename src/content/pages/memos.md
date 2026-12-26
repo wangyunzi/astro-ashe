@@ -18,7 +18,7 @@ var bbMemo = {
 
 memos : 'https://s.dusays.com/', //填入memos网站域名，末尾需带斜杠
 
-limit : '16', // 最新公开片刻的展示数量
+limit : '8', //填入需要展示的memos数量
 
 creatorId:'9' , //自己部署的话默认为1，不用修改
 

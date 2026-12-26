@@ -4,14 +4,14 @@ permalink: /about/
 order: 6
 ---
 
-<h2 id="about-me">关于我</h2>
+#### 🙈关于我
 
 <div id="test">
 <style>
 #test {
     width: auto;
     height: auto;
-    overflow: hidden !important;
+    overflow: hidden !important; 
 }
 #my-tags mark {
     position: initial!important;
@@ -54,27 +54,28 @@ order: 6
 </script>
 </div>
 
-<h2 id="site-history">建站日记</h2>
 
-- <time datetime="2026-06-28">2026.06.28</time> <span>使用 Astro 框架，主题移植自 [ASHE](https://wordpress.org/themes/ashe/)</span>
-- <time datetime="2024-08-03">2024.08.03</time> <span>使用 Jekyll 框架，主题 [Travelogue](https://github.com/SalGnt/Travelogue)</span>
-- <time datetime="2024-05-01">2024.05.01</time> <span>转回静态博客，使用 Hugo，主题 [ZOZO](https://github.com/varkai/hugo-theme-zozo)</span>
-- <time datetime="2024-01-22">2024.01.22</time> <span>尝试主题 [MeaWord](https://www.bawge.com/archives/63.html)</span>
-- <time datetime="2024-01-19">2024.01.19</time> <span>尝试博客主题 [Story](https://github.com/txperl/Story-for-Typecho)</span>
-- <time datetime="2023-09-08">2023.09.08</time> <span>迁至 Typecho，主题 [Gplus](https://muxer.cn/theme/typecho-theme-gplus.html)</span>
-- <time datetime="2023-06-26">2023.06.26</time> <span>迁至 Typecho，主题 [Pigeon](https://novcu.com/post/typecho-notes/)</span>
-- <time datetime="2023-04-11">2023.04.11</time> <span>同时使用 [Xlog](https://xlog.app)</span>
-- <time datetime="2023-03-19">2023.03.19</time> <span>迁至 Hexo，主题 [Annie](https://github.com/Sariay/hexo-theme-Annie)</span>
-- <time datetime="2023-02-20">2023.02.20</time> <span>迁至 Hugo，主题 [meme](https://github.com/reuixiy/hugo-theme-meme)</span>
-- <time datetime="2022">2022</time> <span>博客初建，换过很多主题，已经记不清了</span>
+#### 🌞建站日记
+- 2026年06月28日 实用Astro框架，主题移植自[ASHE](https://wordpress.org/themes/ashe/)
+- 2024年08月03日  使用jekyll框架，主题[Travelogue](https://github.com/SalGnt/Travelogue)
+- 2024年05月01日  转回静态博客，使用框架hugo，主题[ZOZO](https://github.com/varkai/hugo-theme-zozo)
+- 2024年01月22日  尝试主题[MeaWord](https://www.bawge.com/archives/63.html)
+- 2024年01月19日  尝试博客主题[Story](https://github.com/txperl/Story-for-Typecho)
+- 2023年09月08日  变迁博客至typecho，主题是[Gplus](https://muxer.cn/theme/typecho-theme-gplus.html)
+- 2023年06月26日 搬迁博客至Typecho，主题是[Pigeon](https://novcu.com/post/typecho-notes/)
+- 2023年04月11日 同时使用另外一个框架[Xlog](https://xlog.app)
+- 2023年03月19日 搬迁博客至Hexo，主题是[Annie](https://github.com/Sariay/hexo-theme-Annie)
+- 2023年02月20日 搬迁博客至Hugo，主题是[meme](https://github.com/reuixiy/hugo-theme-meme)
+- 2022年 博客初建成，换了很多主题，不记得了
 
-<h2 id="site-notes">其他</h2>
+#### 🐱其他
+- 本人不接受除Telegram和email之外的联络
+- 一个wp主题的朋友圈：王云子的朋友圈，感谢[锦](https://kam.space/)
+- 本页面的标签代码是使用的这个小姐姐的项目https://mengru.space/?weeks/2022/24
+- 博客部分网络图片来自[Pixabay](https://pixabay.com/zh/)、[pinterest](https://www.pinterest.com/),若侵权请告知博主，博主将会第一时间删除
 
-- 本人不接受除 Telegram 和 email 之外的联络。
-- 一个 WordPress 主题的朋友圈：王云子的朋友圈，感谢[锦](https://kam.space/)。
-- 本页的动态标签墙来自[这个项目](https://mengru.space/?weeks/2022/24)。
-- 博客部分网络图片来自 [Pixabay](https://pixabay.com/zh/) 和 [Pinterest](https://www.pinterest.com/)，若侵权请告知博主，将第一时间删除。
+![:wangyunzi](https://count.getloli.com/get/@wangyunzi?theme=asoul)
 
-<div class="about-site-marks">
-  <img src="https://count.getloli.com/get/@wangyunzi?theme=asoul" alt="页面访问计数" loading="lazy" decoding="async">
-</div>
+<a href="https://www.foreverblog.cn/go.html" target="_blank"> <img src="https://img.foreverblog.cn/wormhole_4_tp.gif" alt="" style="width:auto;height:32px;" title="穿梭虫洞-随机访问十年之约友链博客"></a>
+
+<a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener" title="开往-友链接力"><img src="https://www.travellings.cn/assets/logo.gif" alt="开往-友链接力" style="width:auto;height:32px;"></a> 
