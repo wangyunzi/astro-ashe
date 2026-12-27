@@ -8,10 +8,9 @@
   --editorial-accent: #b2412c;
   --editorial-surface: #f0ebe2;
   /* Bundled editorial typefaces keep the reading experience consistent everywhere. */
-  --editorial-sans: "Noto Sans SC Variable", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   --editorial-serif: "Noto Serif SC Variable", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif;
   --editorial-body: var(--editorial-serif);
-  --editorial-ui: var(--editorial-sans);
+  --editorial-ui: var(--editorial-serif);
   --editorial-display: var(--editorial-serif);
   background-color: var(--editorial-paper);
 }
