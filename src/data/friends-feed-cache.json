@@ -24,8 +24,8 @@
     "lingxiankong.github.io": "2026-02-22T00:00:00.000Z",
     "imiku.me": "2022-12-10T13:07:48.000Z"
   },
-  "updatedAt": "2026-12-27T21:59:34.932Z",
-  "expiresAt": "2026-12-28T03:59:34.932Z",
+  "updatedAt": "2026-12-28T05:37:16.105Z",
+  "expiresAt": "2026-12-28T11:37:16.105Z",
   "items": [
     {
       "title": "自建 NSFW 图片审核接口：速度、格式与准度的取舍",
@@ -1080,6 +1080,13 @@
       "site": "https://lms.pub/",
       "feed": "https://lms.pub/feed",
       "message": "No valid RSS feed found for https://lms.pub/"
+    },
+    {
+      "source": "Lhasa",
+      "sourceType": "extraFeeds",
+      "site": "https://lhasa.icu/",
+      "feed": "https://lhasa.icu/rss.xml",
+      "message": "No valid RSS feed found for https://lhasa.icu/"
     }
   ]
 }
