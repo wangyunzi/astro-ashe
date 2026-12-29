@@ -3,7 +3,7 @@
     "vlieo.com": "2026-10-05T18:27:07.000Z",
     "blog.el9.cn": "2026-12-24T02:02:44.000Z",
     "lhasa.icu": "2026-12-12T16:05:00.000Z",
-    "tianheg.co": "2026-12-15T16:00:00.000Z",
+    "tianheg.co": "2026-12-27T16:00:00.000Z",
     "dusays.com": "2026-12-27T16:00:00.000Z",
     "1900.live": "2026-12-25T06:40:18.000Z",
     "jingxin18.cn": "2026-12-04T15:01:20.000Z",
@@ -25,8 +25,8 @@
     "imiku.me": "2022-12-10T13:07:48.000Z",
     "thyuu.com": "2026-09-03T02:06:10.000Z"
   },
-  "updatedAt": "2026-12-29T14:46:40.695Z",
-  "expiresAt": "2026-12-29T20:46:40.695Z",
+  "updatedAt": "2026-12-29T23:17:28.879Z",
+  "expiresAt": "2026-12-30T05:17:28.879Z",
   "items": [
     {
       "title": "自建 NSFW 图片审核接口：速度、格式与准度的取舍",
@@ -38,6 +38,18 @@
       "feedUrl": "https://dusays.com/atom.xml",
       "sourceType": "friends",
       "description": "杜老师说。",
+      "category": "友情链接"
+    },
+    {
+      "title": "【运动记】参加26年横琴马拉松（珠海）",
+      "link": "https://tianheg.co/posts/sport-heng-qin-marathon-in-2026/",
+      "date": "2026-12-27T16:00:00.000Z",
+      "summary": "【运动记】参加26年横琴马拉松（珠海） 28 Dec, 2026 八月报名，九月中签缴费、定住宿高铁票，十二月正式开跑。 一、 上周一和同事约定好请假顶班的事情，周五上午便坐着高铁出发了，目的地是珠海。正式跑步是周日，之所以提前两天是因为身体需要休息，平日里工作比较累，如果在这么高强度的运动前不好好休息，我担心没办法完赛。 圣诞节早晨七点多起床，洗脸吃早饭，",
+      "source": "一大加贝",
+      "sourceUrl": "https://tianheg.co/",
+      "feedUrl": "https://tianheg.co/index.xml",
+      "sourceType": "friends",
+      "description": "学习技术，热爱生活。",
       "category": "友情链接"
     },
     {
@@ -990,18 +1002,6 @@
       "sourceType": "friends",
       "description": "杜老师说。",
       "category": "友情链接"
-    },
-    {
-      "title": "【运动记】骑行60km",
-      "link": "https://tianheg.co/posts/sport-60km/",
-      "date": "2026-10-01T19:36:09.000Z",
-      "summary": "【运动记】骑行60km 02 Oct, 2026 1号那天凌晨一点睡的，八点多醒来。整个白天都在电脑前。干什么呢？用AI写项目。主要是两个：forgejo-sidetree、org-web。第一个是一个浏览器插件，给Forgejo添加文件树的，我用了几个月感觉不错，心血来潮又完善了一下就放到Reddit上推广。第二个项目本来已经死掉被归档了，最近觉得还有点利",
-      "source": "一大加贝",
-      "sourceUrl": "https://tianheg.co/",
-      "feedUrl": "https://tianheg.co/index.xml",
-      "sourceType": "friends",
-      "description": "学习技术，热爱生活。",
-      "category": "友情链接"
     }
   ],
   "errors": [
@@ -1020,13 +1020,6 @@
       "message": "Status code 404"
     },
     {
-      "source": "凡梦星尘空间站",
-      "sourceType": "friends",
-      "site": "https://lisenhui.cn",
-      "feed": "https://lisenhui.cn/rss.xml",
-      "message": "Request timed out after 4000ms"
-    },
-    {
       "source": "风记星辰",
       "sourceType": "friends",
       "site": "https://www.thyuu.com",
@@ -1039,20 +1032,6 @@
       "site": "https://www.liveout.cn/",
       "feed": "https://www.liveout.cn/feed",
       "message": "Status code 503"
-    },
-    {
-      "source": "Jdeal",
-      "sourceType": "friends",
-      "site": "https://www.jdeal.cn",
-      "feed": "https://www.jdeal.cn/feed",
-      "message": "Request timed out after 4000ms"
-    },
-    {
-      "source": "老卢",
-      "sourceType": "friends",
-      "site": "https://blog.el9.cn/",
-      "feed": "https://blog.el9.cn/feed",
-      "message": "Request timed out after 4000ms"
     },
     {
       "source": "记忆一隅",
@@ -1073,35 +1052,35 @@
       "sourceType": "friends",
       "site": "https://jingxin18.cn",
       "feed": "https://jingxin18.cn/feed",
-      "message": "Status code 514"
+      "message": "Request timed out after 4000ms"
     },
     {
       "source": "Shephe",
       "sourceType": "extraFeeds",
       "site": "https://www.shephe.com/",
       "feed": "https://www.shephe.com/feed",
-      "message": "Request timed out after 4000ms"
+      "message": "Status code 410"
     },
     {
       "source": "Frytea",
       "sourceType": "extraFeeds",
       "site": "https://www.frytea.com/",
       "feed": "https://www.frytea.com/atom.xml",
-      "message": "read ECONNRESET"
+      "message": "Status code 404"
     },
     {
       "source": "LMS",
       "sourceType": "extraFeeds",
       "site": "https://lms.pub/",
       "feed": "https://lms.pub/feed",
-      "message": "Unexpected close tag\nLine: 10\nColumn: 7\nChar: >"
+      "message": "No valid RSS feed found for https://lms.pub/"
     },
     {
       "source": "Lhasa",
       "sourceType": "extraFeeds",
       "site": "https://lhasa.icu/",
       "feed": "https://lhasa.icu/rss.xml",
-      "message": "Request timed out after 4000ms"
+      "message": "No valid RSS feed found for https://lhasa.icu/"
     }
   ]
 }
