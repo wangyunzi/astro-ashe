@@ -22,10 +22,11 @@
     "easyf12.top": "2026-09-18T23:05:36.000Z",
     "blog.cuger.cn": "2026-01-07T03:25:00.000Z",
     "lingxiankong.github.io": "2026-02-22T00:00:00.000Z",
-    "imiku.me": "2022-12-10T13:07:48.000Z"
+    "imiku.me": "2022-12-10T13:07:48.000Z",
+    "thyuu.com": "2026-09-03T02:06:10.000Z"
   },
-  "updatedAt": "2026-12-28T15:58:53.030Z",
-  "expiresAt": "2026-12-28T21:58:53.030Z",
+  "updatedAt": "2026-12-29T01:37:35.030Z",
+  "expiresAt": "2026-12-29T07:37:35.030Z",
   "items": [
     {
       "title": "自建 NSFW 图片审核接口：速度、格式与准度的取舍",
@@ -1019,13 +1020,6 @@
       "message": "Status code 404"
     },
     {
-      "source": "风记星辰",
-      "sourceType": "friends",
-      "site": "https://www.thyuu.com",
-      "feed": "https://www.thyuu.com/feed",
-      "message": "Request timed out after 4000ms"
-    },
-    {
       "source": "Echo's blog",
       "sourceType": "friends",
       "site": "https://www.liveout.cn/",
@@ -1066,13 +1060,6 @@
       "site": "https://www.frytea.com/",
       "feed": "https://www.frytea.com/atom.xml",
       "message": "read ECONNRESET"
-    },
-    {
-      "source": "Inks",
-      "sourceType": "extraFeeds",
-      "site": "https://inkss.cn/",
-      "feed": "https://inkss.cn/atom.xml",
-      "message": "Request timed out after 4000ms"
     },
     {
       "source": "LMS",
