@@ -1,6 +1,6 @@
 ---
 import { asheConfig } from "../ashe.config";
-import { getAllCategories, getAllTags, getPublishedPosts } from "../lib/content";
+import { getAllCategories, getPublishedPosts } from "../lib/content";
 import { categoryHref, commentPath, formatDate, postCoverPreview, postHref, tagHref } from "../lib/ashe";
 import SocialLinks from "./SocialLinks.astro";
 
@@ -13,7 +13,6 @@ const isHomeRight = variant === "home-right";
 const posts = await getPublishedPosts();
 const recentPosts = posts.slice(0, 4);
 const categories = getAllCategories(posts);
-const tags = getAllTags(posts).slice(0, 12);
 // Keep the archive pool oldest-first, with a stable tie-breaker when posts share a date.
 const readingPool = isHomeRight ? posts.slice(posts.length > 5 ? 5 : 0).map((post) => ({
   href: postHref(post), title: post.data.title, date: post.data.date.valueOf()
@@ -47,6 +46,21 @@ const showRecentPosts =
   (variant !== "footer" && !isHomeRight && asheConfig.sidebar.recentPosts.enabled) ||
   (variant === "footer" && footerWidgets.showRecentPosts);
 const showTags = variant === "alt" || (variant === "footer" && footerWidgets.showTags);
+// Count each published post once. Stable sorting breaks ties by most recent use.
+const tagCounts = new Map<string, number>();
+if (showTags) {
+  for (const post of posts) {
+    for (const tag of new Set(post.data.tags)) {
+      tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+    }
+  }
+}
+const tags = [...tagCounts].sort((a, b) => b[1] - a[1]).slice(0, 18);
+const maxCount = tags[0]?.[1] ?? 1;
+const minCount = tags.at(-1)?.[1] ?? 1;
+const prominence = (count: number) => maxCount === minCount ? 0.5
+  : Math.log(count / minCount) / Math.log(maxCount / minCount);
+tags.sort(([a], [b]) => a.localeCompare(b, "zh-CN"));
 const runtime = asheConfig.footer.runtime;
 ---
 
@@ -161,7 +175,7 @@ const runtime = asheConfig.footer.runtime;
     display: block;
     margin-top: .25rem;
     color: var(--editorial-muted);
-    font: .75rem/1.45 var(--editorial-ui);
+    font: 500 .85rem/1.5 var(--editorial-ui);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -172,7 +186,7 @@ const runtime = asheConfig.footer.runtime;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     overflow: hidden;
-    font: 400 .94rem/1.6 var(--editorial-body);
+    font: 500 1rem/1.65 var(--editorial-body);
   }
 
   .footer-badges {
@@ -255,28 +269,32 @@ const runtime = asheConfig.footer.runtime;
 
 {
   recentCommentsEndpoint ? (
-    <section class="ashe-widget home-notes" id="home-recent-comments" aria-labelledby="home-notes-heading" hidden>
+    <section class="ashe-widget home-notes" id="home-recent-comments" aria-labelledby="home-notes-heading">
       <h2 class="edition-note-title" id="home-notes-heading" data-i18n-en="Recent comments">最近留言</h2>
+      <p role="status" data-comment-status>???????</p>
       <ul class="home-notes-list"></ul>
       <script define:vars={{ recentCommentsEndpoint, commentPosts }}>
         (async () => {
           const widget = document.getElementById("home-recent-comments");
           if (!widget) return;
+          const status = widget.querySelector("[data-comment-status]");
+          const en = document.documentElement.lang.startsWith("en");
           try {
             // The configured HTTP deployment exposes Twikoo's public read-only recent-comments event.
             const response = await fetch(recentCommentsEndpoint, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ event: "GET_RECENT_COMMENTS", pageSize: 5, includeReply: false }),
+              body: JSON.stringify({ event: "GET_RECENT_COMMENTS", pageSize: 50, includeReply: false }),
               credentials: "omit",
               signal: AbortSignal.timeout(6000)
             });
-            if (!response.ok) return;
+            if (!response.ok) throw new Error("Comments unavailable");
             const { data } = await response.json();
-            if (!Array.isArray(data)) return;
+            if (!Array.isArray(data)) throw new Error("Invalid comments");
 
             const list = widget.querySelector("ul");
-            for (const comment of data.slice(0, 5)) {
+            for (const comment of data) {
+              if (list.childElementCount === 5) break;
               if (typeof comment?.url !== "string") continue;
               const path = comment.url.replace(/\/+$/, "");
               if (!Object.hasOwn(commentPosts, path)) continue;
@@ -303,9 +321,10 @@ const runtime = asheConfig.footer.runtime;
               item.append(link);
               list.append(item);
             }
-            widget.hidden = list.childElementCount === 0;
+            if (list.childElementCount) status.remove();
+            else status.textContent = en ? "No recent comments on available posts." : "???????????";
           } catch {
-            // Comments are optional; the reading links stay available if the service is down.
+            status.textContent = en ? "Comments are temporarily unavailable." : "???????????????";
           }
         })();
       </script>
@@ -376,7 +395,11 @@ const runtime = asheConfig.footer.runtime;
         <h2 data-i18n="sidebar.tags">标签</h2>
       </div>
       <div class="tagcloud">
-        {tags.map((tag) => <a href={tagHref(tag)}>{tag}</a>)}
+        {tags.map(([tag, count]) => (
+          <a href={tagHref(tag)} style={{ "--frequency": prominence(count) }} title={tag + " ? " + count}>
+            {tag}<sup>{count}</sup>
+          </a>
+        ))}
       </div>
     </section>
   ) : null

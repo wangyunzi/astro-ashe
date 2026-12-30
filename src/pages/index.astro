@@ -48,7 +48,7 @@ const printDate = (date: Date) => dateFormatter.format(date).replaceAll("-", "."
           <article class:list={["edition-feature-story", cover && "has-cover"]}>
             {cover && (
               <a href={postHref(lead)} class="edition-cover" tabindex="-1" aria-hidden="true">
-                <img src={coverPreview?.src ?? cover} srcset={coverPreview?.srcset} sizes={coverPreview ? "(max-width: 420px) 112px, clamp(148px, 20vw, 240px)" : undefined} width={coverPreview?.width} height={coverPreview?.height} alt="" fetchpriority="high" decoding="async" />
+                <img src={coverPreview?.src ?? cover} srcset={coverPreview?.srcset} sizes={coverPreview ? "(max-width: 760px) 90vw, min(58vw, 640px)" : undefined} width={coverPreview?.width} height={coverPreview?.height} alt="" fetchpriority="high" decoding="async" />
               </a>
             )}
             <div class="edition-feature-copy">
@@ -63,6 +63,7 @@ const printDate = (date: Date) => dateFormatter.format(date).replaceAll("-", "."
         </section>
       )}
 
+      <div class="edition-side">
       <section class="edition-latest" aria-labelledby="edition-latest-heading">
         <div class="edition-section-head">
           <h2 id="edition-latest-heading" class="edition-section-title" data-i18n-en="Recent writing">最近写作</h2>
@@ -79,9 +80,6 @@ const printDate = (date: Date) => dateFormatter.format(date).replaceAll("-", "."
         </ol> : !lead && <p data-i18n-en="No articles yet.">暂无文章。</p>}
         {pagination.totalPages > 1 && <a class="edition-more edition-older" href="/page/2/"><span data-i18n-en="Older posts">往前翻</span><span aria-hidden="true">→</span></a>}
       </section>
-    </div>
-
-    <div class="edition-notes">
       <nav id="site-roam" class="edition-roam" aria-labelledby="edition-elsewhere-heading">
         <h2 id="edition-elsewhere-heading" class="edition-note-title" data-i18n-en="Elsewhere on RAE">站内漫游</h2>
         <ul class="edition-shortcuts">
@@ -95,6 +93,11 @@ const printDate = (date: Date) => dateFormatter.format(date).replaceAll("-", "."
           ))}
         </ul>
       </nav>
+      </div>
+    </div>
+
+    <div class="edition-notes">
+
       <SidebarWidgets variant="home-right">
         <section slot="after-reading-picks" class="edition-moments" data-home-moments data-memos="https://s.dusays.com/" data-creator-id="9" aria-labelledby="edition-moments-heading">
           <header class="edition-moments-head">
@@ -141,10 +144,10 @@ const printDate = (date: Date) => dateFormatter.format(date).replaceAll("-", "."
   .edition-masthead h1 {
     margin: 0;
     color: var(--editorial-ink);
-    font: 600 clamp(2rem, 4.6vw, 3.55rem)/1.06 var(--editorial-display);
+    font: 600 clamp(1.85rem, 3.8vw, 2.75rem)/1.06 var(--editorial-display);
     letter-spacing: .14em;
   }
-  .edition-masthead p { margin: .4rem 0 0; color: var(--editorial-muted); font-size: clamp(.87rem, 1.8vw, 1.03rem); line-height: 1.6; letter-spacing: .035em; }
+  .edition-masthead p { margin: .4rem 0 0; color: var(--editorial-muted); font-size: clamp(.83rem, 1.6vw, .94rem); line-height: 1.6; letter-spacing: .035em; }
   .edition-front, .edition-notes { display: grid; }
   .edition-front { grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr); align-items: start; gap: clamp(2rem, 5vw, 4rem); padding-top: clamp(.6rem, 2vw, 1.45rem); }
   .edition-front:has(> .edition-latest:only-child) { grid-template-columns: minmax(0, 1fr); }
@@ -161,7 +164,7 @@ const printDate = (date: Date) => dateFormatter.format(date).replaceAll("-", "."
   .edition-feature-copy { grid-column: 1; grid-row: 1; min-width: 0; }
   .edition-cover img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; background: var(--editorial-wash); }
   .edition-meta { display: flex; flex-wrap: wrap; gap: .2rem .7rem; margin-top: .85rem; color: var(--editorial-muted); font-size: .78rem; letter-spacing: .05em; }
-  .edition-feature h3 { margin: 0 0 .55rem; color: var(--editorial-ink); font: 600 clamp(1.35rem, 2.7vw, 2.15rem)/1.27 var(--editorial-display); letter-spacing: .02em; overflow-wrap: anywhere; }
+  .edition-feature h3 { margin: 0 0 .55rem; color: var(--editorial-ink); font: 600 clamp(1.3rem, 2.3vw, 1.85rem)/1.27 var(--editorial-display); letter-spacing: .02em; overflow-wrap: anywhere; }
   .edition-feature h3 span { color: var(--editorial-muted); font-size: .72em; white-space: nowrap; }
   .edition-excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; margin: 0; color: var(--editorial-muted); font-size: .9rem; line-height: 1.65; overflow-wrap: anywhere; }
   @media (max-width: 420px) {

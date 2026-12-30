@@ -85,25 +85,13 @@
   z-index: 15;
 }
 
-.ashe-astro.single-post .post-content {
-  font-size: 16px;
-  line-height: 1.82;
-}
-
-.ashe-astro.single-post .post-content > p,
-.ashe-astro.single-post .post-content li,
-.ashe-astro.single-post .post-content blockquote {
-  font-size: 16px;
-  line-height: 1.82;
-}
-
 .ashe-astro.single-post .post-content blockquote {
   position: relative;
   margin: 0 0 24px;
   padding: 8px 42px 10px;
   border-left: 0;
-  color: #666666;
-  font-size: 14px;
+  color: var(--editorial-muted);
+  font-size: .96em;
   font-style: italic;
   line-height: 1.75;
 }
@@ -170,42 +158,51 @@
 
 .ashe-astro.single-post .post-content .ashe-post-image-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 10px;
-  width: 100%;
-  margin: 0 0 25px;
-}
-
-.ashe-astro.single-post .post-content .ashe-post-image-grid--count-1 {
-  grid-template-columns: minmax(0, 720px);
-  justify-content: center;
-}
-
-.ashe-astro.single-post .post-content .ashe-post-image-grid--count-2 {
-  grid-template-columns: repeat(2, minmax(0, 360px));
-  justify-content: center;
+  margin-block: 1.5em;
 }
 
 .ashe-astro.single-post .post-content .ashe-post-image-grid-button {
-  position: relative;
-  display: block;
-  align-self: start;
-  overflow: hidden;
+  grid-column: span 2;
+  min-width: 0;
   width: 100%;
+  aspect-ratio: 4 / 3;
+  position: relative;
+  overflow: hidden;
   padding: 0;
+  margin: 0;
   border: 0;
-  border-radius: 4px;
-  background: #f3f3f3;
+  border-radius: 3px;
   cursor: zoom-in;
+}
+
+/* Finish runs of triples with one or two pairs, avoiding an orphan. */
+.ashe-post-image-grid:has(> :last-child:nth-child(3n+2)) > button:nth-last-child(-n+2),
+.ashe-post-image-grid:has(> :last-child:nth-child(3n+1)) > button:nth-last-child(-n+4) {
+  grid-column: span 3;
 }
 
 .ashe-astro.single-post .post-content .ashe-post-image-grid-button img {
   display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
   margin: 0;
-  object-fit: contain;
-  transition: transform 180ms ease, opacity 180ms ease;
+  object-fit: cover;
+  transition: transform 180ms ease;
+}
+
+.ashe-astro.single-post .post-content .ashe-post-image-grid-button:only-child {
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
+  background: transparent;
+}
+.ashe-astro.single-post .post-content .ashe-post-image-grid-button:only-child img {
+  position: static;
+  height: auto;
+  transform: none;
 }
 
 .ashe-astro.single-post .post-content .ashe-post-image-grid-button:hover img,
@@ -1325,10 +1322,6 @@ body.ashe-dark-mode .friends-moment-meta {
 }
 
 @media screen and (max-width: 480px) {
-  .ashe-astro.single-post .post-content .ashe-post-image-grid {
-    grid-template-columns: 1fr;
-  }
-
   .ashe-astro #main .inner .gallery-container .picture-container {
     flex: 0 0 100%;
   }

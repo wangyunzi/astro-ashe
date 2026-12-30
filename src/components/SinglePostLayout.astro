@@ -148,7 +148,7 @@ const articleClass = [
 
   :global(body.ashe-astro #page-wrap) .editorial-feature .feature-head .post-title {
     margin: 0;
-    font: 600 clamp(1.8rem, 4.4vw, 2.8rem)/1.35 var(--editorial-display);
+    font: 600 clamp(1.52rem, 3.35vw, 2.18rem)/1.35 var(--editorial-display);
     letter-spacing: .04em;
     text-wrap: balance;
     overflow-wrap: anywhere;
@@ -181,9 +181,8 @@ const articleClass = [
   }
 
   :global(body.ashe-astro #page-wrap) .editorial-feature .feature-prose {
-    font-size: clamp(1.125rem, 1.075rem + .2vw, 1.2rem);
-    line-height: 1.9;
-    letter-spacing: .04em;
+    line-height: 1.95;
+    letter-spacing: .025em;
     text-align: left;
     overflow-wrap: anywhere;
   }
@@ -298,7 +297,7 @@ const articleClass = [
   }
 
   @media (max-width: 640px) {
-    :global(body.ashe-astro #page-wrap) .editorial-feature .feature-prose { font-size: 1.125rem; line-height: 1.85; }
+    :global(body.ashe-astro #page-wrap) .editorial-feature .feature-prose { line-height: 1.85; }
     .editorial-feature .feature-cover img { aspect-ratio: 16 / 9; }
     :global(body.ashe-astro #page-wrap) .editorial-feature .feature-prose.letter-format {
       margin-inline: 0;
