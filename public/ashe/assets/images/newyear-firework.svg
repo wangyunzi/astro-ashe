@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70 -70 140 140" fill="none" stroke-linecap="round" color="#ffbf59">
+  <g>
+    <g transform="rotate(0)" stroke="#e66d66">
+      <path d="M0 -18Q3 -26 0 -37" stroke-width="2.7"/>
+      <circle cy="-43" r="1.2" fill="currentColor" />
+    </g>
+    <g transform="rotate(20)" stroke="#e7a036">
+      <path d="M0 -13Q-3 -31 0 -49" stroke-width="2.1"/>
+      <circle cy="-55" r="1.9" fill="currentColor" />
+    </g>
+    <g transform="rotate(40)" stroke="#dc7f91">
+      <path d="M0 -18Q3 -26 0 -37" stroke-width="2.7"/>
+      <circle cy="-43" r="1.2" fill="currentColor" />
+    </g>
+    <g transform="rotate(60)" stroke="#e66d66">
+      <path d="M0 -13Q-3 -31 0 -49" stroke-width="2.1"/>
+      <circle cy="-55" r="1.9" fill="currentColor" />
+    </g>
+    <g transform="rotate(80)" stroke="#e7a036">
+      <path d="M0 -18Q3 -26 0 -37" stroke-width="2.7"/>
+      <circle cy="-43" r="1.2" fill="currentColor" />
+    </g>
+    <g transform="rotate(100)" stroke="#dc7f91">
+      <path d="M0 -13Q-3 -31 0 -49" stroke-width="2.1"/>
+      <circle cy="-55" r="1.9" fill="currentColor" />
+    </g>
+    <g transform="rotate(120)" stroke="#e66d66">
+      <path d="M0 -18Q3 -26 0 -37" stroke-width="2.7"/>
+      <circle cy="-43" r="1.2" fill="currentColor" />
+    </g>
+    <g transform="rotate(140)" stroke="#e7a036">
+      <path d="M0 -13Q-3 -31 0 -49" stroke-width="2.1"/>
+      <circle cy="-55" r="1.9" fill="currentColor" />
+    </g>
+    <g transform="rotate(160)" stroke="#dc7f91">
+      <path d="M0 -18Q3 -26 0 -37" stroke-width="2.7"/>
+      <circle cy="-43" r="1.2" fill="currentColor" />
+    </g>
+    <g transform="rotate(180)" stroke="#e66d66">
+      <path d="M0 -13Q-3 -31 0 -49" stroke-width="2.1"/>
+      <circle cy="-55" r="1.9" fill="currentColor" />
+    </g>
+    <g transform="rotate(200)" stroke="#e7a036">
+      <path d="M0 -18Q3 -26 0 -37" stroke-width="2.7"/>
+      <circle cy="-43" r="1.2" fill="currentColor" />
+    </g>
+    <g transform="rotate(220)" stroke="#dc7f91">
+      <path d="M0 -13Q-3 -31 0 -49" stroke-width="2.1"/>
+      <circle cy="-55" r="1.9" fill="currentColor" />
+    </g>
+    <g transform="rotate(240)" stroke="#e66d66">
+      <path d="M0 -18Q3 -26 0 -37" stroke-width="2.7"/>
+      <circle cy="-43" r="1.2" fill="currentColor" />
+    </g>
+    <g transform="rotate(260)" stroke="#e7a036">
+      <path d="M0 -13Q-3 -31 0 -49" stroke-width="2.1"/>
+      <circle cy="-55" r="1.9" fill="currentColor" />
+    </g>
+    <g transform="rotate(280)" stroke="#dc7f91">
+      <path d="M0 -18Q3 -26 0 -37" stroke-width="2.7"/>
+      <circle cy="-43" r="1.2" fill="currentColor" />
+    </g>
+    <g transform="rotate(300)" stroke="#e66d66">
+      <path d="M0 -13Q-3 -31 0 -49" stroke-width="2.1"/>
+      <circle cy="-55" r="1.9" fill="currentColor" />
+    </g>
+    <g transform="rotate(320)" stroke="#e7a036">
+      <path d="M0 -18Q3 -26 0 -37" stroke-width="2.7"/>
+      <circle cy="-43" r="1.2" fill="currentColor" />
+    </g>
+    <g transform="rotate(340)" stroke="#dc7f91">
+      <path d="M0 -13Q-3 -31 0 -49" stroke-width="2.1"/>
+      <circle cy="-55" r="1.9" fill="currentColor" />
+    </g>
+  </g>
+  <path fill="#ed7374" d="M0 9C-23 -6 -5 -13 0 -5 6 -14 22 -5 0 9Z"/>
+  <path fill="#e5a137" d="M-42 -55l2 7 6 2-6 2-2 7-2-7-6-2 6-2ZM46 23l2 8 7 2-7 2-2 7-2-7-7-2 7-2ZM15 51l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5Z"/>
+</svg>

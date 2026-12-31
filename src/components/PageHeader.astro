@@ -1,4 +1,5 @@
 ---
+import NewYear from "./NewYear.astro";
 import { asheConfig } from "../ashe.config";
 
 const { site } = asheConfig;
@@ -9,6 +10,7 @@ const titleIsHidden = !site.showHeaderText || site.headerTextColor === "blank";
   <div class="cv-outer">
     <div class="cv-inner">
       <div class="header-logo">
+        <NewYear />
         {
           site.logo ? (
             <a href="/" title={site.title} class="logo-img">

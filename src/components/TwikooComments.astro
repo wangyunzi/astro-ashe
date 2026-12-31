@@ -152,6 +152,15 @@ const twikooCdns = [
                 throw new Error(twikooText("clientMissingInit"));
               }
 
+              // The legacy pack uses items/key/val. Twikoo 1.7 reads container/icon/text.
+              // Remove this compatibility mapping once EMOTION_CDN points to the OwO file.
+              const open = XMLHttpRequest.prototype.open;
+              XMLHttpRequest.prototype.open = function (method, url, ...args) {
+                if (method.toUpperCase() === "GET" && url === "https://blog.wangyunzi.com/json/emoji1.json") {
+                  url = "/assets/twikoo-owo.json";
+                }
+                return open.call(this, method, url, ...args);
+              };
               return initTwikoo({
                 envId: twikooEnvId,
                 el: "#twikoo",

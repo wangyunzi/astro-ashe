@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageShell from "../components/PageShell.astro";
+import { feedStart } from "../lib/feed-window.mjs";
 import feedCache from "../data/friends-feed-cache.json";
 import { asheConfig } from "../ashe.config";
 import { getPageBySlug } from "../lib/content";
@@ -11,11 +12,12 @@ const feedPage = {
   ...(friendsPage?.data.feedPage ?? {})
 };
 
+const now = Date.now();
+const start = feedStart(now);
 const items = feedCache.items
   .map((item) => ({ ...item, timestamp: Date.parse(item.date ?? "") }))
-  .filter((item) => Number.isFinite(item.timestamp))
-  .sort((a, b) => b.timestamp - a.timestamp)
-  .slice(0, feedPage.limit);
+  .filter((item) => item.timestamp >= start && item.timestamp <= now)
+  .sort((a, b) => b.timestamp - a.timestamp);
 
 const dateFormat = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Shanghai",
@@ -57,26 +59,39 @@ function articleExcerpt(summary: string | undefined, title: string, limit: numbe
   <PageShell title={feedPage.title} titleEn={feedPage.titleEn} centered>
     {editions.size ? (
       <div class="friends-journal">
-        <p class="journal-intro" data-i18n-en="Recent reads from the blogs I follow.">从友邻博客里，读一读最近写下的事。</p>
+        <div class="mail-tools">
+          <p class="journal-intro" data-i18n-en={`Past month · ${items.length} letters`}>近一个月 · {items.length} 封来信</p>
+          <button type="button" class="pick-letter" hidden>
+            <span aria-hidden="true">✉</span> <span data-i18n-en="Pick a letter">随机拆一封</span>
+          </button>
+        </div>
         {[...editions].map(([month, stories]) => (
           <section class="journal-issue" aria-labelledby={`journal-${month}`}>
             <h2 class="issue-heading" id={`journal-${month}`}>
               <time datetime={month}>{month.replace("-", ".")}</time>
+              <span class="issue-count" data-i18n-en={stories.length === 1 ? "1 letter" : stories.length + " letters"}>{stories.length} 封来信</span>
             </h2>
             <ul class="friends-edition" role="list">
               {stories.map((item) => {
                 const date = dateFormat.format(item.timestamp).replaceAll("/", ".");
-                const excerpt = articleExcerpt(item.summary, item.title, 95);
+                const excerpt = articleExcerpt(item.summary, item.title, 120);
                 return (
                   <li>
                     <article class="edition-story">
-                      <h3 class="edition-title"><a href={item.link}>{item.title}</a></h3>
-                      <div class="edition-meta">
-                        <span data-i18n-en={item.sourceEn}>{item.source}</span>
-                        <span aria-hidden="true">·</span>
-                        <time datetime={new Date(item.timestamp).toISOString()}>{date}</time>
-                      </div>
-                      {excerpt && <p class="edition-excerpt">{excerpt}</p>}
+                      <time class="postmark" datetime={new Date(item.timestamp).toISOString()} aria-label={date}>{date.slice(5)}</time>
+                      <h3 class="letter-title"><a href={item.link}>{item.title}</a></h3>
+                      <span class="sender" data-i18n-en={item.sourceEn}>{item.source}</span>
+                      {excerpt && (
+                        <details class="letter-preview">
+                          <summary aria-label={`查看摘要：${item.title}`} data-i18n-aria-label-en={`Preview: ${item.title}`}>
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                              <rect x="2" y="5" width="20" height="14" rx="3" />
+                              <path d="M3 7l9 6 9-6" />
+                            </svg>
+                          </summary>
+                          <p>{excerpt}</p>
+                        </details>
+                      )}
                     </article>
                   </li>
                 );
@@ -84,6 +99,7 @@ function articleExcerpt(summary: string | undefined, title: string, limit: numbe
             </ul>
           </section>
         ))}
+
       </div>
     ) : (
       <p class="edition-empty" data-i18n-en="No recent articles yet.">暂时还没有新文章。</p>
@@ -91,96 +107,136 @@ function articleExcerpt(summary: string | undefined, title: string, limit: numbe
   </PageShell>
 </BaseLayout>
 
+<script>
+  const pick = document.querySelector<HTMLButtonElement>(".pick-letter");
+  const letters = Array.from(document.querySelectorAll<HTMLDetailsElement>(".letter-preview"));
+  if (pick && letters.length) {
+    pick.hidden = false;
+    let previous: HTMLDetailsElement | undefined;
+    pick.addEventListener("click", () => {
+      const choices = letters.filter(letter => letter !== previous);
+      const letter = choices[Math.floor(Math.random() * choices.length)] ?? letters[0];
+      if (previous) previous.open = false;
+      letter.open = true;
+      previous = letter;
+      letter.querySelector("summary")?.focus({ preventScroll: true });
+      letter.closest("article")?.scrollIntoView({
+        block: "center",
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+      });
+    });
+  }
+</script>
+
 <style>
-  :global(.page-links .page-shell-centered > .page > .post-header),
-  :global(.page-links .page-shell-centered > .page > .post-content) {
-    max-width: 36rem;
-    margin-inline: auto;
-  }
 
+  :global(.page-links .page-shell-centered > .page) {
+    background: var(--editorial-paper);
+    border: 1px solid var(--editorial-line);
+    border-radius: 18px;
+    box-shadow: 0 5px var(--editorial-line);
+    padding: clamp(1rem, 4vw, 3rem);
+    margin-block: 1rem;
+  }
   :global(.page-links .page-shell-centered > .page > .post-header) {
-    margin-bottom: .6rem;
-    text-align: start;
+    position: relative;
+    padding-right: 6rem;
+  }
+  :global(.page-links .page-shell-centered > .page > .post-header::after) {
+    content: "";
+    position: absolute;
+    width: 4.9rem;
+    height: 3.9rem;
+    right: 0;
+    top: -.8rem;
+    background: url(/ashe/assets/images/kitty-mail.svg) center / contain no-repeat;
+    transform: rotate(7deg);
+    pointer-events: none;
   }
 
-  :global(.page-links .page-shell-centered > .page > .post-header > .page-title) {
-    margin: 0;
-    font: 600 clamp(1.65rem, 4vw, 2.25rem)/1.35 var(--editorial-display);
+  .mail-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1.35rem; }
+  .mail-tools p.journal-intro { margin: 0; font-size: .86rem; color: var(--editorial-muted); }
+  .pick-letter:not([hidden]) {
+    font: inherit;
+    font-size: .83rem;
+    padding: .3rem .8rem;
+    color: var(--berry);
+    background: var(--editorial-paper);
+    border: 1px dashed var(--tape);
+    border-radius: 2rem;
+    cursor: pointer;
   }
-
-  .friends-journal p.journal-intro {
-    margin: 0 0 clamp(2.3rem, 6vw, 3.45rem);
-    color: var(--editorial-muted);
-    font-size: .92rem;
+  .pick-letter:hover { background: var(--editorial-wash); }
+  .journal-issue + .journal-issue { margin-top: 1.7rem; }
+  .friends-journal h2.issue-heading {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin: 0 0 .55rem;
+    color: var(--berry);
+    font: 600 1rem/1.6 var(--editorial-display);
+  }
+  .issue-heading::before { content: ""; width: 1.15rem; height: 1.15rem; background: url(/ashe/assets/images/paw.svg) center/contain no-repeat; }
+  .issue-heading::after { content: ""; flex: 1; height: 1px; background: var(--editorial-line); }
+  .issue-count { order: 1; color: var(--editorial-muted); font: 400 .78rem/1.5 var(--editorial-ui); }
+  ul.friends-edition, .friends-edition > li { margin: 0; padding: 0; list-style: none; }
+  .friends-edition > li + li { border-top: 1px dashed var(--editorial-line); }
+  .edition-story {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.2rem minmax(0, 1fr) minmax(0, 8rem);
+    align-items: center;
+    gap: .15rem .85rem;
+    padding: .72rem 2.6rem .72rem 0;
+    overflow-wrap: anywhere;
+  }
+  .postmark {
+    background: var(--editorial-wash);
+    color: var(--editorial-ink);
+    font: 500 .78rem/1.95 var(--editorial-display);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    border-radius: .5rem;
+  }
+  li:nth-child(3n+2) .postmark { background: var(--mint); }
+  li:nth-child(3n) .postmark { background: var(--lemon); }
+  .friends-edition h3.letter-title { font: 500 .96rem/1.55 var(--editorial-ui); margin: 0; }
+  .letter-title a { color: var(--editorial-ink); text-decoration: none; box-shadow: none; }
+  .letter-title a:is(:hover,:focus-visible), .edition-story:has(details[open]) a { color: var(--berry); }
+  .sender { text-align: right; color: var(--editorial-muted); font-size: .8rem; line-height: 1.5; }
+  .letter-preview { grid-column: 2 / -1; }
+  .letter-preview:not([open]) { height: 0; margin-top: -.15rem; }
+  .letter-preview summary {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: .25rem;
+    right: 0;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    cursor: pointer;
+    list-style: none;
+    color: var(--berry);
+  }
+  .letter-preview summary::-webkit-details-marker { display: none; }
+  .letter-preview svg { width: 1.1rem; }
+  .letter-preview[open] summary, .letter-preview summary:hover { background: var(--editorial-wash); transform: rotate(-8deg); }
+  .friends-edition .letter-preview p {
+    margin: .45rem 0 .1rem;
+    padding: .55rem .85rem;
+    border-left: 2px solid var(--tape);
+    background: color-mix(in srgb, var(--editorial-wash) 42%, transparent);
+    color: var(--editorial-ink);
+    font-size: .86rem;
     line-height: 1.75;
   }
-
-  .journal-issue + .journal-issue { margin-top: clamp(3.1rem, 8vw, 4.6rem); }
-
-  .friends-journal h2.issue-heading {
-    margin: 0 0 1.45rem;
-    color: var(--editorial-muted);
-    font: 600 .82rem/1.5 var(--editorial-ui);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: .12em;
-  }
-
-  ul.friends-edition {
-    display: grid;
-    gap: clamp(2rem, 5.5vw, 2.85rem);
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .friends-edition > li { min-width: 0; margin: 0; padding: 0; }
-
-  .edition-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: .1rem .45rem;
-    margin-top: .3rem;
-    color: var(--editorial-muted);
-    font-size: .78rem;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-  }
-
-  .edition-meta time { font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-  .friends-edition h3.edition-title {
-    margin: 0;
-    font-size: clamp(1.13rem, 2.7vw, 1.37rem);
-    font-weight: 600;
-    line-height: 1.45;
-    letter-spacing: .015em;
-    overflow-wrap: anywhere;
-  }
-
-  .friends-edition .edition-title a {
-    color: var(--editorial-ink);
-    text-decoration: none;
-    box-shadow: none;
-  }
-
-  .friends-edition .edition-title a:is(:hover, :focus-visible) {
-    color: var(--editorial-accent);
-    text-decoration: underline;
-    text-underline-offset: .2em;
-  }
-
-  .edition-title a:focus-visible { outline: 2px solid var(--editorial-accent); outline-offset: .24rem; }
-
-  .friends-edition p.edition-excerpt {
-    max-width: 32rem;
-    margin: .65rem 0 0;
-    color: var(--editorial-muted);
-    font-size: .93rem;
-    line-height: 1.85;
-    letter-spacing: .02em;
-    overflow-wrap: anywhere;
-  }
-
   .edition-empty { color: var(--editorial-muted); }
+  @media (max-width: 620px) {
+    .mail-tools { padding-top: .6rem; }
+    .edition-story { grid-template-columns: 2.85rem minmax(0,1fr); column-gap: .6rem; }
+    .sender { grid-column: 2; text-align: left; }
+    .postmark { align-self: start; }
+    .letter-preview { grid-column: 1 / -1; margin-right: -2.6rem; }
+  }
 </style>

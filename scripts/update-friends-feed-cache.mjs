@@ -143,7 +143,9 @@ async function fetchFeed(feed, perFeedLimit, now) {
     const timestamp = Date.parse(publishedDate(item));
     return timestamp <= now && timestamp > current ? timestamp : current;
   }, -Infinity);
-  const items = entries.slice(0, perFeedLimit).map((item) => {
+  const items = entries.filter(item => Date.parse(publishedDate(item)) <= now)
+    .sort((a, b) => Date.parse(publishedDate(b)) - Date.parse(publishedDate(a)))
+    .slice(0, perFeedLimit).map((item) => {
     const rawDate = publishedDate(item);
     const date = rawDate ? new Date(rawDate) : null;
     const content = item.contentSnippet || stripHtml(item.content || item["content:encoded"] || "");
@@ -238,8 +240,8 @@ async function main() {
   const now = new Date();
   const existingCache = await readExistingCache();
   const feeds = await getConfiguredFeeds();
-  const perFeedLimit = Number(process.env.RSS_PER_FEED_LIMIT || 5);
-  const cacheItemLimit = Number(process.env.RSS_CACHE_ITEM_LIMIT || 80);
+  const perFeedLimit = Number(process.env.RSS_PER_FEED_LIMIT || Infinity);
+  const cacheItemLimit = Number(process.env.RSS_CACHE_ITEM_LIMIT || Infinity);
   const maxAgeDays = Number(process.env.RSS_CACHE_MAX_AGE_DAYS || 120);
   const maxAgeMs = maxAgeDays * 24 * 60 * 60 * 1000;
   const activity = readFriendActivity(existingCache, now.getTime());
@@ -288,11 +290,8 @@ async function main() {
 
   const freshItems = dedupeItems([...items, ...existingCache.items])
     .filter((item) => {
-      if (!item.date) {
-        return true;
-      }
-
-      return now.getTime() - new Date(item.date).getTime() <= maxAgeMs;
+      const age = now.getTime() - Date.parse(item.date);
+      return age >= 0 && age <= maxAgeMs;
     })
     .sort((a, b) => {
       const aTime = a.date ? new Date(a.date).getTime() : 0;

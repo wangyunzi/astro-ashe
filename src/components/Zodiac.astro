@@ -1,0 +1,50 @@
+---
+interface Props { year: number }
+const { year } = Astro.props;
+// Archive headings are Gregorian years. 2020 starts the Rat cycle.
+const signs = [
+  ["鼠","Rat","#c9c0db"], ["牛","Ox","#fff2cf"], ["虎","Tiger","#ffb65e"],
+  ["兔","Rabbit","#fffaf0"], ["龙","Dragon","#8fd7bd"], ["蛇","Snake","#bade87"],
+  ["马","Horse","#e9a46f"], ["羊","Goat","#fff1d6"], ["猴","Monkey","#c98954"],
+  ["鸡","Rooster","#ffdf83"], ["狗","Dog","#ffcc89"], ["猪","Pig","#ffc2c9"]
+];
+const [name, animal, coat] = signs[((year - 2020) % 12 + 12) % 12];
+---
+<svg class="year-animal" viewBox="0 0 64 64" role="img" aria-label={name+"年"} data-i18n-aria-label-en={"Year of the "+animal}
+  fill={coat} stroke="#734334" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <title>{name}年</title>
+  {[false,true].map(mirror => (
+    <g transform={mirror ? "translate(64 0) scale(-1 1)" : undefined}>
+      {animal === "Rat" && <><circle cx="14" cy="21" r="12"/><circle cx="14" cy="21" r="7" fill="#f49f9e" stroke="none"/></>}
+      {animal === "Ox" && <><path d="M27 21Q10 24 12 6Q17 13 25 12Z" fill="#e4b068"/><path d="M18 23Q3 16 2 23Q5 36 18 30Z" fill="#be815d"/></>}
+      {animal === "Tiger" && <><circle cx="15" cy="20" r="10"/><circle cx="15" cy="20" r="5.5" fill="#794735" stroke="none"/></>}
+      {animal === "Rabbit" && <><path d="M14 28C-1 -1 21 -10 27 24Z"/><path d="M14 9Q16 10 19 21" stroke="#f69ca5" stroke-width="5"/></>}
+      {animal === "Dragon" && <><path d="M24 20 19 5Q14 0 14 12L8 9Q2 10 17 23Z" fill="#ffc75b"/><path d="M18 25 2 20Q2 32 15 34Z"/></>}
+      {animal === "Horse" && <path d="M13 29Q3 -6 25 17Z"/>}
+      {animal === "Goat" && <path d="M19 34C-4 34 1 8 17 12Q28 14 24 28L13 27Q8 20 17 20" fill="#dea869"/>}
+      {animal === "Monkey" && <><circle cx="11" cy="37" r="10"/><circle cx="11" cy="37" r="6" fill="#ffce9b" stroke="none"/></>}
+      {animal === "Dog" && <path fill="#ba7847" d="M24 19Q15 3 5 23C-6 49 12 54 18 36Z"/>}
+      {animal === "Pig" && <path d="M11 31Q-2 4 13 10L25 18Z" fill="#fa969f"/>}
+    </g>
+  ))}
+  {animal === "Rooster" && <path fill="#f07466" d="M22 19C7 8 24 2 26 10 29 -4 40 2 37 11 49 1 53 14 41 21Z"/>}
+  <path d="M7 39C7 24 17 16 32 16S57 24 57 39Q59 58 32 58T7 39Z"/>
+  {animal === "Monkey" && <path d="M32 31C14 13 7 40 17 48Q32 59 47 48C57 40 50 13 32 31Z" fill="#ffdbab" stroke="none"/>}
+  {animal === "Goat" && <path d="M12 25Q5 14 18 13Q23 3 32 11Q41 3 46 13Q59 14 52 25Q46 32 40 26Q32 33 25 26Q18 32 12 25Z"/>}
+  {animal === "Horse" && <path d="M18 25Q22 4 45 14L39 17 47 24Q39 26 35 21 30 31 18 25Z" fill="#995337"/>}
+  {animal === "Tiger" && <path d="M25 20H39M27 26H37M32 20V30M26 30H38M10 31l5 2m-6 5 5 1m40-8-5 2m6 5-5 1" stroke-width="3"/>}
+  {animal === "Dragon" && <path d="M22 16 26 9 32 15 39 8 42 17 32 24Z" fill="#ffcf66"/>}
+  {animal === "Snake" && <><path fill="#fff3b9" stroke="none" d="M13 47Q32 39 51 47Q49 56 32 56T13 47"/><path d="M24 23 32 18 40 23 32 29Z" fill="#6fb574" stroke="none"/><path d="M32 45V57m-4 4 4-4 4 4" stroke="#da5264" stroke-width="3"/></>}
+  {animal === "Ox" && <path d="M11 28Q17 16 26 19Q24 32 11 28Z" fill="#ac7458" stroke="none"/>}
+  {["Tiger","Dog","Rabbit"].includes(animal) && <ellipse cx="32" cy="47" rx="12" ry="8" fill="#fff6df" stroke="none"/>}
+  {animal === "Horse" && <path fill="#fff5d4" stroke="none" d="M26 27Q32 32 38 26L35 43H29Z"/>}
+  {animal === "Dragon" && <path d="M22 47Q13 39 7 48T2 45M42 47Q51 39 57 48T62 45" fill="none" stroke="#bf7636"/>}
+  <path d="M14 44h4m28 0h4" stroke="#f38e92" stroke-width="5"/>
+  <g fill="#543229" stroke="none"><ellipse cx="21" cy="37" rx="3" ry="3.9"/><ellipse cx="43" cy="37" rx="3" ry="3.9"/></g>
+  <path d="M20 36h.4m21.6 0h.4" stroke="white" stroke-width="1.8"/>
+  {animal === "Horse" ? <g><rect x="18" y="41" width="28" height="18" rx="9" fill="#ffe5be"/><path d="M24 47l1-1m14 0 1 1M29 52q3 3 6 0"/></g> : ["Pig","Ox","Dragon"].includes(animal) ? (
+    <g><ellipse cx="32" cy="48" rx="11" ry="7" fill={animal==="Pig"?"#ff969f":"#ffdfaf"} stroke-width="1.7"/><path d="M28 47v2m8-2v2" stroke-width="3"/></g>
+  ) : animal === "Rooster" ? <path d="M25 44 32 40 39 44 32 50Z" fill="#fa9734"/> : animal === "Snake" ? <path d="M27 43Q32 48 37 43"/> : (
+    <g><path fill={animal==="Rabbit"?"#ef8894":"#734334"} d="M29 42h6l-3 3Z"/><path d="M26 47q3 4 6-2 3 6 6 2" stroke-width="1.9" fill="none"/></g>
+  )}
+</svg>

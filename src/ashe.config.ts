@@ -132,8 +132,6 @@ export const asheConfig = {
       //   childrenSource: "categories"
       // },
       // { label: "旧文", href: "/archives/", i18nKey: "nav.archives" },
-      { label: "相册", href: "/gallery/", i18nKey: "nav.gallery" },
-      { label: "关于", href: "/about/", i18nKey: "nav.about" },
       // { label: "瞬间", href: "/memos/", i18nKey: "nav.memos" },         
     ] satisfies MenuItem[]
   },
@@ -252,7 +250,6 @@ export const asheConfig = {
         { label: "好友", href: "/friends/", i18nKey: "nav.friendLinks" },
         { label: "友邻", href: "/links/", i18nKey: "nav.friendsFeed" },
         { label: "片刻", href: "/memos/", i18nKey: "nav.memos" },
-        { label: "技术", href: "https://iamraya.cc/", i18nKey: "nav.about" }
       ] satisfies MenuItem[]
     },
 

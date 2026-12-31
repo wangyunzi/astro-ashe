@@ -1,4 +1,5 @@
 ---
+import Zodiac from "./Zodiac.astro";
 import { postHref, type PostEntry } from "../lib/ashe";
 
 interface Props {
@@ -37,6 +38,7 @@ const groups = posts.reduce<Array<{ year: number; posts: PostEntry[] }>>((items,
     groups.map((group) => (
       <details class:list={["archive-year-group", { "archive-current-year": group.year === openYear }]} open={group.year === openYear}>
         <summary class="archive-year-heading" id={`archive-year-${group.year}`}>
+          <Zodiac year={group.year} />
           <span class="archive-year-label">{group.year}</span>
           <small>{group.posts.length} 篇</small>
         </summary>
@@ -138,70 +140,4 @@ const groups = posts.reduce<Array<{ year: number; posts: PostEntry[] }>>((items,
     color: var(--editorial-muted);
   }
 
-  .archive-year-group[open] .archive-year-label {
-    font: 400 clamp(2.4rem, 5vw, 3.5rem)/1 var(--editorial-display, Georgia, serif);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .archive-year-group .archive-year-list {
-    columns: 2;
-    column-gap: clamp(1rem, 3vw, 2rem);
-    padding: .15rem 0 0;
-  }
-
-  @media (width > 640px) {
-    .archive-year-groups .archive-year-group[open] {
-      display: grid;
-      grid-template-columns: 8rem minmax(0, 1fr);
-      column-gap: clamp(1.15rem, 3vw, 2rem);
-      align-items: start;
-    }
-
-    .archive-year-group[open] > .archive-year-heading {
-      grid-column: 1;
-      grid-row: 1;
-      position: sticky;
-      top: 5rem;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      justify-items: start;
-      gap: .5rem;
-      padding: .2rem .4rem .45rem 0;
-    }
-
-    .archive-year-group[open] .archive-year-heading::after {
-      grid-column: 2;
-      grid-row: 2;
-      margin-inline: 0 .2rem;
-    }
-
-    .archive-year-group[open] > .archive-year-list {
-      grid-column: 2;
-      grid-row: 1;
-      min-width: 0;
-    }
-
-    .archive-year-group[open]::details-content {
-      grid-column: 2;
-      grid-row: 1;
-      min-width: 0;
-    }
-  }
-
-  .archive-year-group .archive-year-item {
-    grid-template-columns: 3rem minmax(0, 1fr);
-    gap: .55rem;
-    break-inside: avoid;
-    padding: .35rem 0;
-  }
-
-  .archive-year-group .archive-year-list::before,
-  .archive-year-group .archive-year-item::before { content: none; }
-
-  .archive-year-group .archive-year-title { font-size: 1rem; overflow-wrap: anywhere; }
-  .archive-year-group .archive-year-date { color: var(--editorial-muted); line-height: 1.5; }
-
-  @media (max-width: 640px) {
-    .archive-year-group .archive-year-list { columns: 1; }
-  }
 </style>

@@ -15,7 +15,12 @@ const now = Date.now();
 const activity = isFriendsPage ? readFriendActivity(feedCache, now) : new Map();
 const recentCutoff = recentFriendCutoff(now);
 const isRecent = (href: string) => (activity.get(friendSiteKey(href)) ?? -Infinity) >= recentCutoff;
+// Keep the site link across Obsidian syncs, preferring an entry from the note.
+const tech = { title: "技术", titleEn: "Technology", href: "https://iamraya.cc/", description: "iamraya.cc", avatar: undefined };
 const directoryGroups = groups.flatMap((group) => {
+  if (isFriendsPage && group.title === "推荐资源" && !group.items.some(item => friendSiteKey(item.href) === friendSiteKey(tech.href))) {
+    return [{ ...group, items: [...group.items, tech], activityGroup: false }];
+  }
   if (!isFriendsPage || group.title !== (page.data.friendsGroupTitle ?? "友情链接")) {
     return [{ ...group, activityGroup: false }];
   }
@@ -34,7 +39,7 @@ const getAvatarInitial = (title: string) => Array.from(title.trim())[0]?.toUpper
       {directoryGroups.map((group) => {
         const showActivity = group.activityGroup;
         return (
-          <section class:list={isFriendsPage ? "directory-section" : "links-page-group"}>
+          <section id={isFriendsPage && group.title === "推荐资源" ? "resources" : undefined} class:list={isFriendsPage ? "directory-section" : "links-page-group"}>
             <h2 data-i18n-en={group.titleEn}>{group.title}</h2>
             <div class:list={isFriendsPage ? "directory-grid" : "links-page-grid"}>
               {group.items.map((item) => {

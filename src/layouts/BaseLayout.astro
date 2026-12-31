@@ -1,5 +1,6 @@
 ---
 import "./latin-serif.css";
+import festivals from "../lib/festivals.js?raw";
 import { asheConfig } from "../ashe.config";
 import DynamicAsheStyle from "../components/DynamicAsheStyle.astro";
 import MainNavigation from "../components/MainNavigation.astro";
@@ -79,6 +80,7 @@ const rssUrl = new URL(asheConfig.rss.path, `${asheConfig.site.url.replace(/\/$/
     <DynamicAsheStyle />
     <link rel="stylesheet" href="/ashe/ashe-astro.css" />
     <link rel="stylesheet" href="/ashe/editorial.css" />
+    <script is:inline set:html={festivals}></script>
     <slot name="head" />
   </head>
 
@@ -93,6 +95,9 @@ const rssUrl = new URL(asheConfig.rss.path, `${asheConfig.site.url.replace(/\/$/
       </div>
 
       <div class="page-content">
+        <div class="newyear-sky" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
         <SidebarAlt />
         <slot />
       </div>

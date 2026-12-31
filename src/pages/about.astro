@@ -4,6 +4,10 @@ import PageShell from "../components/PageShell.astro";
 import { render } from "astro:content";
 import { getPageBySlug } from "../lib/content";
 
+import { asheConfig } from "../ashe.config";
+import { postCoverPreview } from "../lib/ashe";
+
+const avatar = asheConfig.footer.about.image || asheConfig.sidebar.about.image;
 const page = await getPageBySlug("about");
 
 if (!page) {
@@ -23,6 +27,13 @@ const descriptionEn = page.data.descriptionEn || page.data.titleEn;
   bodyClass="page page-about"
 >
   <PageShell title={page.data.title} titleEn={page.data.titleEn} centered>
+    <div class="about-intro">
+      {avatar && <span class="about-portrait"><img src={postCoverPreview(avatar)?.smallSrc ?? avatar} width="84" height="84" alt="" /></span>}
+      <div>
+        <strong>{asheConfig.site.title}</strong>
+        <p data-i18n-en={asheConfig.site.descriptionEn}>{asheConfig.site.description}</p>
+      </div>
+    </div>
     <div class="about-notebook">
       <Content />
     </div>
@@ -85,4 +96,59 @@ const descriptionEn = page.data.descriptionEn || page.data.titleEn;
     max-width: 100%;
     height: auto;
   }
+
+  .about-intro {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.1rem, 4vw, 2rem);
+    padding: 1rem .55rem 1.75rem;
+    border-bottom: 1px dashed var(--editorial-line);
+  }
+  .about-portrait {
+    position: relative;
+    flex: 0 0 clamp(4rem, 17vw, 6rem);
+    padding: 5px 5px 13px;
+    background: white;
+    transform: rotate(-5deg);
+    box-shadow: 0 2px 8px #6b3e4930;
+  }
+  .about-portrait img { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; }
+  .about-intro strong { font: 600 1.55rem/1.5 var(--editorial-display); letter-spacing: .1em; color: var(--berry); }
+  .about-intro strong::after {
+    content: "";
+    display: inline-block;
+    width: 1.65rem;
+    height: 1.4rem;
+    margin-left: .4rem;
+    background: url(/ashe/assets/images/ribbon.svg) center / contain no-repeat;
+  }
+  .about-intro p { margin: .35rem 0 0; font-size: .92rem; line-height: 1.8; }
+  .about-notebook :global(h4) {
+    width: fit-content;
+    margin: 2rem 0 1.1rem;
+    font: 600 1.15rem/1.55 var(--editorial-display);
+    background: linear-gradient(transparent 63%, var(--lemon) 63%);
+  }
+  .about-notebook :global(#test) { border-radius: .9rem; background: var(--editorial-paper); }
+  .about-notebook :global([id="建站日记"] + ul) { list-style: none; padding: 0; margin: 0 0 0 .5rem; }
+  .about-notebook :global([id="建站日记"] + ul > li) {
+    margin: 0;
+    position: relative;
+    padding: 0 0 1.1rem 1.35rem;
+    border-left: 1px dashed var(--tape);
+    font-size: .93rem;
+  }
+  .about-notebook :global([id="建站日记"] + ul > li::before) {
+    content: "";
+    position: absolute;
+    left: -.36rem;
+    top: .5rem;
+    width: .6rem;
+    height: .6rem;
+    border-radius: 50%;
+    background: var(--tape);
+    box-shadow: 0 0 0 3px var(--editorial-paper);
+  }
+  .about-notebook :global([id="建站日记"] + ul > li:last-child) { border-color: transparent; }
+  .about-notebook :global(li::marker) { color: var(--berry); }
 </style>

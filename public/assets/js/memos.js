@@ -76,6 +76,13 @@
     });
   }
 
+  function stampMoment(element, date, prefix) {
+    var clock = timeFormat.format(date);
+    var hour = Number(clock.slice(0, 2));
+    element.dataset.sky = hour >= 6 && hour < 18 ? "sun" : "moon";
+    element.textContent = prefix + clock;
+  }
+
   function dateKey(date) {
     return date ? dateFormat.formatToParts(date).filter(function (part) {
       return part.type !== "literal";
@@ -203,7 +210,7 @@
       var time = document.createElement("time");
       time.className = "bber-date";
       time.dateTime = date.toISOString();
-      time.textContent = timeFormat.format(date);
+      stampMoment(time, date, "");
       article.appendChild(time);
     }
     return article;
@@ -236,7 +243,7 @@
         var date = row.querySelector("[data-moment-date]");
         date.hidden = !entry.date;
         date.dateTime = entry.date ? entry.date.toISOString() : "";
-        date.textContent = entry.date ? dateKey(entry.date).slice(5).replace("-", ".") + "  " + timeFormat.format(entry.date) : "";
+        if (entry.date) stampMoment(date, entry.date, dateKey(entry.date).slice(5).replace("-", ".") + "  ·  ");
         if (offset >= entries.length) row.setAttribute("aria-hidden", "true");
         rows.appendChild(row);
       }
@@ -328,38 +335,76 @@
     bindHistory(config);
     root.innerHTML = '<p class="bber-loading">瞬间加载中...</p>';
 
+    var groups = new Map();
+    var month = "";
+    var seen = new Set();
+    var older = document.querySelector("[data-older-moments]");
+    var status = document.querySelector("[data-older-status]");
+    var nextToken;
+    var tokens = new Set();
+
+    function appendPage(payload) {
+      var memos = normalizeMemos(payload).filter(isPublicMemo).filter(function (memo) {
+        var id = memo.name || memo.id || getMemoDate(memo) + ":" + getMemoContent(memo);
+        if (seen.has(id)) return false;
+        seen.add(id);
+        return true;
+      });
+      memos.map(function (memo) {
+        return { memo: memo, date: parseDate(getMemoDate(memo)) };
+      }).sort(function (a, b) {
+        return (b.date ? b.date.valueOf() : -Infinity) - (a.date ? a.date.valueOf() : -Infinity);
+      }).forEach(function (entry) {
+        var date = entry.date;
+        var key = dateKey(date);
+        if (!groups.has(key)) {
+          var nextMonth = key.slice(0, 7);
+          if (nextMonth && nextMonth !== month) {
+            var monthHeading = document.createElement("h2");
+            monthHeading.className = "bber-month";
+            monthHeading.textContent = nextMonth.replace("-", " / ");
+            root.appendChild(monthHeading);
+            month = nextMonth;
+          }
+          var day = renderDay(date, key);
+          groups.set(key, day);
+          root.appendChild(day.group);
+        }
+        groups.get(key).stream.appendChild(renderMemo(entry.memo, date));
+      });
+      nextToken = payload.nextPageToken;
+      if (older) older.hidden = !nextToken || tokens.has(nextToken);
+    }
+
+    if (older) older.addEventListener("click", async function () {
+      if (!nextToken || older.disabled) return;
+      var token = nextToken;
+      var url = new URL(endpoints(config)[0]);
+      url.searchParams.set("pageToken", token);
+      older.disabled = true;
+      var english = document.documentElement.lang.startsWith("en");
+      status.textContent = english ? "Loading…" : "正在翻页…";
+      try {
+        var response = await fetch(url, { credentials: "omit", signal: AbortSignal.timeout(8000) });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        var payload = await response.json();
+        tokens.add(token);
+        var before = seen.size;
+        appendPage(payload);
+        var added = seen.size - before;
+        status.textContent = english ? added + " earlier moments loaded" : "已翻出 " + added + " 条片刻";
+      } catch (error) {
+        status.textContent = english ? "Please try again." : "暂时没翻到，请重试。";
+      } finally {
+        older.disabled = false;
+      }
+    });
+
     fetchJson(endpoints(config))
       .then(function (payload) {
-        var memos = normalizeMemos(payload).filter(isPublicMemo).slice(0, Number(config.limit) || 16);
-        root.innerHTML = "";
-        if (!memos.length) {
-          root.innerHTML = '<p class="bber-empty">暂无瞬间。</p>';
-          return;
-        }
-        var groups = new Map();
-        var month = "";
-        memos.map(function (memo) {
-          return { memo: memo, date: parseDate(getMemoDate(memo)) };
-        }).sort(function (a, b) {
-          return (b.date ? b.date.valueOf() : -Infinity) - (a.date ? a.date.valueOf() : -Infinity);
-        }).forEach(function (entry) {
-          var date = entry.date;
-          var key = dateKey(date);
-          if (!groups.has(key)) {
-            var nextMonth = key.slice(0, 7);
-            if (nextMonth && nextMonth !== month) {
-              var monthHeading = document.createElement("h2");
-              monthHeading.className = "bber-month";
-              monthHeading.textContent = nextMonth.replace("-", " / ");
-              root.appendChild(monthHeading);
-              month = nextMonth;
-            }
-            var day = renderDay(date, key);
-            groups.set(key, day);
-            root.appendChild(day.group);
-          }
-          groups.get(key).stream.appendChild(renderMemo(entry.memo, date));
-        });
+        root.textContent = "";
+        appendPage(payload);
+        if (!seen.size) root.innerHTML = '<p class="bber-empty">暂无瞬间。</p>';
       })
       .catch(function (error) {
         root.innerHTML = '<p class="bber-error">瞬间加载失败，请稍后再试。</p>';

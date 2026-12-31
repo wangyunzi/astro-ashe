@@ -1,10 +1,13 @@
 ---
+import { readFileSync } from "node:fs";
+import NewYear from "../components/NewYear.astro";
 import { asheConfig } from "../ashe.config";
 import SidebarWidgets from "../components/SidebarWidgets.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getPublishedAlbums, getPublishedPosts } from "../lib/content";
 import { albumCover, albumHref, categoryHref, excerpt, paginatePosts, postCover, postCoverPreview, postHref, postSummary } from "../lib/ashe";
 
+const gingerCat = readFileSync("public/ashe/assets/images/nap.svg", "utf8");
 const { site, sidebar, rss } = asheConfig;
 const photos = (await getPublishedAlbums()).flatMap((album) => {
   const src = postCoverPreview(albumCover(album))?.smallSrc;
@@ -18,9 +21,8 @@ const recent = items.filter((post) => post !== lead);
 const cover = lead ? postCover(lead) : "";
 const coverPreview = postCoverPreview(cover);
 const roamItems: { label: string; href: string; i18nKey?: string }[] = [
-  { label: "片刻", href: "/memos/", i18nKey: "nav.memos" },
   { label: "关于", href: "/about/", i18nKey: "nav.about" },
-  ...asheConfig.footer.links.items,
+  ...asheConfig.footer.links.items.filter(({ href }) => ![archiveHref, "/gallery/", "/memos/"].includes(href)),
   { label: "RSS", href: rss.path }
 ];
 const roamLinks = [...new Map(roamItems.map((item) => [item.href, item] as const)).values()];
@@ -34,6 +36,8 @@ const printDate = (date: Date) => dateFormatter.format(date).replaceAll("-", "."
 <BaseLayout title={site.title} titleEn={site.title} description={site.description} descriptionEn={site.descriptionEn} bodyClass="home blog rae-front-page" showPageHeader={false}>
   <main class="front-edition" id="main-content">
     <header class="edition-masthead">
+      <NewYear />
+      <button class="masthead-cat" type="button" aria-label="摸摸小猫" data-i18n-aria-label-en="Pet the cat" set:html={gingerCat}></button>
       {avatar && (
         <a class="edition-mark" href="/about/" aria-label="关于 RAE" data-i18n-aria-label-en="About RAE">
           <img src={avatarPreview?.smallSrc ?? avatar} alt="" width="72" height="72" decoding="async" />
@@ -143,6 +147,22 @@ const printDate = (date: Date) => dateFormatter.format(date).replaceAll("-", "."
   </main>
   <script is:inline src="/assets/js/memos.js" defer></script>
 </BaseLayout>
+
+<script>
+  const cat = document.querySelector<HTMLButtonElement>(".masthead-cat");
+  if (cat) {
+    let reset: number;
+    const wave = () => {
+      window.clearTimeout(reset);
+      cat.classList.add("waving");
+      reset = window.setTimeout(() => cat.classList.remove("waving"), 1750);
+    };
+    cat.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") wave();
+    });
+    cat.addEventListener("click", wave);
+  }
+</script>
 
 <style>
   .front-edition {

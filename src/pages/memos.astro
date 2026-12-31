@@ -18,11 +18,18 @@ const { Content } = await render(page);
 >
   <PageShell title={page.data.title} titleEn={page.data.titleEn} centered>
     <div class="moments-stream">
-      <details class="moments-on-this-day" id="moments-on-this-day" open>
-        <summary data-i18n-en="On this day">那年今日</summary>
+      <details class="moments-on-this-day" id="moments-on-this-day">
+        <summary>
+          <span data-i18n-en="On this day">那年今日</span>
+          <span class="history-hint" data-i18n-en="Open memories">翻翻回忆</span>
+        </summary>
         <div class="moments-history-list" data-moments-history aria-live="polite"></div>
       </details>
       <Content />
+      <div class="diary-tail">
+        <button type="button" data-older-moments hidden data-i18n-en="Earlier moments">再往前翻</button>
+        <span role="status" data-older-status></span>
+      </div>
     </div>
   </PageShell>
 </BaseLayout>
@@ -32,17 +39,43 @@ const { Content } = await render(page);
   :global(.page-memos .page-shell-centered .post-content) { overflow: visible; }
 
   .moments-on-this-day {
-    margin-block: .5rem 1.85rem;
-    padding-block: .45rem 0;
+    margin-block: .5rem 1.3rem;
+    padding: .65rem 1rem;
+    border: 1px dashed var(--tape);
+    border-radius: .9rem;
+    background: color-mix(in srgb, var(--editorial-wash) 38%, transparent);
   }
 
   .moments-on-this-day summary {
-    width: fit-content;
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: .55rem;
     color: var(--editorial-accent);
     font: 400 .92rem/1.7 var(--editorial-ui);
     cursor: pointer;
   }
 
+  .moments-on-this-day summary::-webkit-details-marker { display: none; }
+  .moments-on-this-day summary::before {
+    content: "";
+    width: 1.65rem;
+    height: 1.6rem;
+    background: url(/ashe/assets/images/kitty-mail.svg) center / contain no-repeat;
+  }
+  .moments-on-this-day summary::after {
+    content: "";
+    width: .44rem;
+    height: .44rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin: 0 .25rem .2rem auto;
+  }
+  .moments-on-this-day[open] summary::after { transform: rotate(225deg); margin-bottom: -.25rem; }
+  .history-hint { margin-left: auto; font-size: .78rem; color: var(--editorial-muted); }
+  .moments-on-this-day[open] .history-hint { display: none; }
+  .moments-on-this-day:not([open]) summary::after { margin-left: .3rem; }
   .moments-history-list {
     margin-block: .8rem .25rem;
     color: var(--editorial-muted);
@@ -63,20 +96,33 @@ const { Content } = await render(page);
   }
 
   .moments-stream :global(.bber-month) {
-    margin: 2.25rem 0 .85rem;
-    font: 400 1.65rem/1.2 var(--editorial-display, Georgia, serif);
+    margin: 1.7rem 0 .45rem;
+    display: flex;
+    gap: .65rem;
+    align-items: center;
+    font: 600 1.14rem/1.4 var(--editorial-display, Georgia, serif);
     letter-spacing: .06em;
     color: var(--editorial-muted);
   }
 
   .moments-stream :global(.bber-day) {
     display: grid;
-    grid-template-columns: 4.4rem minmax(0, 1fr);
-    gap: 2rem;
-    padding: 1.35rem 0;
+    grid-template-columns: 3.4rem minmax(0, 1fr);
+    gap: 1.6rem;
+    padding: .75rem 0;
+    position: relative;
   }
 
+  .moments-stream :global(.bber-day:has(+ .bber-day)::before) {
+    content: "";
+    position: absolute;
+    left: 1.7rem;
+    inset-block: 2rem -1rem;
+    border-left: 1px dashed var(--tape);
+  }
   .moments-stream :global(.bber-day-heading) {
+    z-index: 1;
+    background: var(--editorial-paper);
     align-self: start;
     position: sticky;
     top: 5.5rem;
@@ -84,24 +130,51 @@ const { Content } = await render(page);
     flex-direction: column;
     gap: .25rem;
     margin: 0;
-    font: 400 2.25rem/1 var(--editorial-display, Georgia, serif);
+    font: 600 1.42rem/1.4 var(--editorial-display, Georgia, serif);
+    color: var(--editorial-ink);
+    text-align: center;
+    border-radius: .7rem;
+    overflow: hidden;
+    padding-bottom: .2rem;
+    border: 1px solid var(--editorial-line);
+    box-shadow: 0 3px var(--editorial-line);
   }
 
   .moments-stream :global(.bber-weekday) {
     color: var(--editorial-muted);
     font: .68rem/1.4 var(--editorial-ui);
-    letter-spacing: .2em;
+    letter-spacing: .12em;
+    order: -1;
+    padding-block: .2rem;
+    background: var(--editorial-wash);
   }
 
   .moments-stream :global(.bber-day-stream) { grid-column: 2; min-width: 0; }
+  .moments-stream :global(.bber-day-stream) {
+    position: relative;
+    align-self: start;
+    padding: .85rem 1.05rem;
+    border-radius: .35rem 1rem 1rem 1rem;
+    background: color-mix(in srgb, var(--editorial-wash) 32%, var(--editorial-paper));
+  }
+  .moments-stream :global(.bber-day-stream::before) {
+    content: "";
+    position: absolute;
+    top: .85rem;
+    left: -.6rem;
+    border-block: .45rem solid transparent;
+    border-right: .65rem solid color-mix(in srgb, var(--editorial-wash) 32%, var(--editorial-paper));
+  }
   .moments-stream :global(.bber-item + .bber-item) {
-    margin-top: 1.65rem;
+    margin-top: .85rem;
+    padding-top: .85rem;
+    border-top: 1px dashed var(--editorial-line);
   }
 
   .moments-stream :global(.bber-content) {
     max-width: 34em;
     overflow-wrap: anywhere;
-    font: 400 1.05rem/1.9 var(--editorial-body);
+    font: 400 .96rem/1.78 var(--editorial-body);
   }
 
   .moments-stream :global(.bber-content p) { margin: 0 0 .55rem; }
@@ -119,7 +192,7 @@ const { Content } = await render(page);
     height: auto;
     object-fit: contain;
     margin: .85rem 0 .2rem;
-    border-radius: .35rem;
+    border-radius: .7rem;
   }
   .moments-stream :global(.bber-content.is-clamped) {
     max-height: 11.5rem;
@@ -136,7 +209,7 @@ const { Content } = await render(page);
   }
   .moments-stream :global(.bber-date) {
     display: block;
-    margin-top: .7rem;
+    margin-top: .32rem;
     color: var(--editorial-muted);
     font-size: .75rem;
     font-variant-numeric: tabular-nums;
@@ -144,19 +217,39 @@ const { Content } = await render(page);
   .moments-stream :global(:is(.bber-loading, .bber-empty, .bber-error)) {
     color: var(--editorial-muted);
   }
+  .moments-stream :global(.bber-month::before) {
+    content: "";
+    width: 1.2rem;
+    height: 1.2rem;
+    background: url(/ashe/assets/images/paw.svg) center / contain no-repeat;
+  }
+  .moments-stream :global(.bber-month::after) {
+    content: "";
+    flex: 1;
+    height: 1.6rem;
+    background: url(/ashe/assets/images/paw-trail.svg) right center / auto 100% no-repeat, linear-gradient(to right,var(--editorial-line),transparent 88%) left center / 100% 1px no-repeat;
+  }
+  .moments-stream :global(.bber-day:nth-child(3n) .bber-weekday) { background: var(--mint); }
+  .moments-stream :global(.bber-day:nth-child(3n+1) .bber-weekday) { background: var(--lemon); }
+  .diary-tail { display: grid; justify-items: center; gap: .5rem; margin-top: 1rem; font-size: .84rem; color: var(--editorial-muted); }
+  .diary-tail button {
+    background: var(--editorial-paper);
+    color: var(--berry);
+    border: 1px dashed var(--tape);
+    border-radius: 2rem;
+    padding: .6rem 1.2rem;
+    font: inherit;
+    cursor: pointer;
+  }
+  .diary-tail button:not([hidden])::after { content: " ↓"; }
+  .diary-tail button:hover { background: var(--editorial-wash); }
+  .diary-tail button:disabled { opacity: .6; cursor: wait; }
+  .diary-tail button[hidden] { display: none; }
   @media (max-width: 640px) {
-    .moments-stream :global(.bber-day) {
-      grid-template-columns: minmax(0, 1fr);
-      gap: .9rem;
-      padding: 1.5rem 0;
-    }
-    .moments-stream :global(.bber-day-heading) {
-      position: static;
-      flex-direction: row;
-      align-items: baseline;
-      gap: .55rem;
-      font-size: 1.75rem;
-    }
-    .moments-stream :global(.bber-day-stream) { grid-column: 1; }
+    .moments-stream :global(.bber-day:has(+ .bber-day)::before) { left: 1.35rem; }
+    .moments-stream :global(.bber-day-stream) { padding: .65rem .8rem; }
+    .moments-stream :global(.bber-content) { font-size: .92rem; }
+    .moments-stream :global(.bber-day) { grid-template-columns: 2.7rem minmax(0, 1fr); gap: .8rem; }
+    .moments-stream :global(.bber-day-heading) { font-size: 1.16rem; }
   }
 </style>

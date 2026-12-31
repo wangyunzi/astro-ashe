@@ -3,6 +3,7 @@ import { asheConfig } from "../ashe.config";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import NavMenu from "./NavMenu.astro";
 
+const homeOnly = asheConfig.navigation.menu.length === 1 && asheConfig.navigation.menu[0].href === "/";
 const enabled = asheConfig.navigation.enabled;
 const innerClass = asheConfig.layout.headerWidth === "contained" ? "boxed-wrapper" : undefined;
 ---
@@ -93,21 +94,31 @@ const innerClass = asheConfig.layout.headerWidth === "contained" ? "boxed-wrappe
           </form>
         ) : null}
 
-        <nav class="main-menu-container" aria-label="主菜单" data-i18n-aria-label="ui.mainMenu">
-          <NavMenu id="main-menu" items={asheConfig.navigation.menu} />
-        </nav>
+        {homeOnly ? (
+          <nav class="home-trail" aria-label="主菜单" data-i18n-aria-label="ui.mainMenu">
+            <a href="/" aria-current={Astro.url.pathname === "/" ? "page" : undefined}>
+              <span data-i18n="nav.home">首页</span>
+            </a>
+          </nav>
+        ) : (
+          <Fragment>
+            <nav class="main-menu-container" aria-label="主菜单" data-i18n-aria-label="ui.mainMenu">
+              <NavMenu id="main-menu" items={asheConfig.navigation.menu} />
+            </nav>
 
-        <span class="mobile-menu-btn">
-          {asheConfig.navigation.mobileButton === "icon" ? (
-            <i class="fa-solid fa-chevron-down"></i>
-          ) : (
-            <a data-i18n="ui.mobileMenuButton">{asheConfig.navigation.mobileText}</a>
-          )}
-        </span>
+            <span class="mobile-menu-btn">
+              {asheConfig.navigation.mobileButton === "icon" ? (
+                <i class="fa-solid fa-chevron-down"></i>
+              ) : (
+                <a data-i18n="ui.mobileMenuButton">{asheConfig.navigation.mobileText}</a>
+              )}
+            </span>
 
-        <nav class="mobile-menu-container" aria-label="移动端菜单" data-i18n-aria-label="ui.mobileMenu">
-          <NavMenu id="mobile-menu" items={asheConfig.navigation.menu} mobile />
-        </nav>
+            <nav class="mobile-menu-container" aria-label="移动端菜单" data-i18n-aria-label="ui.mobileMenu">
+              <NavMenu id="mobile-menu" items={asheConfig.navigation.menu} mobile />
+            </nav>
+          </Fragment>
+        )}
       </div>
     </div>
   ) : null

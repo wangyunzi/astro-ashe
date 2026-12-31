@@ -1,0 +1,39 @@
+---
+const cards = [
+  { x: 106, y: 31, tilt: -8, color: "#ffd5ce" },
+  { x: 149, y: 38, tilt: 4, color: "#fff0af" },
+  { x: 191, y: 38, tilt: -4, color: "#ffdedf" },
+  { x: 234, y: 31, tilt: 8, color: "#ffe29d" }
+];
+---
+<svg class="year-garland" viewBox="0 0 340 112" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M12 8Q170 62 328 8" stroke="#b57c56" stroke-width="2" />
+  {[{x:42,y:56,c:"#ee7969"},{x:298,y:54,c:"#e8a237"}].map(({x,y,c}) => (
+    <g transform={`translate(${x} ${y})`}>
+      <g class="burst">
+        {Array.from({length:12}, (_, i) => (
+          <g transform={`rotate(${i * 30})`}>
+            <path d={i%2 ? "M0 -9v-10" : "M0 -12v-15"} stroke={i%2 ? "#e4a548" : c} stroke-width="2.8" />
+            <circle cy={i%2 ? -24 : -33} r="2" fill={i%2 ? c : "#ec977a"} />
+          </g>
+        ))}
+        <path d="M0 7C-17 -4 -3 -11 0 -4 5 -12 16 -4 0 7" fill="#e8686d"/>
+      </g>
+    </g>
+  ))}
+  {cards.map(({x,y,tilt,color}) => (
+    <g transform={`translate(${x} ${y}) rotate(${tilt})`}>
+      <rect x="-18" y="-6" width="36" height="44" rx="7" fill="#a7464230" />
+      <rect x="-18" y="-9" width="36" height="44" rx="7" fill={color} stroke="#a14e43" stroke-width="1.7" />
+      <path d="M0 -14v10" stroke="#a14e43" stroke-width="4" />
+      <text data-year-digit text-anchor="middle" y="26" font-size="30" font-weight="700" font-family="Georgia,serif" fill="#a5333a"></text>
+    </g>
+  ))}
+  <path d="M103 78 69 72 77 86 64 97 107 101M237 78 271 72 263 86 276 97 233 101" fill="#ed806e" stroke="#963e38" stroke-width="1.5"/>
+  <path d="M94 73Q170 85 246 73L243 99Q170 112 97 99Z" fill="#bf4349" stroke="#963e38" stroke-width="1.5"/>
+  <g text-anchor="middle" font-weight="600" fill="#fff6d0" font-size="16" letter-spacing="3">
+    <text class="eve" x="170" y="97" data-i18n-en="New Year’s Eve">辞旧迎新</text>
+    <text class="day" x="170" y="97" data-i18n-en="Happy New Year">元旦快乐</text>
+  </g>
+  <path fill="#ffce65" d="m74 32 2 7 7 2-7 2-2 7-2-7-7-2 7-2Zm192 0 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/>
+</svg>
