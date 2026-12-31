@@ -5,7 +5,8 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm run images:auto && astro build",
+    "images:auto": "node scripts/optimize-images.mjs --auto",
     "images:optimize": "node scripts/optimize-images.mjs",
     "feeds:update": "node scripts/update-friends-feed-cache.mjs",
     "preview": "astro preview",

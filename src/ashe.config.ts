@@ -75,7 +75,7 @@ export const asheConfig = {
     logo: "",
 
     // 浏览器标签页和收藏夹图标。
-    favicon: "https://blog.wangyunzi.com/avatar.png",
+    favicon: "/ashe/assets/images/avatar-180.png",
 
     // 页头背景图路径。
     headerImage: "/ashe/assets/images/ashe_bg.png",

@@ -7,8 +7,8 @@
   --editorial-wash: #ebe6db;
   --editorial-accent: #b2412c;
   --editorial-surface: #f0ebe2;
-  /* Bundled editorial typefaces keep the reading experience consistent everywhere. */
-  --editorial-serif: "Noto Serif SC Variable", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  /* Keep the small Latin face and use installed fonts for Chinese. */
+  --editorial-serif: "Noto Serif SC Variable", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "Microsoft YaHei", "PingFang SC", Georgia, serif;
   --editorial-body: var(--editorial-serif);
   --editorial-ui: var(--editorial-serif);
   --editorial-display: var(--editorial-serif);

@@ -950,20 +950,6 @@
     return normalizeImageBlockText(textBlock.textContent) || textBlock.querySelector("*") ? textBlock : null;
   }
 
-  function imageThumbnailSrc(src) {
-    if (!src || src.indexOf("imageMogr2") !== -1) return src;
-
-    try {
-      var url = new URL(src, window.location.href);
-      if (!/^https?:$/i.test(url.protocol)) return src;
-      if (!/(^|\.)wangyunzi\.com$/i.test(url.hostname)) return src;
-    } catch (error) {
-      return src;
-    }
-
-    return src + (src.indexOf("?") === -1 ? "?" : "&") + "imageMogr2/thumbnail/800x/quality/85/format/webp";
-  }
-
   function createPostImageLightbox() {
     var overlay = document.querySelector(".ashe-post-lightbox");
     if (overlay) return overlay;
@@ -1066,7 +1052,6 @@
         imageItems.forEach(function (item) {
           var img = item.img;
           var button = document.createElement("button");
-          var clone = img.cloneNode(true);
           var fullSrc = item.href || img.getAttribute("src") || img.src;
           var title = img.getAttribute("title") || "";
           var alt = img.getAttribute("alt") || "";
@@ -1077,18 +1062,19 @@
           button.setAttribute("data-alt", alt);
           button.setAttribute("data-title", title);
           button.setAttribute("aria-label", alt || title || "打开图片预览");
-          clone.removeAttribute("width");
-          clone.removeAttribute("height");
-          clone.removeAttribute("style");
-          clone.src = imageThumbnailSrc(fullSrc);
-          clone.addEventListener("error", function handleImageError() {
-            if (clone.src === fullSrc) return;
-            clone.removeEventListener("error", handleImageError);
-            clone.src = fullSrc;
-          });
-          clone.loading = "lazy";
-          clone.decoding = "async";
-          button.appendChild(clone);
+          // Reuse the existing responsive image so moving it cannot start a second thumbnail request.
+          img.removeAttribute("style");
+          if (img.hasAttribute("data-original-src")) {
+            if (imageItems.length > 1) img.sizes = "(max-width: 680px) 48vw, 330px";
+            function useOriginal() {
+              img.removeEventListener("error", useOriginal);
+              img.removeAttribute("srcset");
+              img.src = fullSrc;
+            }
+            img.addEventListener("error", useOriginal);
+            if (img.complete && !img.naturalWidth) useOriginal();
+          }
+          button.appendChild(img);
           grid.appendChild(button);
         });
 

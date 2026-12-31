@@ -95,11 +95,24 @@ jobs:
             rm -rf blog/src/content/albums
           fi
 
+      - name: Set up Node for image previews
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: blog/package-lock.json
+
+      - name: Generate responsive previews for synced content
+        working-directory: blog
+        run: |
+          npm ci --include=dev
+          npm run images:auto
+
       - name: Commit synced content
         working-directory: blog
         run: |
           set -euo pipefail
-          git add -A src/content
+          git add -A src/content src/lib/image-previews.json public/assets/optimized
 
           if git diff --cached --quiet; then
             echo "No content changes to commit."
