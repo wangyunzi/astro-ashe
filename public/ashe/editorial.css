@@ -1700,3 +1700,83 @@ html[data-festival="newyear"] body:is(.single-post,.page-links,.page-friends,.pa
 #twikoo .OwO .OwO-body .OwO-bar { background: var(--editorial-paper); border-color: var(--editorial-line); }
 #twikoo .OwO .OwO-body .OwO-packages .OwO-package-active,
 #twikoo .OwO .OwO-body .OwO-item:hover { background: var(--editorial-wash); color: var(--berry); }
+
+/* Journal paper and stationery */
+body.ashe-astro #page-wrap .page-content {
+  --rule: color-mix(in srgb, var(--berry) 10%, transparent);
+  --pencil: color-mix(in srgb, var(--berry) 32%, transparent);
+  --dots: radial-gradient(circle, var(--rule) 1px, transparent 1.2px) 0 0 / 14px 14px;
+  background:
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px) center top / 22px 22px,
+    linear-gradient(var(--rule) 1px, transparent 1px) center top / 22px 22px,
+    var(--cloth);
+}
+#page-wrap .front-edition .edition-feature,
+body.single-post #page-wrap .post-reading-column,
+body.ashe-astro #page-wrap .main-container > .page {
+  background:
+    radial-gradient(circle, var(--cloth) 3px, var(--pencil) 3.5px, transparent 4.5px) 4px 0 / 16px 38px repeat-y,
+    linear-gradient(90deg, transparent 23px, var(--rule) 23px 24px, transparent 24px),
+    var(--editorial-paper);
+  padding-inline-start: clamp(2.5rem, 4vw, 3.5rem);
+  box-shadow: 0 3px var(--editorial-paper), 0 4px var(--pencil), 0 7px var(--editorial-paper), 0 8px var(--rule), 0 12px 22px #6238430d;
+}
+#page-wrap .front-edition .edition-cover {
+  position: relative;
+  transform: rotate(-1deg);
+  border: 6px solid white;
+  border-bottom-width: 13px;
+  border-radius: 2px;
+  box-shadow: 0 2px 7px #54223330;
+  overflow: visible;
+}
+#page-wrap .edition-cover::before,
+#page-wrap .edition-cover::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 19%;
+  height: 1.25rem;
+  background: radial-gradient(white 1px, transparent 1.5px) 0 0 / 8px 8px, var(--tape);
+  opacity: .83;
+  pointer-events: none;
+}
+#page-wrap .edition-cover::before { top: 0; left: -6%; transform: rotate(-33deg); }
+#page-wrap .edition-cover::after { bottom: -5px; right: -6%; transform: rotate(-32deg); }
+#page-wrap .front-edition .edition-latest {
+  background: linear-gradient(90deg, transparent 17px, var(--pencil) 17px 18px, transparent 18px),
+    linear-gradient(160deg,var(--lemon),var(--editorial-paper) 70%);
+}
+#page-wrap .edition-latest .edition-list li {
+  border-bottom: 1px solid var(--rule);
+}
+#page-wrap .front-edition .edition-roam { background: var(--dots), var(--lilac); }
+#page-wrap .front-edition .edition-notes {
+  background: var(--dots), var(--editorial-paper);
+  box-shadow: 0 4px var(--editorial-paper), 0 5px var(--pencil), 0 9px 18px #62384312;
+}
+@media (min-width: 761px) {
+  #page-wrap .edition-notes #home-recent-comments {
+    position: relative;
+    overflow: visible;
+    border-right: 1px solid var(--rule);
+  }
+  #page-wrap .edition-notes #home-recent-comments::after {
+    content: "";
+    position: absolute;
+    inset: 0 -16px 0 auto;
+    width: 32px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='46'%3E%3Cg fill='%2395635b'%3E%3Ccircle cx='6' cy='24' r='4'/%3E%3Ccircle cx='26' cy='24' r='4'/%3E%3C/g%3E%3Cpath d='M6 24Q16 16 26 24' stroke='%23b67862' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M6 23Q16 15 26 23' stroke='%23ffdfbc' stroke-width='2' fill='none'/%3E%3C/svg%3E") center / 32px 46px repeat-y;
+    pointer-events: none;
+  }
+}
+@media (max-width: 760px) {
+  #page-wrap .front-edition .edition-feature,
+  body.single-post #page-wrap .post-reading-column,
+  body.ashe-astro #page-wrap .main-container > .page {
+    background: var(--editorial-paper);
+    padding-inline-start: 1rem;
+  }
+  #page-wrap .front-edition .edition-latest { padding-inline-start: 2rem; }
+  #page-wrap .edition-cover::before, #page-wrap .edition-cover::after { height: .9rem; }
+}
