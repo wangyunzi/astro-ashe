@@ -25,8 +25,8 @@
     "imiku.me": "2022-12-10T13:07:48.000Z",
     "thyuu.com": "2026-09-03T02:06:10.000Z"
   },
-  "updatedAt": "2026-12-31T03:53:12.425Z",
-  "expiresAt": "2026-12-31T09:53:12.425Z",
+  "updatedAt": "2026-12-31T05:44:07.383Z",
+  "expiresAt": "2026-12-31T11:44:07.383Z",
   "items": [
     {
       "title": "小米路由器全屋代理方案",
@@ -41,18 +41,6 @@
       "category": "额外动态"
     },
     {
-      "title": "自建 NSFW 图片审核接口：速度、格式与准度的取舍",
-      "link": "https://dusays.com/posts/905/",
-      "date": "2026-12-27T16:00:00.000Z",
-      "summary": "最近把 nsfw-api 从 InceptionV3 升级到 MobileNetV2Mid，同时补齐图片格式、优化处理链路。速度提升很直观，但这次改造更重要的收获，是重新明确了图片审核方案的验收顺序：先准度，再格式，最后才是速度。 NSFW 是什么 NSFW 是 Not Safe For Work 或 Not Suitable For Work 的缩写，意思",
-      "source": "杜老师说",
-      "sourceUrl": "https://dusays.com",
-      "feedUrl": "https://dusays.com/atom.xml",
-      "sourceType": "friends",
-      "description": "杜老师说。",
-      "category": "友情链接"
-    },
-    {
       "title": "【运动记】参加26年横琴马拉松（珠海）",
       "link": "https://tianheg.co/posts/sport-heng-qin-marathon-in-2026/",
       "date": "2026-12-27T16:00:00.000Z",
@@ -62,6 +50,18 @@
       "feedUrl": "https://tianheg.co/index.xml",
       "sourceType": "friends",
       "description": "学习技术，热爱生活。",
+      "category": "友情链接"
+    },
+    {
+      "title": "自建 NSFW 图片审核接口：速度、格式与准度的取舍",
+      "link": "https://dusays.com/posts/905/",
+      "date": "2026-12-27T16:00:00.000Z",
+      "summary": "最近把 nsfw-api 从 InceptionV3 升级到 MobileNetV2Mid，同时补齐图片格式、优化处理链路。速度提升很直观，但这次改造更重要的收获，是重新明确了图片审核方案的验收顺序：先准度，再格式，最后才是速度。 NSFW 是什么 NSFW 是 Not Safe For Work 或 Not Suitable For Work 的缩写，意思",
+      "source": "杜老师说",
+      "sourceUrl": "https://dusays.com",
+      "feedUrl": "https://dusays.com/atom.xml",
+      "sourceType": "friends",
+      "description": "杜老师说。",
       "category": "友情链接"
     },
     {
@@ -185,18 +185,6 @@
       "category": "友情链接"
     },
     {
-      "title": "胸前挂个小相机，它把我的日子画成了漫画",
-      "link": "https://dusays.com/posts/903/",
-      "date": "2026-12-15T16:00:00.000Z",
-      "summary": "上一篇写凌晨开椰子，评论区一半人在问：这些细节你哪来的？那些手绘配图是谁画的？答案都挂在胸前：一台 32 克的 Looki L1。这篇把三件事一次说清：它是什么，怎么戴进日常，一天下来能给我什么。 那台小方块是什么 先说结论：它不是相机，也不是运动手环，官方叫法是「AI 生活助手」。 没有屏幕，没有取景框，机身 50.5×16.8×48mm，重 32 克，比",
-      "source": "杜老师说",
-      "sourceUrl": "https://dusays.com",
-      "feedUrl": "https://dusays.com/atom.xml",
-      "sourceType": "friends",
-      "description": "杜老师说。",
-      "category": "友情链接"
-    },
-    {
       "title": "写作的意义",
       "link": "https://tianheg.co/posts/why-i-write-a-blog/",
       "date": "2026-12-15T16:00:00.000Z",
@@ -206,6 +194,18 @@
       "feedUrl": "https://tianheg.co/index.xml",
       "sourceType": "friends",
       "description": "学习技术，热爱生活。",
+      "category": "友情链接"
+    },
+    {
+      "title": "胸前挂个小相机，它把我的日子画成了漫画",
+      "link": "https://dusays.com/posts/903/",
+      "date": "2026-12-15T16:00:00.000Z",
+      "summary": "上一篇写凌晨开椰子，评论区一半人在问：这些细节你哪来的？那些手绘配图是谁画的？答案都挂在胸前：一台 32 克的 Looki L1。这篇把三件事一次说清：它是什么，怎么戴进日常，一天下来能给我什么。 那台小方块是什么 先说结论：它不是相机，也不是运动手环，官方叫法是「AI 生活助手」。 没有屏幕，没有取景框，机身 50.5×16.8×48mm，重 32 克，比",
+      "source": "杜老师说",
+      "sourceUrl": "https://dusays.com",
+      "feedUrl": "https://dusays.com/atom.xml",
+      "sourceType": "friends",
+      "description": "杜老师说。",
       "category": "友情链接"
     },
     {
@@ -293,18 +293,6 @@
       "category": "友情链接"
     },
     {
-      "title": "Memos 升级把 API v1 砍了，说说广场这样迁过来",
-      "link": "https://dusays.com/posts/901/",
-      "date": "2026-12-03T16:00:00.000Z",
-      "summary": "我的 Memos 实例升到 26.11.3 之后，说说广场直接加载不出来了——v1 接口被整个拿掉。这篇把新版 API 的改动逐条捋清：地址怎么改、参数怎么调、哪些接口没了、迁的时候哪些坑必须避开。 先说结论：v1 已经不能用了 升级后拿旧地址试一下： 1 2 curl https://s.dusays.com/api/v1/workspace/profil",
-      "source": "杜老师说",
-      "sourceUrl": "https://dusays.com",
-      "feedUrl": "https://dusays.com/atom.xml",
-      "sourceType": "friends",
-      "description": "杜老师说。",
-      "category": "友情链接"
-    },
-    {
       "title": "可能不可能",
       "link": "https://tianheg.co/posts/possible-impossible/",
       "date": "2026-12-03T16:00:00.000Z",
@@ -314,6 +302,18 @@
       "feedUrl": "https://tianheg.co/index.xml",
       "sourceType": "friends",
       "description": "学习技术，热爱生活。",
+      "category": "友情链接"
+    },
+    {
+      "title": "Memos 升级把 API v1 砍了，说说广场这样迁过来",
+      "link": "https://dusays.com/posts/901/",
+      "date": "2026-12-03T16:00:00.000Z",
+      "summary": "我的 Memos 实例升到 26.11.3 之后，说说广场直接加载不出来了——v1 接口被整个拿掉。这篇把新版 API 的改动逐条捋清：地址怎么改、参数怎么调、哪些接口没了、迁的时候哪些坑必须避开。 先说结论：v1 已经不能用了 升级后拿旧地址试一下： 1 2 curl https://s.dusays.com/api/v1/workspace/profil",
+      "source": "杜老师说",
+      "sourceUrl": "https://dusays.com",
+      "feedUrl": "https://dusays.com/atom.xml",
+      "sourceType": "friends",
+      "description": "杜老师说。",
       "category": "友情链接"
     },
     {
@@ -1013,18 +1013,18 @@
       "message": "Status code 404"
     },
     {
+      "source": "杜老师说",
+      "sourceType": "friends",
+      "site": "https://dusays.com",
+      "feed": "https://dusays.com/atom.xml",
+      "message": "Request timed out after 4000ms"
+    },
+    {
       "source": "UyoAhz",
       "sourceType": "friends",
       "site": "https://uyoahz.cn/",
       "feed": "https://uyoahz.cn/atom.xml",
       "message": "Status code 404"
-    },
-    {
-      "source": "凡梦星尘空间站",
-      "sourceType": "friends",
-      "site": "https://lisenhui.cn",
-      "feed": "https://lisenhui.cn/rss.xml",
-      "message": "Request timed out after 4000ms"
     },
     {
       "source": "风记星辰",
@@ -1038,20 +1038,13 @@
       "sourceType": "friends",
       "site": "https://www.liveout.cn/",
       "feed": "https://www.liveout.cn/feed",
-      "message": "Request timed out after 4000ms"
+      "message": "Status code 503"
     },
     {
       "source": "Jdeal",
       "sourceType": "friends",
       "site": "https://www.jdeal.cn",
       "feed": "https://www.jdeal.cn/feed",
-      "message": "Request timed out after 4000ms"
-    },
-    {
-      "source": "老卢",
-      "sourceType": "friends",
-      "site": "https://blog.el9.cn/",
-      "feed": "https://blog.el9.cn/feed",
       "message": "Request timed out after 4000ms"
     },
     {
@@ -1090,18 +1083,18 @@
       "message": "Status code 404"
     },
     {
-      "source": "Inks",
-      "sourceType": "extraFeeds",
-      "site": "https://inkss.cn/",
-      "feed": "https://inkss.cn/atom.xml",
-      "message": "Request timed out after 4000ms"
-    },
-    {
       "source": "LMS",
       "sourceType": "extraFeeds",
       "site": "https://lms.pub/",
       "feed": "https://lms.pub/feed",
-      "message": "Unexpected close tag\nLine: 10\nColumn: 7\nChar: >"
+      "message": "No valid RSS feed found for https://lms.pub/"
+    },
+    {
+      "source": "Lhasa",
+      "sourceType": "extraFeeds",
+      "site": "https://lhasa.icu/",
+      "feed": "https://lhasa.icu/rss.xml",
+      "message": "No valid RSS feed found for https://lhasa.icu/"
     }
   ]
 }
