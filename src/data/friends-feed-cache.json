@@ -25,8 +25,8 @@
     "imiku.me": "2022-12-10T13:07:48.000Z",
     "thyuu.com": "2026-09-03T02:06:10.000Z"
   },
-  "updatedAt": "2026-12-31T08:55:02.770Z",
-  "expiresAt": "2026-12-31T14:55:02.770Z",
+  "updatedAt": "2026-12-31T09:19:07.814Z",
+  "expiresAt": "2026-12-31T15:19:07.814Z",
   "items": [
     {
       "title": "小米路由器全屋代理方案",
@@ -1341,7 +1341,7 @@
       "sourceType": "friends",
       "site": "https://www.liveout.cn/",
       "feed": "https://www.liveout.cn/feed",
-      "message": "Request timed out after 4000ms"
+      "message": "Status code 503"
     },
     {
       "source": "Jdeal",
@@ -1379,13 +1379,6 @@
       "message": "Status code 514"
     },
     {
-      "source": "1900",
-      "sourceType": "extraFeeds",
-      "site": "https://1900.live/",
-      "feed": "https://1900.live/rss.xml",
-      "message": "Request timed out after 4000ms"
-    },
-    {
       "source": "Shephe",
       "sourceType": "extraFeeds",
       "site": "https://www.shephe.com/",
@@ -1398,13 +1391,6 @@
       "site": "https://www.frytea.com/",
       "feed": "https://www.frytea.com/atom.xml",
       "message": "Status code 404"
-    },
-    {
-      "source": "Inks",
-      "sourceType": "extraFeeds",
-      "site": "https://inkss.cn/",
-      "feed": "https://inkss.cn/atom.xml",
-      "message": "Request timed out after 4000ms"
     },
     {
       "source": "LMS",
