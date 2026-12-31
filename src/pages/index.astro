@@ -2,10 +2,14 @@
 import { asheConfig } from "../ashe.config";
 import SidebarWidgets from "../components/SidebarWidgets.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getPublishedPosts } from "../lib/content";
-import { categoryHref, excerpt, paginatePosts, postCover, postCoverPreview, postHref, postSummary } from "../lib/ashe";
+import { getPublishedAlbums, getPublishedPosts } from "../lib/content";
+import { albumCover, albumHref, categoryHref, excerpt, paginatePosts, postCover, postCoverPreview, postHref, postSummary } from "../lib/ashe";
 
 const { site, sidebar, rss } = asheConfig;
+const photos = (await getPublishedAlbums()).flatMap((album) => {
+  const src = postCoverPreview(albumCover(album))?.smallSrc;
+  return src ? [{ src, href: albumHref(album), title: album.data.title }] : [];
+}).slice(0, 5);
 const archivePage = asheConfig.pages.archives;
 const archiveHref = "/archives/";
 const { items, pagination } = paginatePosts(await getPublishedPosts(), 1);
@@ -98,8 +102,22 @@ const printDate = (date: Date) => dateFormatter.format(date).replaceAll("-", "."
 
     <div class="edition-notes">
 
-      <SidebarWidgets variant="home-right">
-        <section slot="after-reading-picks" class="edition-moments" data-home-moments data-memos="https://s.dusays.com/" data-creator-id="9" aria-labelledby="edition-moments-heading">
+      <SidebarWidgets variant="home-right" />
+      <div class="home-media-column">
+        {photos.length > 0 && (
+          <section aria-labelledby="album-heading">
+            <header class="album-head">
+              <h2 id="album-heading" class="edition-note-title" data-i18n-en="Snapshots">相册一角</h2>
+              <a class="edition-more" href="/gallery/" aria-label="查看全部相册" data-i18n-aria-label-en="All albums"><span data-i18n-en="All">全部</span> ↗</a>
+            </header>
+            <div class="album-strip">
+              {photos.map(({src, href, title}) => (
+                <a href={href}><img src={src} alt={title} loading="lazy" decoding="async" /></a>
+              ))}
+            </div>
+          </section>
+        )}
+        <section class="edition-moments" data-home-moments data-memos="https://s.dusays.com/" data-creator-id="9" aria-labelledby="edition-moments-heading">
           <header class="edition-moments-head">
             <h2 id="edition-moments-heading" data-i18n-en="Moments">片刻</h2>
             <a class="edition-more" href="/memos/" aria-label="查看全部片刻" data-i18n-aria-label-en="View all moments"><span data-i18n-en="All">全部</span><span aria-hidden="true">↗</span></a>
@@ -120,7 +138,7 @@ const printDate = (date: Date) => dateFormatter.format(date).replaceAll("-", "."
           </div>
           <noscript><p>启用 JavaScript 后可查看最新片刻。</p></noscript>
         </section>
-      </SidebarWidgets>
+      </div>
     </div>
   </main>
   <script is:inline src="/assets/js/memos.js" defer></script>
@@ -152,7 +170,7 @@ const printDate = (date: Date) => dateFormatter.format(date).replaceAll("-", "."
   .edition-front { grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr); align-items: start; gap: clamp(2rem, 5vw, 4rem); padding-top: clamp(.6rem, 2vw, 1.45rem); }
   .edition-front:has(> .edition-latest:only-child) { grid-template-columns: minmax(0, 1fr); }
   .edition-latest { min-width: 0; }
-  .edition-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.4rem, 3.5vw, 2.8rem); margin-top: clamp(2.5rem, 5.2vw, 4.4rem); }
+  .edition-notes { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.4rem, 3.5vw, 2.8rem); margin-top: clamp(2.5rem, 5.2vw, 4.4rem); }
   .edition-roam { scroll-margin-top: 5rem; }
   .edition-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1rem; margin-bottom: 1.2rem; }
   .edition-section-head .edition-section-title { margin: 0; }
@@ -199,12 +217,12 @@ const printDate = (date: Date) => dateFormatter.format(date).replaceAll("-", "."
   .edition-moments-head { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; margin-bottom: .65rem; }
   .edition-moments-head h2 { margin: 0; color: var(--editorial-ink); font: 600 .94rem/1.5 var(--editorial-ui); letter-spacing: .18em; }
   .edition-moment-preview { color: var(--editorial-muted); }
-  .edition-moment-window { overflow: clip; }
+  .edition-moment-window [hidden] { display: none; }
   .edition-moment-window.is-flowing { mask-image: linear-gradient(to bottom, transparent, #000 .25rem, #000 calc(100% - .25rem), transparent); }
   .edition-moment-list { list-style: none; padding: 0; margin: 0; }
-  .edition-moment-row { padding: .32rem 0 .45rem; margin: 0; }
+  .edition-moment-row { box-sizing: border-box; overflow: hidden; margin: 0; }
   .edition-moment-preview p { margin: 0; font-size: .94rem; line-height: 1.48; }
-  .edition-moment-copy { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; color: var(--editorial-ink); }
+  .edition-moment-copy { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; max-height: 3.4em; color: var(--editorial-ink); }
   .edition-moments:lang(en) [data-moment-photo] [lang="zh-CN"],
   .edition-moments:not(:lang(en)) [data-moment-photo] [lang="en"] { display: none; }
   .edition-moment-preview time { display: block; margin-bottom: .2rem; font: .84rem/1.35 var(--editorial-display); font-variant-numeric: tabular-nums; letter-spacing: .05em; white-space: pre; }

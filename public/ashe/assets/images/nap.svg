@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -18 388 150" fill="none" stroke="#503e32" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+ <ellipse cx="168" cy="108" rx="151" ry="7" fill="#bd8b55" opacity=".15" stroke="none"/>
+ <circle cx="212" cy="43" r="36" fill="#f7cd83" stroke="none" opacity=".66"/>
+ <path d="M9 108l62-1m31 1q80 2 154-1m11 1h48"/>
+ <!-- Clothbound books -->
+ <path fill="#b1b59a" d="M65 90l113-1 1 17-115 2q-8-7 1-18Z"/>
+ <path fill="#fff7df" d="M178 92L70 94q-6 5 0 10l109-1q-4-6-1-11Z"/>
+ <path d="M78 99l65-1m10 0h13" stroke-width="1" opacity=".52"/>
+ <path fill="#ce7045" d="M74 74q-6 9 1 17l111-1q7-8-1-17Z"/>
+ <path fill="#fff8e5" d="M74 77l100-1q5 4 1 11l-101 1q3-5 0-11Z"/>
+ <path fill="#d97045" d="M98 83l9-1 1 18-5-4-5 4Z" stroke-width="1.5"/>
+ <!-- Curled ginger cat -->
+ <path fill="#e8a45d" d="M123 69C124 36 167 22 202 32c28 7 46 30 40 54-3 14-16 19-41 18l-17-1-1-18-48-7Z"/>
+ <path fill="#b9683b" stroke="none" d="M162 32q5 14 2 22-8-10-11-19Zm16-2q-2 14 4 21 5-12 5-21Zm18 2q-3 10 1 17 4-3 7-15Z"/>
+ <path d="M193 83c-4-16 12-28 25-21m-65 4q11-3 18 4"/>
+ <path d="M231 71c10 35-40 25-55 24-17-1-17 15 2 15 35 0 78 5 70-35" fill="#e8a45d"/>
+ <path fill="#fff7e4" stroke="none" d="M184 97q-5 5-2 12c-21 1-22-15 2-12"/>
+ <path d="M201 98l-2 10m17-10 2 9m11-14 6 8" stroke="#aa5a34" stroke-width="6"/>
+ <path fill="#fff8e9" d="M139 63c19-6 28 4 27 15-1 8-8 12-17 10-5-1-7-7-4-12M92 66c-11 3-14 15-4 17l20-4"/>
+ <path d="M151 87v-5m6 4v-4" stroke-width="1.5"/>
+ <path fill="#fffaed" d="M87 50 88 23q1-5 6-1l18 13q11-2 20 1l19-14q5-3 5 2l-2 27c12 28-17 31-35 30-22 0-48-9-32-31Z"/>
+ <path fill="#eda65d" stroke="none" d="M88 50l1-26q0-4 5 0l17 12 11-1q-7 19-39 24Zm39-14 6 1 19-14q3-2 3 3l-2 25 3 7q-27-6-29-22"/>
+ <path d="m94 41-1-12 11 9m36 1 10-9-2 13" fill="#eb9781" stroke-width="1.5"/>
+ <path d="M98 57q5 7 12 1m22 0q6 7 12-1m-25 7 4 0-2 2zM121 66q-3 5-6 2m6-2q2 5 6 2m-31-3-19-3m19 7-17 3m66-7 18-3m-19 8 16 4" stroke-width="1.9"/>
+ <path d="M101 66h5m30 0h5" stroke="#eeac8d" stroke-width="4"/>
+ <!-- Tea and rising steam -->
+ <path d="M45 82C24 73 25 98 46 97" stroke-width="6"/>
+ <path d="M45 82C24 73 25 98 46 97" stroke="#fff9ec" stroke-width="2"/>
+ <path fill="#fff9ec" d="M39 77q1 30 12 30h12q9-3 9-30Z"/>
+ <ellipse cx="55.5" cy="77" rx="16.5" ry="4" fill="#aa6437"/>
+ <path d="M51 93q5-9 7 0 8-6 4 1l-6 5Z" fill="#cb6038" stroke="none"/>
+ <path d="M51 65c7-10-11-11-3-21m11 20c8-8-4-11 2-18" stroke="#bc865d" stroke-width="1.8"/>
+ <path d="m71 28 8-2-6 10 9-2m-20-17 9-3-5 11 8-2" stroke="#a35f36" stroke-width="1.8"/>
+ <g stroke="#9d754d" stroke-width="1.8">
+  <path d="M272 106q-4-23 19-49m-16 26 17-3m-12-8-2-14"/>
+  <path fill="#a0a681" d="M282 68q1-15 15-18-5 17-15 18Zm-4 4q-13-4-9-20 12 8 9 20Zm-4 12q6-11 26-8-15 13-26 8Z"/>
+  <path fill="#e3b476" d="M260 89q-6 9 2 18h21q7-8 1-18Z"/>
+ </g>
+ <g stroke="none" fill="#eb8391">
+  <path d="M14 41C-10 30 6 14 14 27 20 12 35 27 14 41Z" transform="rotate(-16 14 34)"/>
+  <path d="M307 32C271 15 296-7 307 10 318-9 339 13 307 32Z" transform="rotate(14 307 19)"/>
+  <path d="M256 47C237 39 248 26 256 37 264 25 274 37 256 47Z"/>
+  <path fill="#f3ab50" d="m-10 58 3 10 9 3-9 3-3 10-3-10-9-3 9-3Zm339 3 4 12 10 3-10 4-4 12-3-12-11-4 11-3ZM133-9l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/>
+ </g>
+</svg>

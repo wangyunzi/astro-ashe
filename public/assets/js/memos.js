@@ -220,17 +220,15 @@
     var keyboardFocus = false;
     var inView = !("IntersectionObserver" in window);
     var canAnimate = typeof list.animate === "function";
-    var visible = 4;
-    var rowMs = 12000;
+    var visible = 3;
+    var rowMs = 5600;
     var animation;
-    var distance = 0;
-    var duration = 0;
 
     function renderRows() {
-      var rotating = canAnimate && entries.length > 3;
+      var rotating = canAnimate && entries.length > visible;
       var rows = document.createDocumentFragment();
       // A duplicate tail fills the viewport while the first sequence loops.
-      for (var offset = 0; offset < entries.length + (rotating ? visible + 1 : 0); offset++) {
+      for (var offset = 0; offset < (rotating ? entries.length * 2 : Math.min(visible, entries.length)); offset++) {
         var entry = entries[offset % entries.length];
         var row = template.content.firstElementChild.cloneNode(true);
         row.querySelector("[data-moment-copy]").textContent = entry.text;
@@ -243,39 +241,6 @@
         rows.appendChild(row);
       }
       list.replaceChildren(rows);
-    }
-
-    function position(pixels) {
-      return "translateY(" + -pixels + "px)";
-    }
-
-    function measureStream() {
-      var children = Array.from(list.children);
-      var top = children[0].getBoundingClientRect().top;
-      var starts = children.map(function (row) { return row.getBoundingClientRect().top - top; });
-      var end = children[children.length - 1].getBoundingClientRect().bottom - top;
-      starts.push(end);
-      var nextOffsets = starts.slice(0, entries.length);
-      var nextDistance = starts[entries.length];
-      if (nextDistance <= 0) return;
-
-      // Any four consecutive rows cover three complete entries mid-scroll.
-      var height = Math.max.apply(null, nextOffsets.map(function (start, i) {
-        return starts[i + visible] - start;
-      }));
-      viewport.style.height = Math.ceil(height) + "px";
-      if (distance === nextDistance) return;
-
-      var progress = animation && duration ? (Number(animation.currentTime || 0) % duration) / duration : 0;
-      if (animation) animation.cancel();
-      distance = nextDistance;
-      duration = entries.length * rowMs;
-      animation = list.animate([{ transform: position(0) }, { transform: position(distance) }], {
-        duration: duration, iterations: Infinity, easing: "linear"
-      });
-      animation.pause();
-      animation.currentTime = progress * duration;
-      schedule();
     }
 
     function schedule() {
@@ -306,24 +271,20 @@
           return { text: characters.length > 120 ? characters.slice(0, 120).join("") + "…" : text, date: parseDate(getMemoDate(memo)), hasPhoto: hasPhoto };
         }).filter(function (entry) { return entry.text || entry.hasPhoto; })
           .sort(function (a, b) { return (b.date ? +b.date : -Infinity) - (a.date ? +a.date : -Infinity); })
-          .slice(0, 5);
+          .slice(0, 12);
         if (!entries.length) {
           root.querySelector("[data-moment-empty]").hidden = false;
           return;
         }
-        visible = Math.min(4, entries.length);
         renderRows();
         viewport.hidden = false;
-        if (entries.length <= 3 || !canAnimate) return;
+        if (entries.length <= visible || !canAnimate) return;
         viewport.classList.add("is-flowing");
-        measureStream();
-        if (typeof ResizeObserver === "function") {
-          var resizeObserver = new ResizeObserver(measureStream);
-          Array.from(list.children).slice(0, entries.length).forEach(function (row) { resizeObserver.observe(row); });
-        } else {
-          window.addEventListener("resize", measureStream);
-          if (document.fonts) document.fonts.ready.then(measureStream);
-        }
+        // Two identical sequences keep the loop seamless across viewport and font changes.
+        animation = list.animate([{ transform: "translateY(0)" }, { transform: "translateY(-50%)" }], {
+          duration: entries.length * rowMs, iterations: Infinity, easing: "linear"
+        });
+        animation.pause();
         root.addEventListener("pointerenter", function (event) {
           if (event.pointerType !== "mouse") return;
           hovering = true;
