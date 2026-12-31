@@ -1000,6 +1000,31 @@
       overlay.setAttribute("hidden", "");
       document.body.classList.remove("ashe-post-lightbox-open");
       image.removeAttribute("src");
+      if (memoTrigger) memoTrigger.focus({ preventScroll: true });
+      memoTrigger = null;
+    }
+
+    var memoTrigger = null;
+    var stream = document.querySelector(".moments-stream");
+    if (stream) {
+      // Memos, including older entries, arrive after page initialization.
+      stream.addEventListener("click", function (event) {
+        var photo = event.target.closest(".bber-content img[src]");
+        if (!photo || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        memoTrigger = photo.closest("a, button") || photo;
+        var photos = Array.from(photo.closest(".bber-content").querySelectorAll("img[src]"));
+        items = photos.map(function (img) {
+          return { src: img.dataset.fullSrc || img.src, alt: img.alt, title: img.title };
+        });
+        show(photos.indexOf(photo));
+      });
+      stream.addEventListener("keydown", function (event) {
+        if (!event.target.matches('.bber-content img[role="button"]')) return;
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        event.target.click();
+      });
     }
 
     document.querySelectorAll(".ashe-post-image-grid-button").forEach(function (button) {
@@ -1125,7 +1150,7 @@
       flushRun();
     });
 
-    if (!document.querySelector(".ashe-post-image-grid-button")) return;
+    if (!document.querySelector(".ashe-post-image-grid-button, .moments-stream")) return;
     initPostImageLightbox();
   }
 

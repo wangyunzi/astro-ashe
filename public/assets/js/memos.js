@@ -183,6 +183,11 @@
       var template = document.createElement("template");
       template.innerHTML = window.marked.parse(content);
       template.content.querySelectorAll("img").forEach(function (img) {
+        if (!img.closest("a, button")) {
+          img.tabIndex = 0;
+          img.setAttribute("role", "button");
+          img.setAttribute("aria-label", img.alt || "查看大图");
+        }
         if (!img.hasAttribute("loading")) img.loading = "lazy";
         if (!img.hasAttribute("decoding")) img.decoding = "async";
       });
