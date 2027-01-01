@@ -83,13 +83,6 @@ extraFeeds:
     category: 额外动态
     enabled: true
     order: 109
-  - title: This Cute World
-    site: https://thiscute.world/
-    feed: https://thiscute.world/index.xml
-    description: This Cute World
-    category: 额外动态
-    enabled: true
-    order: 110
 groups:
   - title: 友情链接
     titleEn: Friends
@@ -213,6 +206,7 @@ groups:
       - title: This Cute World
         description: 脚下虽有万水千山，但行者必至。
         href: https://thiscute.world/
+	    feed: https://thiscute.world/index.xml
         icon: fa-solid fa-link
       - title: Leonus
         description: 进一寸有进一寸的欢喜。
