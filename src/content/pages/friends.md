@@ -83,6 +83,13 @@ extraFeeds:
     category: 额外动态
     enabled: true
     order: 109
+  - title: This Cute World
+    site: https://thiscute.world/
+    feed: https://thiscute.world/index.xml
+    description: This Cute World
+    category: 额外动态
+    enabled: true
+    order: 110
 groups:
   - title: 友情链接
     titleEn: Friends
