@@ -19,15 +19,27 @@
     "lisenhui.cn": "2026-02-19T12:31:07.000Z",
     "yyyzyyyz.cn": "2026-03-15T06:23:22.000Z",
     "liveout.cn": "2026-05-08T05:06:00.000Z",
-    "easyf12.top": "2026-09-18T23:05:36.000Z",
+    "easyf12.top": "2026-12-31T23:26:50.000Z",
     "blog.cuger.cn": "2026-01-07T03:25:00.000Z",
     "lingxiankong.github.io": "2026-02-22T00:00:00.000Z",
     "imiku.me": "2022-12-10T13:07:48.000Z",
     "thyuu.com": "2026-09-03T02:06:10.000Z"
   },
-  "updatedAt": "2026-12-31T23:18:30.521Z",
-  "expiresAt": "2027-01-01T05:18:30.521Z",
+  "updatedAt": "2027-01-01T06:03:16.728Z",
+  "expiresAt": "2027-01-01T12:03:16.728Z",
   "items": [
+    {
+      "title": "2026年终总结与展望",
+      "link": "https://easyf12.top/posts/2497499e/",
+      "date": "2026-12-31T23:26:50.000Z",
+      "summary": "又过了一年。 本年度是高二到高三的冲刺期，我觉得好像也没啥可总结的，不过是高三的冲刺生活罢了，每个人都一样。但是既然每年都写那就胡诌一篇流水账。 上半年具体发生啥我也不太记得了，但确实就是很平淡的日常。下半年其实也是很平淡的日子一天天过，只能说进新班后压力确实上来了，我一开始由于压力等各方面不适应确实没顶住，滑到三十多名，好在后来几次慢慢爬回来，最后一次终于",
+      "source": "一蓑烟雨的博客",
+      "sourceUrl": "https://easyf12.top/",
+      "feedUrl": "https://easyf12.top/atom.xml",
+      "sourceType": "friends",
+      "description": "竹杖芒鞋轻胜马，谁怕？一蓑烟雨任平生。",
+      "category": "友情链接"
+    },
     {
       "title": "小米路由器全屋代理方案",
       "link": "https://blog.lhasa.icu/posts/technology/2026-12-30-enodia-be6500/",
@@ -1293,18 +1305,6 @@
       "sourceType": "friends",
       "description": "杜老师说。",
       "category": "友情链接"
-    },
-    {
-      "title": "风记得的音乐：以三首钢琴曲告别这个夏天吧",
-      "link": "https://www.thyuu.com/82051/",
-      "date": "2026-09-03T02:06:10.000Z",
-      "summary": "祝福你夏安秋绥",
-      "source": "风记星辰",
-      "sourceUrl": "https://www.thyuu.com",
-      "feedUrl": "https://www.thyuu.com/feed",
-      "sourceType": "friends",
-      "description": "分享生活 · 留下感动。",
-      "category": "友情链接"
     }
   ],
   "errors": [
@@ -1323,6 +1323,13 @@
       "message": "Status code 404"
     },
     {
+      "source": "凡梦星尘空间站",
+      "sourceType": "friends",
+      "site": "https://lisenhui.cn",
+      "feed": "https://lisenhui.cn/rss.xml",
+      "message": "Request timed out after 4000ms"
+    },
+    {
       "source": "风记星辰",
       "sourceType": "friends",
       "site": "https://www.thyuu.com",
@@ -1337,10 +1344,10 @@
       "message": "Status code 503"
     },
     {
-      "source": "Jdeal",
+      "source": "老卢",
       "sourceType": "friends",
-      "site": "https://www.jdeal.cn",
-      "feed": "https://www.jdeal.cn/feed",
+      "site": "https://blog.el9.cn/",
+      "feed": "https://blog.el9.cn/feed",
       "message": "Request timed out after 4000ms"
     },
     {
@@ -1379,25 +1386,11 @@
       "message": "Status code 404"
     },
     {
-      "source": "Inks",
-      "sourceType": "extraFeeds",
-      "site": "https://inkss.cn/",
-      "feed": "https://inkss.cn/atom.xml",
-      "message": "Request timed out after 4000ms"
-    },
-    {
       "source": "LMS",
       "sourceType": "extraFeeds",
       "site": "https://lms.pub/",
       "feed": "https://lms.pub/feed",
       "message": "No valid RSS feed found for https://lms.pub/"
-    },
-    {
-      "source": "Lhasa",
-      "sourceType": "extraFeeds",
-      "site": "https://lhasa.icu/",
-      "feed": "https://lhasa.icu/rss.xml",
-      "message": "No valid RSS feed found for https://lhasa.icu/"
     }
   ]
 }
