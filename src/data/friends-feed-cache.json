@@ -5,7 +5,7 @@
     "lhasa.icu": "2026-12-30T08:52:00.000Z",
     "tianheg.co": "2026-12-27T16:00:00.000Z",
     "dusays.com": "2026-12-27T16:00:00.000Z",
-    "1900.live": "2026-12-25T06:40:18.000Z",
+    "1900.live": "2027-01-01T07:47:14.000Z",
     "jingxin18.cn": "2026-12-04T15:01:20.000Z",
     "hongtaoh.com": "2026-11-27T23:32:49.000Z",
     "hutusi.com": "2026-11-27T00:00:00.000Z",
@@ -23,11 +23,24 @@
     "blog.cuger.cn": "2026-01-07T03:25:00.000Z",
     "lingxiankong.github.io": "2026-02-22T00:00:00.000Z",
     "imiku.me": "2022-12-10T13:07:48.000Z",
-    "thyuu.com": "2026-09-03T02:06:10.000Z"
+    "thyuu.com": "2026-09-03T02:06:10.000Z",
+    "thiscute.world": "2026-12-27T14:05:05.000Z"
   },
-  "updatedAt": "2027-01-01T06:03:16.728Z",
-  "expiresAt": "2027-01-01T12:03:16.728Z",
+  "updatedAt": "2027-01-02T05:22:58.066Z",
+  "expiresAt": "2027-01-02T11:22:58.066Z",
   "items": [
+    {
+      "title": "2026回望",
+      "link": "https://1900.live/2026-huiwang/",
+      "date": "2027-01-01T07:47:14.000Z",
+      "summary": "深黑 一眨眼这一年就已经到头了，其实也说不上是一眨眼，在联邦宇宙关注了 @year_progress@techhub.social ，偶尔刷到时会忽然发现时间像快进一般已经走了这么多，每次不经意的关注就像我们看电视跳过广告片似的那么突然，不由的回想，电视剧里如果是一个真实存在的世界，遇见这种 时间瞬移 会不会也和我一样无措。 其实不太想做这个回顾的，因为感觉",
+      "source": "1900",
+      "sourceUrl": "https://1900.live/",
+      "feedUrl": "https://1900.live/rss.xml",
+      "sourceType": "extraFeeds",
+      "description": "只用于好友动态的订阅源。",
+      "category": "额外动态"
+    },
     {
       "title": "2026年终总结与展望",
       "link": "https://easyf12.top/posts/2497499e/",
@@ -74,6 +87,18 @@
       "feedUrl": "https://tianheg.co/index.xml",
       "sourceType": "friends",
       "description": "学习技术，热爱生活。",
+      "category": "友情链接"
+    },
+    {
+      "title": "我的 2026 - 且行且寻",
+      "link": "https://thiscute.world/posts/2026-summary/?utm_source=atom_feed",
+      "date": "2026-12-27T14:05:05.000Z",
+      "summary": "去年开始在老家乡下远程工作后，我在去各种地方的路上所花的时间也渐渐多了起来。今年也同样，去了好多地方，点了 3D 打印之类的全新技能点，开始重视身材管理，还首次尝试了相亲。 总体而言，今年是更沉稳的一年，没有去年那么多外在的变动。这一年我把目光更多转向内在与更大尺度的世界：AI 的浪潮，以及人的一生应该如何度过。 2026 年 Highlights 家门口的",
+      "source": "This Cute World",
+      "sourceUrl": "https://thiscute.world/",
+      "feedUrl": "https://thiscute.world/index.xml",
+      "sourceType": "friends",
+      "description": "脚下虽有万水千山，但行者必至。",
       "category": "友情链接"
     },
     {
@@ -1323,13 +1348,6 @@
       "message": "Status code 404"
     },
     {
-      "source": "凡梦星尘空间站",
-      "sourceType": "friends",
-      "site": "https://lisenhui.cn",
-      "feed": "https://lisenhui.cn/rss.xml",
-      "message": "Request timed out after 4000ms"
-    },
-    {
       "source": "风记星辰",
       "sourceType": "friends",
       "site": "https://www.thyuu.com",
@@ -1342,13 +1360,6 @@
       "site": "https://www.liveout.cn/",
       "feed": "https://www.liveout.cn/feed",
       "message": "Status code 503"
-    },
-    {
-      "source": "老卢",
-      "sourceType": "friends",
-      "site": "https://blog.el9.cn/",
-      "feed": "https://blog.el9.cn/feed",
-      "message": "Request timed out after 4000ms"
     },
     {
       "source": "记忆一隅",
@@ -1391,6 +1402,13 @@
       "site": "https://lms.pub/",
       "feed": "https://lms.pub/feed",
       "message": "No valid RSS feed found for https://lms.pub/"
+    },
+    {
+      "source": "Lhasa",
+      "sourceType": "extraFeeds",
+      "site": "https://lhasa.icu/",
+      "feed": "https://lhasa.icu/rss.xml",
+      "message": "No valid RSS feed found for https://lhasa.icu/"
     }
   ]
 }
