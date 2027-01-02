@@ -8,19 +8,6 @@ const cards = [
 ---
 <svg class="year-garland" viewBox="0 0 340 112" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
   <path d="M12 8Q170 62 328 8" stroke="#b57c56" stroke-width="2" />
-  {[{x:42,y:56,c:"#ee7969"},{x:298,y:54,c:"#e8a237"}].map(({x,y,c}) => (
-    <g transform={`translate(${x} ${y})`}>
-      <g class="burst">
-        {Array.from({length:12}, (_, i) => (
-          <g transform={`rotate(${i * 30})`}>
-            <path d={i%2 ? "M0 -9v-10" : "M0 -12v-15"} stroke={i%2 ? "#e4a548" : c} stroke-width="2.8" />
-            <circle cy={i%2 ? -24 : -33} r="2" fill={i%2 ? c : "#ec977a"} />
-          </g>
-        ))}
-        <path d="M0 7C-17 -4 -3 -11 0 -4 5 -12 16 -4 0 7" fill="#e8686d"/>
-      </g>
-    </g>
-  ))}
   {cards.map(({x,y,tilt,color}) => (
     <g transform={`translate(${x} ${y}) rotate(${tilt})`}>
       <rect x="-18" y="-6" width="36" height="44" rx="7" fill="#a7464230" />

@@ -1555,62 +1555,10 @@ html[data-festival="newyear"] #page-wrap .header-logo .year-garland { grid-area:
     margin-top: .3rem;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .year-garland .burst { animation: sky-bloom 3.4s ease-in-out infinite; }
-  .year-garland > g:nth-of-type(2) .burst { animation-delay: -1.7s; }
-  @keyframes sky-bloom {
-    0%, 65%, 100% { transform: scale(.86); opacity: .78; }
-    22% { transform: scale(1.06); opacity: 1; }
-  }
-}
-
-.newyear-sky { display: none; }
-html[data-festival="newyear"] #page-wrap .newyear-sky {
-  --gutter: clamp(1rem, calc((100vw - 62rem) / 2 - .5rem), 15rem);
-  display: block;
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-html[data-festival="newyear"] body:is(.single-post,.page-links,.page-friends,.page-about,.page-memos,.page-archives) .newyear-sky {
-  --gutter: clamp(1rem, calc((100vw - 48rem) / 2 - .5rem), 16rem);
-}
-.newyear-sky i {
-  position: absolute;
-  width: calc(var(--gutter) * var(--scale, 1));
-  aspect-ratio: 1;
-  top: var(--altitude);
-  left: calc(var(--gutter) * var(--inset, 0));
-  background: url(/ashe/assets/images/newyear-firework.svg) center / contain no-repeat;
-  opacity: .68;
-  transform: rotate(var(--angle, 0deg));
-}
-.newyear-sky i:nth-child(even) { left: auto; right: calc(var(--gutter) * var(--inset, 0)); }
-.newyear-sky i:nth-child(1) { --altitude: 22%; --delay: -1s; }
-.newyear-sky i:nth-child(2) { --altitude: 29%; --delay: -4.4s; --scale: .73; --inset: .2; --angle: 12deg; }
-.newyear-sky i:nth-child(3) { --altitude: 50%; --delay: -3.3s; --scale: .54; --inset: .06; --angle: 7deg; }
-.newyear-sky i:nth-child(4) { --altitude: 54%; --delay: -2s; }
-.newyear-sky i:nth-child(5) { --altitude: 73%; --delay: -5.4s; --scale: .76; --inset: .22; }
-.newyear-sky i:nth-child(6) { --altitude: 82%; --delay: -.1s; --scale: .48; --inset: .15; --angle: 14deg; }
-@media (max-width: 1100px) {
-  .newyear-sky i { width: max(2rem, calc(var(--gutter) * var(--scale, 1))); }
-  .newyear-sky i:nth-child(odd) { left: min(0px, calc(var(--gutter) - 2rem)); }
-  .newyear-sky i:nth-child(even) { right: min(0px, calc(var(--gutter) - 2rem)); }
-}
 @media (max-width: 760px) {
   html[data-festival="newyear"] body.ashe-astro #page-wrap .entry-header .header-logo .year-garland {
     width: min(100%, 15rem);
     max-width: 100%;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .newyear-sky i { animation: festive-spark 6.4s var(--delay) ease-out infinite; }
-  @keyframes festive-spark {
-    0%, 72%, 100% { opacity: 0; transform: translateY(6px) scale(.22); }
-    10% { opacity: .9; transform: scale(.68) rotate(var(--angle, 0deg)); }
-    37% { opacity: .72; transform: scale(.96) rotate(var(--angle, 0deg)); }
-    63% { opacity: 0; transform: translateY(8px) scale(1) rotate(var(--angle, 0deg)); }
   }
 }
 
