@@ -26,8 +26,8 @@
     "thyuu.com": "2026-09-03T02:06:10.000Z",
     "thiscute.world": "2026-12-27T14:05:05.000Z"
   },
-  "updatedAt": "2027-01-02T05:22:58.066Z",
-  "expiresAt": "2027-01-02T11:22:58.066Z",
+  "updatedAt": "2027-01-02T05:33:46.019Z",
+  "expiresAt": "2027-01-02T11:33:46.019Z",
   "items": [
     {
       "title": "2026回望",
@@ -1359,14 +1359,28 @@
       "sourceType": "friends",
       "site": "https://www.liveout.cn/",
       "feed": "https://www.liveout.cn/feed",
-      "message": "Status code 503"
+      "message": "Request timed out after 4000ms"
+    },
+    {
+      "source": "Jdeal",
+      "sourceType": "friends",
+      "site": "https://www.jdeal.cn",
+      "feed": "https://www.jdeal.cn/feed",
+      "message": "Request timed out after 4000ms"
+    },
+    {
+      "source": "老卢",
+      "sourceType": "friends",
+      "site": "https://blog.el9.cn/",
+      "feed": "https://blog.el9.cn/feed",
+      "message": "Request timed out after 4000ms"
     },
     {
       "source": "记忆一隅",
       "sourceType": "friends",
       "site": "https://vlieo.com/",
       "feed": "https://vlieo.com/atom.xml",
-      "message": "Status code 404"
+      "message": "Request timed out after 4000ms"
     },
     {
       "source": "Leonus",
@@ -1402,13 +1416,6 @@
       "site": "https://lms.pub/",
       "feed": "https://lms.pub/feed",
       "message": "No valid RSS feed found for https://lms.pub/"
-    },
-    {
-      "source": "Lhasa",
-      "sourceType": "extraFeeds",
-      "site": "https://lhasa.icu/",
-      "feed": "https://lhasa.icu/rss.xml",
-      "message": "No valid RSS feed found for https://lhasa.icu/"
     }
   ]
 }
